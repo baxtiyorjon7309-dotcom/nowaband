@@ -32,6 +32,8 @@ const DATA_DIR = path.join(__dirname, 'data');
 const USERS_FILE = path.join(DATA_DIR, 'users.json');
 const CHAT_FILE = path.join(DATA_DIR, 'chat.json');
 const PYTHON_BIN = 'C:\\Users\\ibrok\\AppData\\Local\\Programs\\Python\\Python312\\python.exe';
+const MEDIA_RELEASE_BASE = process.env.MEDIA_RELEASE_BASE || 'https://github.com/baxtiyorjon7309-dotcom/nowaband/releases/download/media-v1';
+const HAS_LOCAL_PYTHON = fs.existsSync(PYTHON_BIN);
 const MARK_LVIII_DIR = path.join(__dirname, 'ai_repos', 'mark_lviii', 'Mark-LVIII-main');
 const MARK_LVIII_CONFIG_DIR = path.join(MARK_LVIII_DIR, 'config');
 const MARK_LVIII_KEY_FILE = path.join(MARK_LVIII_CONFIG_DIR, 'api_keys.json');
@@ -341,9 +343,15 @@ const MIME_TYPES = {
 };
 
 function getAudioManifest() {
-  const files = fs.existsSync(AUDIO_DIR)
+  let files = fs.existsSync(AUDIO_DIR)
     ? fs.readdirSync(AUDIO_DIR).filter(f => /\.(mp3|m4a|wav|ogg)$/i.test(f))
     : [];
+  if (files.length === 0) {
+    const fallback = path.join(DATA_DIR, 'audio_files.json');
+    if (fs.existsSync(fallback)) {
+      try { files = JSON.parse(fs.readFileSync(fallback, 'utf-8')); } catch {}
+    }
+  }
   const manifest = {};
   const byTest = {};
 
@@ -1152,9 +1160,9 @@ const server = http.createServer((req, res) => {
     }
     const videoPath = path.join(SPEAKING_VIDEOS_DIR, `${msgId}.mp4`);
     const partPath = path.join(SPEAKING_VIDEOS_DIR, `${msgId}.mp4.part`);
-    if (fs.existsSync(videoPath) && fs.statSync(videoPath).size > 100_000) {
+    if (!HAS_LOCAL_PYTHON || (fs.existsSync(videoPath) && fs.statSync(videoPath).size > 100_000)) {
       res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
-      res.end(JSON.stringify({ ok: true, ready: true, mbDownloaded: Math.round(fs.statSync(videoPath).size / 104857.6) / 10 }));
+      res.end(JSON.stringify({ ok: true, ready: true, mbDownloaded: fs.existsSync(videoPath) ? Math.round(fs.statSync(videoPath).size / 104857.6) / 10 : 0 }));
       return;
     }
     if (!pendingSpeakingFetches.has(msgId)) {
@@ -1260,7 +1268,7 @@ const server = http.createServer((req, res) => {
         const raw = JSON.parse(fs.readFileSync(cFile, 'utf-8'));
         const mapCached = (arr) => (arr || []).map((v) => ({
           ...v,
-          cached: fs.existsSync(path.join(COURSE_VIDEOS_DIR, `${v.msgId}.mp4`))
+          cached: !HAS_LOCAL_PYTHON || fs.existsSync(path.join(COURSE_VIDEOS_DIR, `${v.msgId}.mp4`))
         }));
         writingLessons = mapCached(raw.writingLessons);
         listeningVideos = mapCached(raw.listeningVideos);
@@ -1282,9 +1290,9 @@ const server = http.createServer((req, res) => {
     }
     const videoPath = path.join(COURSE_VIDEOS_DIR, `${msgId}.mp4`);
     const partPath = path.join(COURSE_VIDEOS_DIR, `${msgId}.mp4.part`);
-    if (fs.existsSync(videoPath) && fs.statSync(videoPath).size > 100_000) {
+    if (!HAS_LOCAL_PYTHON || (fs.existsSync(videoPath) && fs.statSync(videoPath).size > 100_000)) {
       res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
-      res.end(JSON.stringify({ ok: true, ready: true, mbDownloaded: Math.round(fs.statSync(videoPath).size / 104857.6) / 10 }));
+      res.end(JSON.stringify({ ok: true, ready: true, mbDownloaded: fs.existsSync(videoPath) ? Math.round(fs.statSync(videoPath).size / 104857.6) / 10 : 0 }));
       return;
     }
     if (!pendingCourseFetches.has(msgId)) {
@@ -1321,6 +1329,11 @@ const server = http.createServer((req, res) => {
       return;
     }
     const videoPath = path.join(COURSE_VIDEOS_DIR, `${msgId}.mp4`);
+    if (!fs.existsSync(videoPath) && !HAS_LOCAL_PYTHON) {
+      res.writeHead(302, { Location: `${MEDIA_RELEASE_BASE}/cv_${msgId}.mp4` });
+      res.end();
+      return;
+    }
     const ensureCourseVideo = () => {
       if (fs.existsSync(videoPath) && fs.statSync(videoPath).size > 100_000) {
         return Promise.resolve(videoPath);
@@ -1384,7 +1397,7 @@ const server = http.createServer((req, res) => {
       try {
         videos = JSON.parse(fs.readFileSync(tedFile, 'utf-8')).map(v => ({
           ...v,
-          cached: fs.existsSync(path.join(VIDEOS_DIR, `${v.msgId}.mp4`))
+          cached: !HAS_LOCAL_PYTHON || fs.existsSync(path.join(VIDEOS_DIR, `${v.msgId}.mp4`))
         }));
       } catch {}
     }
@@ -1408,9 +1421,9 @@ const server = http.createServer((req, res) => {
     }
     const videoPath = path.join(VIDEOS_DIR, `${msgId}.mp4`);
     const partPath = path.join(VIDEOS_DIR, `${msgId}.mp4.part`);
-    if (fs.existsSync(videoPath) && fs.statSync(videoPath).size > 50_000) {
+    if (!HAS_LOCAL_PYTHON || (fs.existsSync(videoPath) && fs.statSync(videoPath).size > 50_000)) {
       res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
-      res.end(JSON.stringify({ ok: true, ready: true, mbDownloaded: Math.round(fs.statSync(videoPath).size / 104857.6) / 10 }));
+      res.end(JSON.stringify({ ok: true, ready: true, mbDownloaded: fs.existsSync(videoPath) ? Math.round(fs.statSync(videoPath).size / 104857.6) / 10 : 0 }));
       return;
     }
     if (!pendingVideoFetches.has(msgId)) {
@@ -1447,6 +1460,11 @@ const server = http.createServer((req, res) => {
       return;
     }
     const videoPath = path.join(VIDEOS_DIR, `${msgId}.mp4`);
+    if (!fs.existsSync(videoPath) && !HAS_LOCAL_PYTHON) {
+      res.writeHead(302, { Location: `${MEDIA_RELEASE_BASE}/ted_${msgId}.mp4` });
+      res.end();
+      return;
+    }
     const ensureVideo = () => {
       if (fs.existsSync(videoPath) && fs.statSync(videoPath).size > 50_000) {
         return Promise.resolve(videoPath);
@@ -1635,6 +1653,11 @@ const server = http.createServer((req, res) => {
 
   fs.stat(filePath, (err, stat) => {
     if (err || !stat.isFile()) {
+      if (pathname.startsWith('/audio/') && !HAS_LOCAL_PYTHON) {
+        res.writeHead(302, { Location: `${MEDIA_RELEASE_BASE}/aud_${encodeURIComponent(path.basename(filePath))}` });
+        res.end();
+        return;
+      }
       const indexFallback = path.join(__dirname, 'index.html');
       if (!path.extname(filePath) && fs.existsSync(indexFallback)) {
         res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
