@@ -1,0 +1,13 @@
+{
+  "name": "novaband-english",
+  "version": "1.0.0",
+  "description": "Novaband English — 100 Full IELTS Tests, Podcasts, Articles & Courses",
+  "main": "server.mjs",
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

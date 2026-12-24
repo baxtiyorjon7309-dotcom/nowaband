@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Novaband English — Taqdimot (5–10 daqiqalik)</title>
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --card: rgba(255, 255, 255, 0.05);
+      --border: rgba(255, 255, 255, 0.12);
+      --periwinkle: #4f6bff;
+      --lime: #d8fa4c;
+      --sky: #38bdf8;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0; height: 100%;
+      background: radial-gradient(circle at 15% 15%, rgba(79,107,255,0.22), transparent 45%),
+                  radial-gradient(circle at 85% 80%, rgba(216,250,76,0.12), transparent 45%),
+                  var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", sans-serif;
+      overflow: hidden;
+    }
+    .deck {
+      height: 100vh; display: flex; flex-direction: column;
+      padding: 18px 28px 16px; max-width: 1280px; margin: 0 auto;
+    }
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding-bottom: 12px; border-bottom: 1px solid var(--border);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 16px; letter-spacing: -0.02em; }
+    .brand-dot {
+      width: 28px; height: 28px; border-radius: 8px; background: var(--lime); color: #111827;
+      display: flex; align-items: center; justify-content: center; font-size: 14px;
+    }
+    .controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .btn {
+      cursor: pointer; border: 1px solid var(--border); background: var(--card); color: var(--text);
+      padding: 7px 13px; border-radius: 10px; font-size: 12.5px; font-weight: 600;
+      transition: transform 0.12s, background 0.15s;
+    }
+    .btn:hover { background: rgba(255,255,255,0.12); transform: translateY(-1px); }
+    .btn-lime { background: var(--lime); color: #111827; border-color: transparent; font-weight: 800; }
+    .btn-lime:hover { background: #e3ff6b; }
+    .progress-track { height: 4px; background: rgba(255,255,255,0.08); border-radius: 99px; margin-top: 10px; overflow: hidden; }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, var(--periwinkle), var(--lime)); transition: width 0.25s ease; }
+
+    .stage {
+      flex: 1; display: flex; flex-direction: column; justify-content: center;
+      padding: 18px 0 10px; overflow-y: auto;
+    }
+    .slide-pill {
+      display: inline-block; padding: 5px 12px; border-radius: 99px; font-size: 11.5px;
+      font-weight: 800; letter-spacing: 0.04em; background: rgba(79,107,255,0.2);
+      color: #a5b4fc; border: 1px solid rgba(79,107,255,0.35); margin-bottom: 14px;
+      width: fit-content;
+    }
+    .slide-title {
+      font-size: clamp(28px, 3.8vw, 46px); font-weight: 800; line-height: 1.12;
+      letter-spacing: -0.03em; margin: 0 0 12px;
+    }
+    .slide-sub { font-size: clamp(15px, 1.5vw, 19px); color: var(--muted); margin: 0 0 24px; max-width: 860px; line-height: 1.5; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      padding: 18px 20px; backdrop-filter: blur(10px);
+    }
+    .card-accent { border-color: rgba(216,250,76,0.4); background: rgba(216,250,76,0.06); }
+    .card h3 { margin: 0 0 8px; font-size: 16px; font-weight: 700; color: #fff; display: flex; align-items: center; gap: 8px; }
+    .card p, .card li { margin: 0; font-size: 14px; color: #cbd5e1; line-height: 1.55; }
+    .card ul { margin: 6px 0 0; padding-left: 18px; }
+    .big-stat { font-size: 32px; font-weight: 800; color: var(--lime); margin-bottom: 4px; }
+    .url-box {
+      display: inline-flex; align-items: center; gap: 10px; padding: 12px 18px;
+      border-radius: 14px; background: rgba(79,107,255,0.16); border: 1.5px solid rgba(79,107,255,0.5);
+      font-size: 15px; font-weight: 700; color: #fff; text-decoration: none; margin-top: 8px;
+    }
+
+    .notes-box {
+      background: rgba(15, 23, 42, 0.9); border: 1px solid rgba(216,250,76,0.3);
+      border-radius: 14px; padding: 12px 16px; margin-top: 10px;
+    }
+    .notes-box.hidden { display: none; }
+    .notes-head { font-size: 11.5px; font-weight: 800; color: var(--lime); margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.04em; }
+    .notes-text { font-size: 13.5px; color: #e2e8f0; line-height: 1.55; margin: 0; }
+  </style>
+</head>
+<body>
+  <div class="deck">
+    <div class="topbar">
+      <div class="brand">
+        <div class="brand-dot">✦</div>
+        <span>NOVABAND ENGLISH</span>
+        <span id="slide-counter" style="font-size:12.5px;color:var(--muted);font-weight:600;margin-left:6px;">1 / 9</span>
+      </div>
+      <div class="controls">
+        <button class="btn" id="btn-notes" title="N tugmasi">🎙️ Gapirish matni: YOQILGAN</button>
+        <button class="btn" id="btn-fs" title="F tugmasi">⛶ To'liq ekran</button>
+        <a class="btn btn-lime" href="/" target="_blank">Saytni ochish ↗</a>
+        <button class="btn" id="btn-prev">← Oldingi</button>
+        <button class="btn btn-lime" id="btn-next">Keyingi →</button>
+      </div>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="progress-fill" style="width:11%;"></div></div>
+
+    <div class="stage" id="stage"></div>
+
+    <div class="notes-box" id="notes-box">
+      <div class="notes-head" id="notes-head">🎙️ Doskada nima deb gapirasiz (~45 soniya)</div>
+      <p class="notes-text" id="notes-text"></p>
+    </div>
+  </div>
+
+  <script>
+    const SLIDES = [
+      {
+        pill: '1-SLAYD • KIRISH',
+        title: 'Novaband English — Barcha IELTS mashqlari bitta joyda',
+        sub: 'Telegram kanallardan fayl qidirish, parol terish va PDF varaqlash o‘rniga — haqiqiy kompyuter imtihoni (CDI) formatida tayyorgarlik platformasi.',
+        html: `
+          <div class="grid">
+            <div class="card card-accent">
+              <div class="big-stat">200+</div>
+              <h3>To‘liq Imtihon Testlari</h3>
+              <p>100 ta Full Listening + 100 ta Full Reading testlari (haqiqiy 40 savollik CDI formatida).</p>
+            </div>
+            <div class="card">
+              <div class="big-stat" style="color:var(--sky);">44 ta</div>
+              <h3>Video Darslar Kursi</h3>
+              <p>32 ta Writing darsi + 4 ta Listening Masterclass + 8 ta Reading Masterclass.</p>
+            </div>
+            <div class="card">
+              <div class="big-stat" style="color:#a5b4fc;">200+</div>
+              <h3>Podcast, Maqola & O‘yinlar</h3>
+              <p>100 ta TED video (Script yozish), 100 ta Article (2x tarjima) va 6 ta so‘z o‘yini.</p>
+            </div>
+          </div>
+          <div style="margin-top:18px;">
+            <a class="url-box" href="/" target="_blank">🔗 Saytga kirish: <span id="live-origin"></span></a>
+          </div>
+        `,
+        time: '~45 soniya',
+        notes: 'Salom hammaga! Men IELTSga tayyorlanishda har kuni Telegramdan test, audio, PDF va video dars qidirib vaqt yo‘qotmaslik uchun o‘zimizga bitta yagona platforma qildim — Novaband English. Bugun 5–7 daqiqada sizlarga ham qanday ishlashini ko‘rsatib beraman, xohlasangiz hoziroq telefondan kirib ishlatishingiz mumkin.'
+      },
+      {
+        pill: '2-SLAYD • KIRISH & RO‘YXATDAN O‘TISH',
+        title: '10 soniyada kirish — Parol eslab qolish shart emas',
+        sub: 'Har bir o‘quvchi o‘z Ismi va Telefon raqami bilan kiradi. Barcha natijalar, lug‘at va XP ballari alohida saqlanadi.',
+        html: `
+          <div class="grid">
+            <div class="card">
+              <h3>1️⃣ Ro‘yxatdan o‘tish</h3>
+              <p>Ismingiz, telefon raqamingiz va maqsad qilgan IELTS balingizni (masalan, 7.5 yoki 8.0) kiritasiz.</p>
+            </div>
+            <div class="card">
+              <h3>2️⃣ Qayta kirish</h3>
+              <p>Keyingi safar "Kirish" bo‘limidan faqat ismingiz va raqamingizni yozasiz — SMS kod ham, murakkab parol ham so‘ramaydi.</p>
+            </div>
+            <div class="card card-accent">
+              <h3>3️⃣ Telefon + Kompyuter</h3>
+              <p>Dizayn Apple uslubida qilingan — telefonda ham, noutbukda ham ekranga to‘liq moslashadi.</p>
+            </div>
+          </div>
+        `,
+        time: '~40 soniya',
+        notes: 'Platformaga kirish juda oson: linkni ochganingizda Ism, Telefon raqam va maqsad IELTS balingizni yozasiz — tamom. SMS kod yoki murakkab parol yo‘q. Har kimning natijasi va lug‘ati o‘z profilida alohida saqlanadi.'
+      },
+      {
+        pill: '3-SLAYD • LISTENING (100 TEST + 4 VIDEO)',
+        title: 'Listening: 100 ta Full CDI Test + Video Darslar',
+        sub: 'Test 1–32 Cambridge audiolari bilan, Test 33–100 esa real imtihon mocklari — hammasi parolsiz va tayyor audio bilan.',
+        html: `
+          <div class="grid">
+            <div class="card">
+              <h3>🎧 Haqiqiy Imtihon Hisi</h3>
+              <ul>
+                <li>Testni <b>2 marta bossangiz</b> to‘liq ekranli CDI imtihoni ochiladi.</li>
+                <li>Part 1–4, 40 ta savol va uzluksiz audio pleyer.</li>
+              </ul>
+            </div>
+            <div class="card">
+              <h3>🎬 Listening Video Darslar (4 ta)</h3>
+              <ul>
+                <li>Multiple Choice savollarini xatosiz ishlash masterklassi.</li>
+                <li>Map Labelling savollari bo‘yicha video dars.</li>
+              </ul>
+            </div>
+            <div class="card card-accent">
+              <h3>📊 Oxirida Tahlil</h3>
+              <p>Test tugashi bilan to‘g‘ri/noto‘g‘ri javoblar va taxminiy IELTS Band balingiz chiqadi.</p>
+            </div>
+          </div>
+        `,
+        time: '~1 daqiqa',
+        notes: 'Listening bo‘limiga kirsangiz, tepasida 4 ta video masterklass bor — Multiple Choice va Map savollarini qanday yechish tushuntirilgan. Pastida esa 100 ta to‘liq imtihon testi turibdi. Istalgan testni 2 marta bossangiz, parolsiz va kanal reklamasisiz to‘g‘ridan-to‘g‘ri haqiqiy kompyuter imtihoni ochiladi.'
+      },
+      {
+        pill: '4-SLAYD • READING (100 TEST + 8 VIDEO)',
+        title: 'Reading: 60 daqiqalik Split-Screen CDI + 8 ta Video',
+        sub: 'Chap tomonda matn, o‘ng tomonda 40 ta savol — xuddi IDP / British Council kompyuter imtihonidek.',
+        html: `
+          <div class="grid">
+            <div class="card">
+              <h3>⏱️ 60 Daqiqa Taymer</h3>
+              <p>Vaqt taqsimotini (15 / 20 / 25 daqiqa) nazorat qilish uchun jonli taymer ishlaydi.</p>
+            </div>
+            <div class="card">
+              <h3>🎬 Reading Video Darslar (8 ta)</h3>
+              <p>True/False/Not Given, Matching Headings va tez o‘qish texnikalari bo‘yicha 8 ta video dars.</p>
+            </div>
+            <div class="card card-accent">
+              <h3>🔎 Avtomatik Tekshiruv</h3>
+              <p>40 ta savolni tugatib "Yakunlash"ni bossangiz, har bir savol bo‘yicha xatolar tahlili chiqadi.</p>
+            </div>
+          </div>
+        `,
+        time: '~50 soniya',
+        notes: 'Reading bo‘limida ham xuddi shunday: tepasida 8 ta video dars, pastida 100 ta to‘liq test bor. Testni ochganingizda chapda matn, o‘ngda savollar va 60 daqiqalik taymer turadi — imtihon kunidagi hayajonni yo‘qotish uchun juda foydali.'
+      },
+      {
+        pill: '5-SLAYD • WRITING COURSE (32 VIDEO DARS)',
+        title: 'Writing Course: 0 dan Band 8+ gacha 32 ta Video Dars',
+        sub: 'Task 1 (Line, Bar, Pie, Map, Process) va Task 2 ning barcha insho turlari ketma-ket tartiblangan.',
+        html: `
+          <div class="grid">
+            <div class="card card-accent">
+              <div class="big-stat">32</div>
+              <h3>Ketma-ket Darslar</h3>
+              <p>Lesson 1 dan Lesson 32 gacha — har bir savol turi alohida tushuntirilgan.</p>
+            </div>
+            <div class="card">
+              <h3>⚡ Qulay Video Pleyer</h3>
+              <p>Tezlikni <b>0.75x dan 2x gacha</b> oshirish, Oldingi/Keyingi darsga o‘tish va ko‘rilgan darslarni belgilash.</p>
+            </div>
+          </div>
+        `,
+        time: '~45 soniya',
+        notes: 'Chap menyuda "Writing Course (32)" bo‘limi bor. Bu yerda Task 1 va Task 2 ning barcha savol turlari bo‘yicha 32 ta ketma-ket video dars joylangan. Istalgan darsni bosib 1.5x yoki 2x tezlikda ko‘rib, tugatganingizni belgilab borishingiz mumkin.'
+      },
+      {
+        pill: '6-SLAYD • PODCASTS & SCRIPT YOZISH',
+        title: 'Podcasts (100): Eshitib yozish (Script Writing) mashqi',
+        sub: '100 ta TED-Ed videosini ko‘rish + Listening aniqligini oshiradigan eng kuchli diktant rejimi.',
+        html: `
+          <div class="grid">
+            <div class="card">
+              <h3>📺 Video Rejim</h3>
+              <p>Subtitr (CC) yoqish/o‘chirish va tezlikni <b>0.5x dan 3x gacha</b> boshqarish.</p>
+            </div>
+            <div class="card card-accent">
+              <h3>⌨️ Script Yozish (5 so‘z)</h3>
+              <ul>
+                <li>Video intro logosini tashlab, to‘g‘ri nutqdan boshlanadi.</li>
+                <li>Har <b>5 ta so‘zdan</b> keyin avtomatik to‘xtaydi — siz eshitganingizni yozasiz.</li>
+                <li><b>Tab</b> tugmasini bossangiz shu 5 ta so‘zni qayta eshittiradi!</li>
+              </ul>
+            </div>
+          </div>
+        `,
+        time: '~1 daqiqa',
+        notes: 'Podcasts bo‘limida 100 ta TED-Ed videosi bor. Eng zo‘r funksiyasi — "Script Yozish". Video intro musiqasini o‘tkazib yuborib, 5 ta so‘z aytadi va avtomatik to‘xtaydi. Siz eshitganingizni harfma-harf yozasiz. Eshitmay qolsangiz Tab ni bossangiz o‘sha joyini qayta qo‘yib beradi — Listening imlo xatolarini juda tez yo‘qotadi.'
+      },
+      {
+        pill: '7-SLAYD • ARTICLES (100) + 2x TARJIMA',
+        title: 'Articles (100): O‘qish + 2 marta bosib tarjima qilish',
+        sub: '100 ta inglizcha maqola PDF ko‘rinishida. Lug‘at izlab boshqa saytga o‘tish shart emas.',
+        html: `
+          <div class="grid">
+            <div class="card">
+              <h3>📖 100 ta Sara Maqola</h3>
+              <p>Turli akademik va hayotiy mavzular — Reading tezligini oshirish uchun juda qulay.</p>
+            </div>
+            <div class="card card-accent">
+              <h3>👆 2 Marta Bosish → Tarjima</h3>
+              <p>Bilmagan so‘zingiz ustiga <b>2 marta bossangiz</b> tarjimasi chiqadi va 1 tugma bilan shaxsiy lug‘atingizga qo‘shiladi!</p>
+            </div>
+          </div>
+        `,
+        time: '~45 soniya',
+        notes: 'Articles bo‘limida 100 ta maqola bor. Maqola o‘qiyotganda notanish so‘z chiqsa, Google Translate ga o‘tmasdan shunchaki so‘z ustiga 2 marta bosasiz — tarjimasi chiqadi va "Lug‘atga qo‘shish"ni bossangiz saqlanib qoladi.'
+      },
+      {
+        pill: '8-SLAYD • SO‘Z O‘YINLARI & REYTING',
+        title: 'So‘z O‘yinlari (6 ta) va Kursdoshlar Reytingi',
+        sub: 'Artikllardan saqlagan so‘zlaringizni zerikarli ro‘yxatda emas, 6 xil professional o‘yin orqali yodlaysiz.',
+        html: `
+          <div class="grid">
+            <div class="card">
+              <h3>🎮 6 ta Samarali O‘yin</h3>
+              <p>Context Cloze, Collocation Match, Synonym Precision, Flashcards, Spelling Sprint va Word Blitz.</p>
+            </div>
+            <div class="card card-accent">
+              <h3>🏆 Jonli Reyting</h3>
+              <p>Har bir test, diktant va o‘yin uchun XP yig‘iladi — guruhimiz bilan kim birinchi o‘ringa chiqishini kuzatib boramiz.</p>
+            </div>
+          </div>
+        `,
+        time: '~45 soniya',
+        notes: 'Saqlagan so‘zlaringizni yodlash uchun "So‘z O‘yinlari" bo‘limida 6 ta mashq bor. Yodlab bo‘lgan so‘zlaringizni o‘chirib tashlaysiz, yangilarini qo‘shasiz. Har bir bajargan mashqingiz uchun XP beriladi va Reytingda hammamizning natijamiz ko‘rinib turadi.'
+      },
+      {
+        pill: '9-SLAYD • KUNLIK REJA & JONLI DEMO',
+        title: '5 kunlik eng zo‘r tartib + Hozir sinab ko‘ramiz!',
+        sub: 'Kuniga atigi 1.5–2 soat ajratib 5 kunda imtihon texnikasini +0.5 / +1.0 Bandga ko‘tarish mumkin.',
+        html: `
+          <div class="grid">
+            <div class="card">
+              <h3>🌅 Ertalab (Listening)</h3>
+              <p>1 ta Full Listening Test + Tahlil + 10 daqiqa Podcast Script yozish.</p>
+            </div>
+            <div class="card">
+              <h3>☀️ Kunduzi (Vocab)</h3>
+              <p>1 ta Article o‘qish (2x tarjima) + 10 daqiqa So‘z O‘yinlari.</p>
+            </div>
+            <div class="card card-accent">
+              <h3>🌙 Kechqurun (Reading)</h3>
+              <p>1 ta Full Reading Test (60 daq taymer bilan) + Xatolar tahlili.</p>
+            </div>
+          </div>
+          <div style="margin-top:18px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;">
+            <a class="url-box" href="/" target="_blank">🚀 Saytda Jonli Ko‘rsatish →</a>
+            <span style="font-size:14px;color:var(--muted);">Savollar bormi?</span>
+          </div>
+        `,
+        time: '~1 daqiqa + Jonli Demo',
+        notes: 'Eng yaxshi natija uchun kunlik tartib: ertalab 1 ta Listening va 10 daqiqa Podcast diktant, kunduzi 1 ta Article, kechqurun 1 ta Reading test. Kelinglar, hozir saytni ochib, 1 ta Listening test va Podcast diktantni jonli ko‘rsatib beraman. Savollar bo‘lsa bemalol so‘ranglar!'
+      }
+    ];
+
+    let idx = 0;
+    let showNotes = true;
+
+    const stage = document.getElementById('stage');
+    const counter = document.getElementById('slide-counter');
+    const fill = document.getElementById('progress-fill');
+    const notesBox = document.getElementById('notes-box');
+    const notesHead = document.getElementById('notes-head');
+    const notesText = document.getElementById('notes-text');
+    const btnNotes = document.getElementById('btn-notes');
+
+    function renderSlide() {
+      const s = SLIDES[idx];
+      counter.textContent = `${idx + 1} / ${SLIDES.length}`;
+      fill.style.width = `${((idx + 1) / SLIDES.length) * 100}%`;
+      stage.innerHTML = `
+        <div class="slide-pill">${s.pill}</div>
+        <h1 class="slide-title">${s.title}</h1>
+        <p class="slide-sub">${s.sub}</p>
+        ${s.html}
+      `;
+      const lo = document.getElementById('live-origin');
+      if (lo) lo.textContent = window.location.origin;
+      notesHead.textContent = `🎙️ Doskada nima deb gapirasiz (${s.time})`;
+      notesText.textContent = s.notes;
+      notesBox.classList.toggle('hidden', !showNotes);
+    }
+
+    document.getElementById('btn-prev').onclick = () => { if (idx > 0) { idx--; renderSlide(); } };
+    document.getElementById('btn-next').onclick = () => { if (idx < SLIDES.length - 1) { idx++; renderSlide(); } };
+    btnNotes.onclick = () => {
+      showNotes = !showNotes;
+      btnNotes.textContent = showNotes ? '🎙️ Gapirish matni: YOQILGAN' : '🎙️ Gapirish matni: YASHIRILGAN';
+      renderSlide();
+    };
+    document.getElementById('btn-fs').onclick = () => {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
+      else document.exitFullscreen().catch(() => {});
+    };
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ') {
+        e.preventDefault();
+        if (idx < SLIDES.length - 1) { idx++; renderSlide(); }
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        if (idx > 0) { idx--; renderSlide(); }
+      } else if (e.key.toLowerCase() === 'n') {
+        btnNotes.click();
+      } else if (e.key.toLowerCase() === 'f') {
+        document.getElementById('btn-fs').click();
+      }
+    });
+
+    renderSlide();
+  </script>
+</body>
+</html>

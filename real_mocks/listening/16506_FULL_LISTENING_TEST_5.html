@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IELTS Listening - FULL TEST (DAY 50)</title>
+<style>
+body{--bg:#f5f5f5;--sur:#fff;--txt:#1a1a1a;--brd:#ddd;--nbg:#fff;--pbg:#f0f0f0;--pbd:#ccc;}
+body.wob{--bg:#111;--sur:#1e1e1e;--txt:#fff;--brd:#444;--nbg:#1e1e1e;--pbg:#2a2a2a;--pbd:#555;}
+body.yob{--bg:#111;--sur:#1e1e1e;--txt:#ffe600;--brd:#555;--nbg:#1e1e1e;--pbg:#252500;--pbd:#665500;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Segoe UI',Arial,sans-serif;background:var(--bg);color:var(--txt);font-size:15px;transition:background .2s,color .2s;}
+.tgbar{background:#229ED9;padding:0 14px;height:36px;display:flex;align-items:center;justify-content:center;position:sticky;top:0;z-index:301;gap:8px;}
+.tgbar-txt{color:#fff;font-size:13px;font-weight:600;}
+.nav{background:var(--nbg);border-bottom:1px solid var(--brd);padding:0 14px;height:48px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:36px;z-index:300;}
+.logo{color:#e31837;font-size:22px;font-weight:900;letter-spacing:1px;}
+.tbar{background:var(--sur);border-bottom:1px solid var(--brd);padding:6px 14px;display:flex;align-items:center;gap:8px;position:sticky;top:84px;z-index:299;min-height:40px;}
+.tbtn{display:none;align-items:center;gap:5px;padding:4px 11px;border-radius:4px;font-size:13px;font-weight:600;cursor:pointer;}
+.tbtn.hl{border:1px solid #c8a800;background:#fff9c4;color:#7a5e00;}
+.tbtn.cl{border:1px solid #d48080;background:#fff0f0;color:#8b1a1a;}
+.tbtn.show{display:flex;}
+.main{max-width:920px;margin:0 auto;padding:18px 18px 120px;}
+.stitle{font-weight:700;margin:22px 0 8px;font-size:16px;color:#e31837;}
+.instr{font-size:14px;margin-bottom:14px;line-height:1.5;}
+.card{background:var(--sur);border:1px solid var(--brd);border-radius:8px;padding:18px 20px;margin-bottom:20px;}
+.nc-line{font-size:14px;line-height:2.1;color:var(--txt);margin-bottom:8px;}
+.ai{display:inline-block;border:none;border-bottom:2px solid #bbb;background:transparent;color:var(--txt);font-size:14px;padding:1px 4px;min-width:130px;outline:none;}
+.ai.ok{border-bottom-color:#4CAF50;color:#1a7a1a;}
+.ai.no{border-bottom-color:#e03030;color:#cc1010;}
+.qn{font-weight:700;color:#e31837;margin-right:4px;}
+.mcqq{margin-bottom:14px;padding:12px 14px;background:var(--sur);border:1px solid var(--brd);border-radius:6px;}
+.opts{display:flex;flex-direction:column;gap:6px;}
+.ol{display:flex;align-items:flex-start;gap:9px;cursor:pointer;padding:6px 8px;border-radius:4px;user-select:none;}
+.ol:hover{background:rgba(91,123,219,.08);}
+.ol input{margin-top:3px;accent-color:#e31837;cursor:pointer;}
+.match-row{display:flex;align-items:center;gap:12px;margin-bottom:8px;padding:8px 12px;background:var(--sur);border:1px solid var(--brd);border-radius:5px;}
+.ml{width:28px;font-weight:700;flex-shrink:0;}
+.msel{min-width:68px;padding:5px 8px;border:1px solid var(--brd);border-radius:4px;background:var(--sur);color:var(--txt);}
+.option-box{background:#229ED9;color:#fff;padding:12px 16px;border-radius:8px;margin:15px 0 10px 0;font-size:14px;line-height:1.5;}
+.aplayer{background:var(--sur);border:1px solid var(--brd);border-radius:8px;padding:12px 16px;margin-bottom:20px;display:flex;align-items:center;gap:14px;}
+.pbtn{width:48px;height:48px;border-radius:50%;background:#e31837;color:#fff;font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;}
+.aprg{flex:1;}
+.abg{height:8px;background:#e0e0e0;border-radius:4px;cursor:pointer;position:relative;}
+.afill{height:100%;background:linear-gradient(90deg,#e31837,#ff4d4d);border-radius:4px;}
+.atime{font-size:13px;color:var(--txt);opacity:.8;}
+.anote{font-size:11px;color:#e31837;font-style:italic;text-align:center;margin-top:6px;}
+.subbtn-wrap{text-align:center;margin:32px 0;}
+.subbtn{padding:14px 48px;background:#e31837;color:#fff;border:none;border-radius:6px;font-size:16px;font-weight:700;cursor:pointer;}
+.rspanel{display:none;background:var(--sur);border:1px solid var(--brd);border-radius:8px;padding:22px;margin-top:30px;}
+.rspanel.show{display:block;}
+.rrow{display:flex;align-items:center;gap:10px;margin-bottom:9px;padding:9px 13px;border-radius:6px;}
+.rrow.rc{background:#f0fff4;border:1px solid #aadcaa;}
+.rrow.rw{background:#fff4f4;border:1px solid #e0aaaa;}
+.rnum{font-weight:700;width:32px;}
+.rq{flex:1;font-size:14px;}
+.rbdg{padding:3px 9px;border-radius:4px;font-size:13px;font-weight:700;}
+.rbdg.ok{background:#c6f0ce;color:#155a22;}
+.rbdg.no{background:#ffd0d0;color:#8b1010;}
+.scwrap{margin-top:18px;padding-top:14px;border-top:1px solid var(--brd);display:flex;align-items:center;gap:14px;}
+.scbig{font-size:28px;font-weight:900;color:#e31837;}
+.scbarbg{flex:1;height:14px;background:#eee;border-radius:8px;}
+.scbarfill{height:100%;background:#e31837;border-radius:8px;transition:width .8s ease;width:0%;}
+.sclbl{font-size:14px;font-weight:600;opacity:.75;}
+.ov{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:500;}
+.ov.open{display:block;}
+.mpnl{position:fixed;top:0;right:0;bottom:0;width:min(100vw,390px);background:var(--sur);z-index:501;display:flex;flex-direction:column;box-shadow:-4px 0 30px rgba(0,0,0,.2);transform:translateX(100%);transition:transform .3s cubic-bezier(.4,0,.2,1);}
+.mpnl.open{transform:translateX(0);}
+.mhd{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--brd);}
+.mhtitle{font-size:16px;font-weight:700;}
+.mclose{background:none;border:none;font-size:24px;cursor:pointer;color:var(--txt);line-height:1;padding:2px 6px;}
+.mback{background:none;border:none;font-size:15px;cursor:pointer;color:var(--txt);display:flex;align-items:center;gap:6px;font-weight:600;}
+.mbdy{flex:1;overflow-y:auto;padding:18px;}
+.opri{display:flex;align-items:center;gap:12px;width:100%;padding:15px 16px;background:#e31837;color:#fff;border:none;border-radius:6px;font-size:15px;font-weight:600;cursor:pointer;margin-bottom:10px;}
+.osgrp{border:1px solid var(--brd);border-radius:8px;overflow:hidden;}
+.osec{display:flex;align-items:center;gap:12px;width:100%;padding:14px 16px;background:var(--sur);color:var(--txt);border:none;border-bottom:1px solid var(--brd);font-size:15px;cursor:pointer;text-align:left;}
+.slist{border:1px solid var(--brd);border-radius:8px;overflow:hidden;}
+.sitem{display:flex;align-items:center;gap:12px;padding:14px 16px;background:var(--sur);border:none;border-bottom:1px solid var(--brd);font-size:15px;cursor:pointer;color:var(--txt);text-align:left;width:100%;}
+.cfpg{text-align:center;padding:32px 12px;}
+.cficon{font-size:56px;margin-bottom:14px;}
+.cfh{font-size:17px;font-weight:700;margin-bottom:10px;}
+.cfsub{font-size:14px;opacity:.7;margin-bottom:24px;line-height:1.6;}
+.cfbtn{padding:13px 40px;background:#e31837;color:#fff;border:none;border-radius:6px;font-size:15px;font-weight:700;cursor:pointer;}
+.uhl{background:#fff176;border-radius:3px;padding:0 2px;}
+</style>
+</head>
+<body>
+
+<a class="tgbar" href="https://t.me/jasurbekisaev" target="_blank"><span class="tgbar-txt">Jasurbek's blog</span></a>
+
+<div class="nav">  
+<button class="nico" onclick="openModal('main')">&#9776;</button>
+</div>
+
+<div class="tbar"> 
+<button class="tbtn hl" id="hlBtn" onclick="doHL()">✏️ Highlight</button> 
+<button class="tbtn cl" id="clBtn" onclick="clearLastHL()">🗑 Clear Highlight</button> 
+<span class="thint" id="thint">Select any text → Highlight</span>
+</div>
+
+<div class="main"> 
+
+<div class="aplayer"> 
+<button class="pbtn" id="playBtn" onclick="togglePlay()">▶</button> 
+<div class="aprg"> 
+<div class="abg" onclick="seekAU(event)"><div class="afill" id="afill" style="width:0%"></div></div> 
+<div class="atime" id="atime">0:00 / 0:00</div> 
+</div>  
+</div> 
+
+<!-- PART 1 -->
+<div class="stitle">SECTION 1 • Questions 1–10</div>
+<p class="instr">Complete the form below.<br>Write <strong>ONE WORD AND/OR NUMBER</strong> for each answer.</p>
+<div class="card">
+<p><strong>Superior Home Appliances – Customer Complaint Form</strong></p>
+<div class="nc-line">Example &nbsp;&nbsp; Type of appliance: fridge</div>
+<div class="nc-line">Name: Jessica Brown</div>
+<div class="nc-line">Tel: 5823 2210</div>
+<div class="nc-line">Under warranty: yes</div>
+<div class="nc-line">Model type: a <span class="qn">1</span><input class="ai" id="inp1" placeholder="word"> mount</div>
+<div class="nc-line">Model number: S 654 391 X</div>
+<div class="nc-line">Colour: <span class="qn">2</span><input class="ai" id="inp2" placeholder="word"></div>
+<div class="nc-line">Date of purchase: <span class="qn">3</span><input class="ai" id="inp3" placeholder="date"></div>
+<div class="nc-line"><strong>Problems:</strong></div>
+<div class="nc-line">• the <span class="qn">4</span><input class="ai" id="inp4" placeholder="word"> in the fridge sounded</div>
+<div class="nc-line">• freezer temperature is <span class="qn">5</span><input class="ai" id="inp5" placeholder="number"> degrees</div>
+<div class="nc-line">• main fridge not working</div>
+<div class="nc-line">Nearest service centre: Ken’s Appliances (near the <span class="qn">6</span><input class="ai" id="inp6" placeholder="word">)</div>
+<div class="nc-line"><strong>Comments:</strong></div>
+<div class="nc-line">• customer needs the fridge to store food for her <span class="qn">7</span><input class="ai" id="inp7" placeholder="word"> shop</div>
+<div class="nc-line">• value of food in fridge: $ <span class="qn">8</span><input class="ai" id="inp8" placeholder="number"></div>
+<div class="nc-line"><strong>To do:</strong></div>
+<div class="nc-line">• get the <span class="qn">9</span><input class="ai" id="inp9" placeholder="word"> to call her today</div>
+<div class="nc-line">• replace damaged <span class="qn">10</span><input class="ai" id="inp10" placeholder="word"></div>
+</div>
+
+<!-- PART 2 -->
+<div class="stitle">SECTION 2 • Questions 11–20</div>
+<p class="instr">Questions 11–14<br>Choose the correct answer.</p>
+<div class="card">
+<div class="mcqq" id="q11"><div class="qt"><span class="qnum">11.</span> People who act as hosts for Connections</div>
+<div class="opts">
+<label class="ol"><input type="radio" name="q11" value="A"> A. are given a little money.</label>
+<label class="ol"><input type="radio" name="q11" value="B"> B. do not receive payment.</label>
+<label class="ol"><input type="radio" name="q11" value="C"> C. can apply for expenses.</label>
+</div></div>
+
+<div class="mcqq" id="q12"><div class="qt"><span class="qnum">12.</span> Connections is for people from other countries who</div>
+<div class="opts">
+<label class="ol"><input type="radio" name="q12" value="A"> A. have difficulty making friends.</label>
+<label class="ol"><input type="radio" name="q12" value="B"> B. are looking for temporary work.</label>
+<label class="ol"><input type="radio" name="q12" value="C"> C. can offer language support.</label>
+</div></div>
+
+<div class="mcqq" id="q13"><div class="qt"><span class="qnum">13.</span> According to the speaker, what can a guest expect to do during their stay?</div>
+<div class="opts">
+<label class="ol"><input type="radio" name="q13" value="A"> A. cook food for their host family</label>
+<label class="ol"><input type="radio" name="q13" value="B"> B. explain their own family traditions</label>
+<label class="ol"><input type="radio" name="q13" value="C"> C. discuss matters of personal interest</label>
+</div></div>
+
+<div class="mcqq" id="q14"><div class="qt"><span class="qnum">14.</span> According to the speaker, a long-term benefit of the Connections scheme could be</div>
+<div class="opts">
+<label class="ol"><input type="radio" name="q14" value="A"> A. an increased understanding between cultures</label>
+<label class="ol"><input type="radio" name="q14" value="B"> B. a programme of weekly visits</label>
+<label class="ol"><input type="radio" name="q14" value="C"> C. more involvement from people of different communities</label>
+</div></div>
+</div>
+
+<p class="instr">Questions 15–20<br>Complete the flow-chart below.<br>Choose <strong>SIX</strong> correct answers, A–H, next to questions 15–20.</p>
+
+<div class="option-box">
+<strong>Options A–H</strong><br>
+A. acknowledgement &nbsp;&nbsp;&nbsp; B. decision &nbsp;&nbsp;&nbsp; C. identity &nbsp;&nbsp;&nbsp; D. an interview<br>
+E. legal status &nbsp;&nbsp;&nbsp; F. records &nbsp;&nbsp;&nbsp; G. rejection &nbsp;&nbsp;&nbsp; H. vetting
+</div>
+
+<div class="card">
+<div class="match-row"><span class="ml">15.</span><span class="mt">The applicant makes an initial phone call to the</span><select class="msel" id="sel15"><option value="">—</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option><option value="G">G</option><option value="H">H</option></select></div>
+<div class="match-row"><span class="ml">16.</span><span class="mt">The applicant sends in a reference to confirm his/her</span><select class="msel" id="sel16"><option value="">—</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option><option value="G">G</option><option value="H">H</option></select></div>
+<div class="match-row"><span class="ml">17.</span><span class="mt">The applicant returns the completed form with two photographs (one for</span><select class="msel" id="sel17"><option value="">—</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option><option value="G">G</option><option value="H">H</option></select> and one for the family).</div>
+<div class="match-row"><span class="ml">18.</span><span class="mt">The applicant receives</span><select class="msel" id="sel18"><option value="">—</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option><option value="G">G</option><option value="H">H</option></select> within seven days.</div>
+<div class="match-row"><span class="ml">19.</span><span class="mt">The applicant has</span><select class="msel" id="sel19"><option value="">—</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option><option value="G">G</option><option value="H">H</option></select> with a staff member.</div>
+<div class="match-row"><span class="ml">20.</span><span class="mt">The applicant receives a final</span><select class="msel" id="sel20"><option value="">—</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option><option value="G">G</option><option value="H">H</option></select> in writing.</div>
+</div>
+
+<!-- PART 3 -->
+<div class="stitle">SECTION 3 • Questions 21–30</div>
+<p class="instr">Questions 21–25<br>Choose the correct answer.</p>
+<div class="card">
+<div class="mcqq" id="q21"><div class="qt"><span class="qnum">21.</span> Why is Beth unconvinced that allergies are linked to vitamin D deficiency?</div>
+<div class="opts">
+<label class="ol"><input type="radio" name="q21" value="A"> A. because people’s diets have improved since the 1950s</label>
+<label class="ol"><input type="radio" name="q21" value="B"> B. because most people get enough vitamin D</label>
+<label class="ol"><input type="radio" name="q21" value="C"> C. because the evidence only applies in Britain</label>
+</div></div>
+
+<div class="mcqq" id="q22"><div class="qt"><span class="qnum">22.</span> Eliot explains that rising CO2 levels</div>
+<div class="opts">
+<label class="ol"><input type="radio" name="q22" value="A"> A. will mean distribution of pollen over a wider area</label>
+<label class="ol"><input type="radio" name="q22" value="B"> B. are having less impact on pollen than milder winters</label>
+<label class="ol"><input type="radio" name="q22" value="C"> C. are responsible for higher quantities of pollen</label>
+</div></div>
+
+<div class="mcqq" id="q23"><div class="qt"><span class="qnum">23.</span> What does Beth say about seasonal changes?</div>
+<div class="opts">
+<label class="ol"><input type="radio" name="q23" value="A"> A. There is no clear short-term trend for the arrival of spring</label>
+<label class="ol"><input type="radio" name="q23" value="B"> B. In general, spring is likely to continue arriving early</label>
+<label class="ol"><input type="radio" name="q23" value="C"> C. Springs are becoming milder and longer</label>
+</div></div>
+
+<div class="mcqq" id="q24"><div class="qt"><span class="qnum">24.</span> What point is made about the plant ragweed?</div>
+<div class="opts">
+<label class="ol"><input type="radio" name="q24" value="A"> A. it is spreading to more countries</label>
+<label class="ol"><input type="radio" name="q24" value="B"> B. it is the most widespread cause of allergies globally</label>
+<label class="ol"><input type="radio" name="q24" value="C"> C. it causes the most severe type of allergy</label>
+</div></div>
+
+<div class="mcqq" id="q25"><div class="qt"><span class="qnum">25.</span> Why is tree pollen a more serious problem in cities?</div>
+<div class="opts">
+<label class="ol"><input type="radio" name="q25" value="A"> A. Trees produce more pollen there</label>
+<label class="ol"><input type="radio" name="q25" value="B"> B. There is less to absorb the tree pollen</label>
+<label class="ol"><input type="radio" name="q25" value="C"> C. There is not enough control over tree-planting</label>
+</div></div>
+</div>
+
+<p class="instr">Questions 26–30<br>What comment is made about the seasonal changes in pollen in each of the following European countries?<br>Choose <strong>FIVE</strong> correct answers, A–G, next to questions 26–30.</p>
+
+<div class="option-box">
+<strong>Seasonal changes in pollen – Options</strong><br>
+A. greatest change recorded for oak pollen &nbsp;&nbsp;&nbsp; B. changes identified for two pollen types only<br>
+C. a longer season for grass pollen &nbsp;&nbsp;&nbsp; D. earlier start dates for all pollen types<br>
+E. significant change in start date of birch pollen &nbsp;&nbsp;&nbsp; F. little difference in start dates<br>
+G. information only available for birch pollen
+</div>
+
+<div class="card">
+<div class="match-row"><span class="ml">26.</span><span class="mt">Australia</span><select class="msel" id="sel26"><option value="">—</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option><option value="G">G</option></select></div>
+<div class="match-row"><span class="ml">27.</span><span class="mt">France</span><select class="msel" id="sel27"><option value="">—</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option><option value="G">G</option></select></div>
+<div class="match-row"><span class="ml">28.</span><span class="mt">The Netherlands</span><select class="msel" id="sel28"><option value="">—</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option><option value="G">G</option></select></div>
+<div class="match-row"><span class="ml">29.</span><span class="mt">Switzerland</span><select class="msel" id="sel29"><option value="">—</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option><option value="G">G</option></select></div>
+<div class="match-row"><span class="ml">30.</span><span class="mt">UK</span><select class="msel" id="sel30"><option value="">—</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option><option value="G">G</option></select></div>
+</div>
+
+<!-- PART 4 -->
+<div class="stitle">SECTION 4 • Questions 31–40</div>
+<p class="instr">Complete the notes below.<br>Write <strong>ONE WORD AND/OR A NUMBER</strong> for each answer.</p>
+<div class="card">
+<p><strong>Saffron</strong></p>
+<p>Saffron: a spice which comes from the crocus flower</p>
+<div class="nc-line"><strong>Cultivation and production</strong></div>
+<div class="nc-line">• Harvested in October</div>
+<div class="nc-line">• Number of stigmas needed for 50 grams: <span class="qn">31</span><input class="ai" id="inp31" placeholder="number"></div>
+<div class="nc-line">• Method of preservation: <span class="qn">32</span><input class="ai" id="inp32" placeholder="word"></div>
+<div class="nc-line">• Taste and aroma: like honey</div>
+<div class="nc-line">• Forms in which sold: as whole stigmas and as a <span class="qn">33</span><input class="ai" id="inp33" placeholder="word"></div>
+<div class="nc-line"><strong>Uses of saffron today</strong></div>
+<div class="nc-line">• To colour and flavour food in many countries, especially for making <span class="qn">34</span><input class="ai" id="inp34" placeholder="word"> dishes</div>
+<div class="nc-line"><strong>In medicine</strong></div>
+<div class="nc-line">• as a drug in treatment of problems affecting the <span class="qn">35</span><input class="ai" id="inp35" placeholder="word"></div>
+<div class="nc-line">• experiments with rats as protection from exposure to some types of <span class="qn">36</span><input class="ai" id="inp36" placeholder="word"></div>
+<div class="nc-line"><strong>History of saffron use</strong></div>
+<div class="nc-line">Ancient Crete → as a dye for <span class="qn">37</span><input class="ai" id="inp37" placeholder="word"></div>
+<div class="nc-line">Roman Empire</div>
+<div class="nc-line">• in oil used for the production of <span class="qn">38</span><input class="ai" id="inp38" placeholder="word"></div>
+<div class="nc-line">• as a <span class="qn">39</span><input class="ai" id="inp39" placeholder="word"> in public baths</div>
+<div class="nc-line">Persia (Iran) → as a dye used in the making of <span class="qn">40</span><input class="ai" id="inp40" placeholder="word"></div>
+</div>
+
+<div class="subbtn-wrap"> 
+<button class="subbtn" onclick="submitTest()">✔ SUBMIT FULL TEST</button> 
+</div> 
+
+<div class="rspanel" id="rspanel"> 
+<div class="rstitle">📋 Your Results — Full Listening Test</div> 
+<div id="rsContent"></div> 
+<div class="scwrap"> 
+<span class="scbig" id="scBig"></span> 
+<div class="scbarbg"><div class="scbarfill" id="scBarFill"></div></div> 
+<span class="sclbl" id="scLbl"></span> 
+</div> 
+</div>
+</div>
+
+<!-- FULL MODAL -->
+<div class="ov" id="ov" onclick="if(event.target.id==='ov')closeModal()"></div>
+<div class="mpnl" id="mpnl"> 
+  <div id="mpg-main" style="display:flex;flex-direction:column;height:100%">
+    <div class="mhd"><span class="mhtitle">Options</span><button class="mclose" onclick="closeModal()">✕</button></div> 
+    <div class="mbdy"> 
+      <button class="opri" onclick="openModal('submit')"><span>📤</span> Submit Answers <span class="oa">→</span></button> 
+      <div class="osgrp"> 
+        <button class="osec" onclick="openModal('contrast')"><span>◑</span> Contrast <span class="oa">→</span></button> 
+        <button class="osec" onclick="openModal('textsize')"><span>🔍</span> Text size <span class="oa">→</span></button> 
+      </div> 
+    </div> 
+  </div> 
+
+  <div id="mpg-contrast" style="display:none;flex-direction:column;height:100%">
+    <div class="mhd"><button class="mback" onclick="openModal('main')">← Options</button><span class="mhtitle">Contrast</span><button class="mclose" onclick="closeModal()">✕</button></div> 
+    <div class="mbdy"><div class="slist"> 
+      <button class="sitem active" onclick="setContrast('bow')">Black on white</button> 
+      <button class="sitem" onclick="setContrast('wob')">White on black</button> 
+      <button class="sitem" onclick="setContrast('yob')">Yellow on black</button> 
+    </div></div> 
+  </div> 
+
+  <div id="mpg-textsize" style="display:none;flex-direction:column;height:100%">
+    <div class="mhd"><button class="mback" onclick="openModal('main')">← Options</button><span class="mhtitle">Text size</span><button class="mclose" onclick="closeModal()">✕</button></div> 
+    <div class="mbdy"><div class="slist"> 
+      <button class="sitem active" onclick="setTsz('regular')">Regular</button> 
+      <button class="sitem" onclick="setTsz('large')">Large</button> 
+      <button class="sitem" onclick="setTsz('xlarge')">Extra large</button> 
+    </div></div> 
+  </div> 
+
+  <div id="mpg-submit" style="display:none;flex-direction:column;height:100%">
+    <div class="mhd"><button class="mback" onclick="openModal('main')">← Options</button><span class="mhtitle">Submit</span><button class="mclose" onclick="closeModal()">✕</button></div> 
+    <div class="mbdy">
+      <div class="cfpg"> 
+        <div class="cficon">📤</div>
+        <div class="cfh">Ready to submit the full test?</div> 
+        <div class="cfsub">You will see your score and correct answers.</div> 
+        <button class="cfbtn" onclick="confirmSubmit()">✔ Confirm & Submit</button> 
+      </div>
+    </div> 
+  </div>
+</div>
+
+<audio id="audioEl" src="https://audio.jukehost.co.uk/jnJC4pumwAYWUFNYI0AkDhAEeNi2RDZC"></audio>
+
+<script>
+/* JAVOBLAR - to'liq va to'g'ri */
+const ANS_TEXT = {
+1:'top',2:'silver',3:'12th January',4:'alarm',5:'10',6:'station',7:'sandwich',8:'180',9:'manager',10:'door',
+31:'14000',32:'drying',33:'powder',34:'rice',35:'eye',36:'lights',37:'clothes',38:'cosmetic',39:'perfume',40:'carpets'
+};
+
+const ANS_MCQ = {11:'B',12:'A',13:'C',14:'A',21:'C',22:'C',23:'A',24:'A',25:'B'};
+
+const ANS_MATCH = {
+15:'H',16:'C',17:'F',18:'A',19:'D',20:'B',
+26:'G',27:'B',28:'A',29:'D',30:'C'
+};
+
+/* AUDIO */
+const AU=document.getElementById('audioEl');let playing=false;
+AU.addEventListener('timeupdate',()=>{if(!AU.duration)return;document.getElementById('afill').style.width=(AU.currentTime/AU.duration*100)+'%';
+const ct=Math.floor(AU.currentTime),dt=Math.floor(AU.duration);
+document.getElementById('atime').textContent=Math.floor(ct/60)+':'+String(ct%60).padStart(2,'0')+' / '+Math.floor(dt/60)+':'+String(dt%60).padStart(2,'0');});
+function togglePlay(){if(!playing){AU.play().catch(()=>{});playing=true;document.getElementById('playBtn').innerHTML='⏸';}else{AU.pause();playing=false;document.getElementById('playBtn').innerHTML='▶';}}
+function seekAU(e){if(!AU.duration)return;const r=e.currentTarget.getBoundingClientRect();AU.currentTime=((e.clientX-r.left)/r.width)*AU.duration;}
+
+/* HIGHLIGHT */
+const hlStack=[];document.addEventListener('selectionchange',()=>{const sel=window.getSelection();const has=sel&&!sel.isCollapsed&&sel.toString().trim().length>0;document.getElementById('hlBtn').classList.toggle('show',has);document.getElementById('clBtn').classList.toggle('show',hlStack.length>0);});
+function doHL(){const sel=window.getSelection();if(!sel||sel.isCollapsed)return;const range=sel.getRangeAt(0);const span=document.createElement('span');span.className='uhl';range.surroundContents(span);hlStack.push(span);sel.removeAllRanges();}
+function clearLastHL(){if(!hlStack.length)return;const span=hlStack.pop();if(span&&span.parentNode){const p=span.parentNode;while(span.firstChild)p.insertBefore(span.firstChild,span);p.removeChild(span);p.normalize();}}
+
+/* MODAL */
+function openModal(pg){document.querySelectorAll('#mpg-main,#mpg-contrast,#mpg-textsize,#mpg-submit').forEach(el=>el.style.display='none');document.getElementById('mpg-'+pg).style.display='flex';document.getElementById('ov').classList.add('open');document.getElementById('mpnl').classList.add('open');}
+function closeModal(){document.getElementById('ov').classList.remove('open');document.getElementById('mpnl').classList.remove('open');}
+function setContrast(m){document.body.classList.remove('wob','yob');if(m==='wob')document.body.classList.add('wob');if(m==='yob')document.body.classList.add('yob');}
+function setTsz(s){document.body.classList.remove('tsz-L','tsz-XL');if(s==='large')document.body.classList.add('tsz-L');if(s==='xlarge')document.body.classList.add('tsz-XL');}
+function confirmSubmit(){closeModal();submitTest();}
+
+/* SUBMIT */
+function submitTest(){
+  let score=0,html='';
+  // Part 1
+  for(let i=1;i<=10;i++){const inp=document.getElementById('inp'+i);const val=inp?inp.value.trim():'';const ok=val.toLowerCase()===ANS_TEXT[i].toLowerCase();if(ok)score++;if(inp){inp.classList.remove('ok','no');inp.classList.add(ok?'ok':'no');}html+=`<div class="rrow ${ok?'rc':'rw'}"><span class="rnum">${i}.</span><span class="rq">Q${i}</span>${ok?'<span class="rbdg ok">✓ Correct</span>':`<span class="rbdg no">✗ Yours: <b>${val}</b> &nbsp; Answer: <b>${ANS_TEXT[i]}</b></span>`}</div>`;}
+  // Part 2 MCQ 11-14
+  for(let i=11;i<=14;i++){const rad=document.querySelector(`input[name="q${i}"]:checked`);const chosen=rad?rad.value:'';const ok=chosen===ANS_MCQ[i];if(ok)score++;const el=document.getElementById('q'+i);if(el){el.classList.remove('whl','rhl');el.classList.add(ok?'rhl':'whl');}html+=`<div class="rrow ${ok?'rc':'rw'}"><span class="rnum">${i}.</span><span class="rq">Q${i}</span>${ok?'<span class="rbdg ok">✓ Correct</span>':`<span class="rbdg no">✗ Yours: <b>${chosen}</b> &nbsp; Answer: <b>${ANS_MCQ[i]}</b></span>`}</div>`;}
+  // Part 2 Flow-chart 15-20
+  for(let i=15;i<=20;i++){const sel=document.getElementById('sel'+i);const chosen=sel?sel.value:'';const ok=chosen===ANS_MATCH[i];if(ok)score++;if(sel)sel.style.borderColor=ok?'#4CAF50':'#e03030';html+=`<div class="rrow ${ok?'rc':'rw'}"><span class="rnum">${i}.</span><span class="rq">Q${i}</span>${ok?'<span class="rbdg ok">✓ Correct</span>':`<span class="rbdg no">✗ Yours: <b>${chosen}</b> &nbsp; Answer: <b>${ANS_MATCH[i]}</b></span>`}</div>`;}
+  // Part 3 MCQ 21-25
+  for(let i=21;i<=25;i++){const rad=document.querySelector(`input[name="q${i}"]:checked`);const chosen=rad?rad.value:'';const ok=chosen===ANS_MCQ[i];if(ok)score++;const el=document.getElementById('q'+i);if(el){el.classList.remove('whl','rhl');el.classList.add(ok?'rhl':'whl');}html+=`<div class="rrow ${ok?'rc':'rw'}"><span class="rnum">${i}.</span><span class="rq">Q${i}</span>${ok?'<span class="rbdg ok">✓ Correct</span>':`<span class="rbdg no">✗ Yours: <b>${chosen}</b> &nbsp; Answer: <b>${ANS_MCQ[i]}</b></span>`}</div>`;}
+  // Part 3 Matching 26-30
+  for(let i=26;i<=30;i++){const sel=document.getElementById('sel'+i);const chosen=sel?sel.value:'';const ok=chosen===ANS_MATCH[i];if(ok)score++;if(sel)sel.style.borderColor=ok?'#4CAF50':'#e03030';html+=`<div class="rrow ${ok?'rc':'rw'}"><span class="rnum">${i}.</span><span class="rq">Q${i}</span>${ok?'<span class="rbdg ok">✓ Correct</span>':`<span class="rbdg no">✗ Yours: <b>${chosen}</b> &nbsp; Answer: <b>${ANS_MATCH[i]}</b></span>`}</div>`;}
+  // Part 4
+  for(let i=31;i<=40;i++){const inp=document.getElementById('inp'+i);const val=inp?inp.value.trim():'';const ok=val.toLowerCase()===ANS_TEXT[i].toLowerCase();if(ok)score++;if(inp){inp.classList.remove('ok','no');inp.classList.add(ok?'ok':'no');}html+=`<div class="rrow ${ok?'rc':'rw'}"><span class="rnum">${i}.</span><span class="rq">Q${i}</span>${ok?'<span class="rbdg ok">✓ Correct</span>':`<span class="rbdg no">✗ Yours: <b>${val}</b> &nbsp; Answer: <b>${ANS_TEXT[i]}</b></span>`}</div>`;}
+
+  document.getElementById('rsContent').innerHTML=html;
+  document.getElementById('scBig').textContent=score+' / 40';
+  const pct=Math.round(score/40*100);
+  setTimeout(()=>{document.getElementById('scBarFill').style.width=pct+'%';},80);
+  const band=pct>=90?'🏆 Band 8.5–9':pct>=75?'👍 Band 7–8':pct>=55?'📚 Band 5.5–6.5':'💪 Band 4–5';
+  document.getElementById('scLbl').textContent=band;
+  const p=document.getElementById('rspanel');p.classList.add('show');
+  setTimeout(()=>{p.scrollIntoView({behavior:'smooth'});},150);
+}
+</script>
+</body>
+</html>

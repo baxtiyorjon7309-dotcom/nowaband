@@ -1,0 +1,1393 @@
+
+
+
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IELTS Full CDI Mock Test 12</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<style>
+  :root{
+    --ielts-red:#d2122e;--border:#c9c9c9;--text:#1a1a1a;--muted:#6b6b6b;
+    --bg-panel:#f0f0f0;--focus-blue:#2b6fd6;--highlight:#ffe066;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;height:100%;font-family:Arial, Helvetica, sans-serif;color:var(--text);background:#fff;}
+  #app{height:100vh;display:flex;flex-direction:column;overflow:hidden;}
+
+  .brand-badge{position:relative;width:60px;height:60px;flex-shrink:0;display:flex;align-items:center;justify-content:center;text-decoration:none;cursor:pointer;}
+  .brand-badge .ring{position:absolute;inset:-4px;border-radius:50%;background:conic-gradient(from 0deg,#d2122e,#ff8a3d,#ffd23f,#2b6fd6,#d2122e);animation:spin 4s linear infinite;}
+  .brand-badge .photo{position:relative;width:52px;height:52px;border-radius:50%;object-fit:cover;border:2px solid #fff;z-index:2;animation:pulse 2.4s ease-in-out infinite;}
+  .brand-badge .photo-placeholder{display:block;background:#152a45;}
+  @keyframes spin{ to{ transform:rotate(360deg); } }
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(210,18,46,0.35);}50%{box-shadow:0 0 0 6px rgba(210,18,46,0);}}
+
+  /* Jasurbek Telegram promo banner */
+  .promo-banner{width:100%;min-height:72px;background:#152a45;color:#fff;display:flex;align-items:center;justify-content:center;gap:18px;padding:8px 18px;flex-shrink:0;box-shadow:0 1px 0 rgba(0,0,0,.18);}
+  .promo-banner .brand-badge{width:50px;height:50px;}
+  .promo-banner .brand-badge .photo{width:44px;height:44px;}
+  .promo-text{font-size:20px;font-weight:800;letter-spacing:.1px;white-space:nowrap;}
+  .promo-link{display:inline-flex;align-items:center;gap:8px;background:#39afe8;color:#fff;text-decoration:none;border:2px solid rgba(255,255,255,.75);border-radius:26px;padding:8px 18px;font-size:17px;font-weight:800;white-space:nowrap;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08);transition:transform .15s ease,filter .15s ease;}
+  .promo-link:hover{transform:translateY(-1px);filter:brightness(1.05);}
+  .promo-telegram-icon{width:24px;height:24px;border-radius:50%;background:#fff;color:#229ed9;display:inline-flex;align-items:center;justify-content:center;font-size:15px;line-height:1;}
+
+  .gate-screen{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;background:#f5f5f5;overflow:auto;}
+  .gate-card{background:#fff;border:1px solid var(--border);border-radius:4px;padding:40px 44px;width:380px;max-width:calc(100% - 32px);box-shadow:0 2px 10px rgba(0,0,0,0.08);text-align:center;margin:auto 16px;}
+  .gate-brand-row{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:8px;}
+  .gate-logo{font-size:28px;font-weight:800;color:var(--ielts-red);letter-spacing:1px;}
+  .gate-sub{font-size:13px;color:var(--muted);margin-bottom:28px;}
+  .gate-card label{display:block;text-align:left;font-size:13px;font-weight:bold;margin-bottom:6px;}
+  .gate-card input[type=text],.gate-card input[type=password]{width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:3px;font-size:15px;margin-bottom:18px;}
+  .gate-card input:focus{outline:2px solid var(--focus-blue);border-color:var(--focus-blue);}
+  .gate-btn{width:100%;padding:11px;background:#111;color:#fff;border:none;border-radius:3px;font-size:15px;cursor:pointer;}
+  .gate-btn:hover{background:#000;}
+  .gate-error{color:var(--ielts-red);font-size:13px;margin:-10px 0 14px;min-height:16px;text-align:left;}
+  .gate-footer{margin-top:18px;font-size:11px;color:#999;}
+  .gate-footer a{color:var(--focus-blue);text-decoration:none;}
+
+  .topbar{display:flex;align-items:center;justify-content:space-between;padding:8px 20px;border-bottom:1px solid var(--border);flex-shrink:0;background:#fff;min-height:62px;}
+  .topbar-left{display:flex;align-items:center;gap:14px;}
+  .ielts-logo{font-size:20px;font-weight:800;color:var(--ielts-red);letter-spacing:0.5px;}
+  .taker-id-block{font-size:12px;line-height:1.3;}
+  .taker-id-block .label{font-weight:bold;font-size:12px;}
+  .stage-label{font-size:11px;color:var(--ielts-red);font-weight:bold;text-transform:uppercase;letter-spacing:0.5px;}
+  .status-line{color:#333;font-size:12px;display:flex;align-items:center;gap:4px;font-weight:bold;}
+  .status-line.low{color:var(--ielts-red);}
+  .topbar-right{display:flex;align-items:center;gap:18px;font-size:18px;color:#222;}
+  .topbar-right .icon-btn{cursor:pointer;background:none;border:none;font-size:18px;color:#222;padding:4px;display:flex;align-items:center;}
+
+  .main-wrap{flex:1;display:flex;overflow:hidden;position:relative;}
+  .content-wrap{display:flex;flex:1;overflow:hidden;}
+
+  /* listening single-pane */
+  .content{flex:1;overflow-y:auto;padding:20px 24px 90px;}
+  /* reading/writing two-pane */
+  .left-pane{flex:1 1 45%;overflow-y:auto;padding:22px 26px;border-right:1px solid var(--border);font-size:14px;line-height:1.75;}
+  .right-pane{flex:1 1 55%;overflow-y:auto;padding:22px 26px 90px;}
+
+  .passage-title{font-size:17px;font-weight:800;margin-bottom:4px;}
+  .passage-sub{font-size:12px;color:var(--muted);margin-bottom:18px;}
+  .passage-para{margin-bottom:14px;display:flex;gap:10px;}
+  .para-letter{font-weight:bold;color:var(--ielts-red);flex-shrink:0;width:18px;}
+  .para-text{flex:1;}
+
+  .part-banner{background:var(--bg-panel);border:1px solid #ddd;border-radius:2px;padding:12px 16px;margin-bottom:18px;}
+  .part-banner b{font-size:14px;}
+  .part-banner div.instr{font-size:13px;margin-top:2px;}
+  .q-instructions{font-size:13px;margin-bottom:10px;}
+  .q-title{font-weight:bold;font-size:13px;}
+  .section-title{font-weight:bold;margin:18px 0 10px;font-size:14px;}
+
+  .notes-block{font-size:14px;line-height:2.1;}
+  .notes-row{margin:2px 0;}
+
+  input.blank{border:1px solid var(--focus-blue);border-radius:2px;padding:5px 8px;font-size:14px;width:140px;text-align:center;font-family:inherit;}
+  input.blank:focus{outline:none;border-color:var(--focus-blue);box-shadow:0 0 0 1px var(--focus-blue);}
+  select.blank-select,.tfng-row select{border:1px solid var(--focus-blue);border-radius:2px;padding:5px 6px;font-size:13px;font-family:inherit;background:#fafcff;width:150px;}
+
+  .mc-question{margin-bottom:20px;}
+  .mc-question .qnum{display:inline-block;border:1px solid #333;padding:1px 7px;font-size:12px;font-weight:bold;margin-right:6px;}
+  .mc-opts label{display:block;font-size:13px;margin:6px 0 0 22px;cursor:pointer;}
+  .mc-opts input{margin-right:8px;}
+  .multi-select-hint{font-size:12px;color:var(--muted);margin:0 0 8px 22px;}
+
+  .tfng-row{display:flex;align-items:center;gap:12px;margin-bottom:14px;font-size:13px;}
+  .tfng-row .qtext{flex:1;}
+  .help-select-row{display:flex;align-items:center;gap:10px;margin-bottom:12px;font-size:13px;}
+  .help-select-row .qnum{border:1px solid #333;padding:1px 7px;font-size:12px;font-weight:bold;}
+
+  .drag-pool{display:flex;flex-direction:column;gap:8px;width:230px;}
+  .drag-pool.wide{width:280px;}
+  .drag-item{border:1px solid #333;padding:8px 12px;font-size:13px;background:#fff;border-radius:2px;cursor:grab;user-select:none;}
+  .drag-item.big{padding:14px 16px;font-size:14px;font-weight:500;line-height:1.4;}
+  .drag-item.used{opacity:0.35;cursor:not-allowed;}
+  .drop-slot{border:1px dashed var(--focus-blue);min-width:60px;display:inline-flex;align-items:center;justify-content:center;padding:5px 8px;font-size:13px;min-height:16px;background:#fafcff;}
+  .drop-slot.big{min-width:260px;min-height:44px;padding:10px 14px;font-size:14px;}
+  .drop-slot.filled{border-style:solid;background:#eef4ff;}
+  .people-list{display:flex;flex-direction:column;gap:16px;}
+  .people-row{display:flex;align-items:center;gap:10px;}
+  .people-row .pname{width:220px;font-size:13px;}
+  .people-row.big-row{align-items:flex-start;}
+  .people-row.big-row .pname{padding-top:10px;}
+  .map-ref-wrap{margin-top:14px;text-align:left;}
+  .map-ref-wrap img{max-width:760px;width:100%;border:1px solid #999;border-radius:2px;}
+  .map-caption{font-size:11px;color:#777;margin-top:4px;}
+
+
+
+  /* drag-and-drop matching */
+  .drag-layout{display:flex;gap:22px;align-items:flex-start;flex-wrap:wrap;margin:14px 0 24px;}
+  .drag-question-list{flex:1;min-width:340px;display:flex;flex-direction:column;gap:12px;}
+  .drag-row{display:flex;align-items:flex-start;gap:10px;}
+  .drag-row .drag-prompt{flex:1;font-size:13px;line-height:1.55;padding-top:8px;}
+  .drag-pool{position:sticky;top:0;}
+  .drag-pool-title{font-size:12px;font-weight:bold;color:var(--ielts-red);margin-bottom:6px;}
+  .drag-item{cursor:grab;transition:opacity .15s,transform .15s,background .15s;}
+  .drag-item:active{cursor:grabbing;}
+  .drag-item.used{opacity:.35;cursor:grab;}
+  .drag-item.selected{outline:2px solid var(--focus-blue);background:#eef4ff;opacity:1;}
+  .drop-slot.match-slot{width:100%;min-height:42px;justify-content:space-between;text-align:left;gap:8px;}
+  .drop-slot.match-slot.compact{min-width:90px;width:120px;min-height:36px;}
+  .drop-slot.drag-over{background:#e7efff;border-style:solid;}
+  .drop-answer{flex:1;line-height:1.35;}
+  .clear-drop{border:none;background:transparent;color:var(--ielts-red);font-size:18px;line-height:1;cursor:pointer;padding:0 2px;}
+  .drag-help{font-size:11px;color:var(--muted);margin-top:-8px;margin-bottom:10px;}
+
+  /* draggable middle divider */
+  .pane-resizer{width:8px;flex:0 0 8px;cursor:col-resize;background:linear-gradient(90deg,#f7f7f7,#d9d9d9,#f7f7f7);border-left:1px solid #cfcfcf;border-right:1px solid #cfcfcf;position:relative;z-index:3;}
+  .pane-resizer:hover,.pane-resizer.dragging{background:#c8d8ff;}
+  .pane-resizer::after{content:"";position:absolute;top:50%;left:50%;width:2px;height:34px;transform:translate(-50%,-50%);border-left:2px dotted #777;}
+  .content-wrap.resizable{user-select:none;}
+
+  /* audio gate */
+  .audio-gate-overlay{position:absolute;inset:0;background:rgba(120,120,120,0.55);display:none;flex-direction:column;align-items:center;justify-content:center;z-index:30;color:#fff;text-align:center;}
+  .audio-gate-overlay.show{display:flex;}
+  .headphone-icon{font-size:70px;margin-bottom:10px;}
+  .audio-gate-overlay p{max-width:600px;font-size:14px;margin:6px 0 4px;}
+  .play-btn{margin-top:16px;background:#111;color:#fff;border:none;padding:10px 24px;font-size:15px;border-radius:3px;cursor:pointer;display:flex;align-items:center;gap:8px;}
+  .play-btn:hover{background:#000;}
+  .play-btn:disabled{background:#555;cursor:wait;}
+
+  /* nav arrows (listening only) */
+  .nav-arrows{position:absolute;right:20px;bottom:70px;display:none;gap:4px;}
+  .nav-arrows.show{display:flex;}
+  .nav-arrows button{width:44px;height:36px;background:#111;color:#fff;border:none;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;}
+  .nav-arrows button:disabled{background:#ccc;cursor:not-allowed;color:#888;}
+  .nav-arrows button:hover:not(:disabled){background:#000;}
+
+  /* writing task */
+  .task-title{font-size:16px;font-weight:800;margin-bottom:10px;}
+  .task-text{font-size:14px;margin-bottom:16px;}
+  .task-img-wrap{margin-top:14px;text-align:left;}
+  .task-img-wrap img{max-width:100%;border:1px solid #999;border-radius:2px;}
+  .task-img-caption{font-size:11px;color:#777;margin-top:6px;}
+  .answer-label{font-weight:bold;font-size:13px;margin-bottom:8px;}
+  textarea.answer-box{flex:1;min-height:340px;width:100%;border:1px solid var(--border);border-radius:3px;padding:14px 16px;font-size:14px;line-height:1.6;font-family:inherit;resize:vertical;}
+  textarea.answer-box:focus{outline:none;border-color:var(--focus-blue);box-shadow:0 0 0 1px var(--focus-blue);}
+  .word-count-row{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:12px;color:var(--muted);}
+  .word-count-row .wc-num{font-weight:bold;color:#333;}
+  .word-count-row .wc-num.ok{color:#1a8a3d;}
+  .word-count-row .wc-num.low{color:var(--ielts-red);}
+
+  .selection-menu{position:absolute;background:#fff;border:1px solid #999;box-shadow:0 2px 8px rgba(0,0,0,0.2);display:flex;z-index:50;border-radius:2px;}
+  .selection-menu button{border:none;background:none;padding:8px 12px;font-size:11px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;}
+  .selection-menu button:hover{background:#f0f0f0;}
+  .selection-menu button + button{border-left:1px solid #ddd;}
+  mark.hl{background:var(--highlight);}
+
+  .notes-panel{width:260px;border-left:1px solid var(--border);background:#f0f0f0;padding:16px;flex-shrink:0;display:none;overflow-y:auto;}
+  .notes-panel.open{display:block;}
+  .notes-panel-title{font-weight:bold;font-size:13px;margin-bottom:14px;color:var(--ielts-red);}
+  .notes-panel-empty{color:#555;font-size:13px;text-align:center;margin-top:40px;line-height:1.6;}
+  .note-entry{background:#fff;border:1px solid #ccc;border-radius:3px;padding:8px 10px;margin-bottom:10px;font-size:12px;}
+  .note-entry .quoted{font-style:italic;color:#333;margin-bottom:4px;}
+
+  .bottombar{border-top:1px solid var(--border);display:flex;align-items:center;padding:0 20px;height:52px;flex-shrink:0;background:#fff;font-size:13px;justify-content:space-between;overflow-x:auto;}
+  .part-nav-group{display:flex;align-items:center;gap:6px;flex-shrink:0;}
+  .part-nav-group .part-label{font-weight:bold;color:#333;white-space:nowrap;cursor:pointer;padding:4px 10px;border-radius:3px;}
+  .part-nav-group .part-label.active-part{color:#fff;background:var(--ielts-red);}
+  .qnum-btn{width:22px;height:22px;display:flex;align-items:center;justify-content:center;font-size:12px;border:1px solid transparent;color:#333;cursor:pointer;background:none;border-radius:2px;}
+  .qnum-btn.answered{color:var(--focus-blue);}
+  .part-count{color:#999;font-size:12px;white-space:nowrap;}
+  .submit-check{width:36px;height:36px;background:#f0f0f0;border:none;display:flex;align-items:center;justify-content:center;font-size:16px;cursor:pointer;color:#333;flex-shrink:0;}
+  .submit-check:hover{background:#e2e2e2;}
+
+  .menu-overlay{position:absolute;inset:0;background:#fff;z-index:40;display:none;flex-direction:column;}
+  .menu-overlay.open{display:flex;}
+  .menu-header{display:grid;grid-template-columns:96px 1fr 40px;align-items:center;padding:14px 16px;border-bottom:1px solid #eee;font-size:15px;font-weight:600;}
+  .menu-header .back-btn{grid-column:1;justify-self:start;background:none;border:none;cursor:pointer;font-size:14px;color:#111;display:none;align-items:center;gap:2px;padding:4px 0;white-space:nowrap;}
+  .menu-header .back-btn.show{display:flex;}
+  .menu-header .title-text{grid-column:2;text-align:center;font-size:15px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .menu-header .close-btn{grid-column:3;justify-self:end;background:none;border:none;cursor:pointer;font-size:18px;}
+  .menu-body{padding:20px;max-width:440px;margin:0 auto;width:100%;}
+  .menu-item{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border:1px solid #ddd;cursor:pointer;font-size:14px;}
+  .menu-item + .menu-item{border-top:none;}
+  .menu-item.danger{background:var(--ielts-red);color:#fff;border-color:var(--ielts-red);font-weight:600;}
+  .menu-item .chev{font-size:15px;}
+  .option-row{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border:1px solid #ddd;font-size:13px;cursor:pointer;}
+  .option-row + .option-row{border-top:none;}
+  .option-row .check{width:16px;color:#111;display:inline-block;}
+  .swatch{width:60px;height:22px;border:1px solid #999;display:flex;align-items:center;justify-content:center;gap:2px;}
+  .swatch .bar{width:3px;height:12px;}
+  .sw-bw .bar{background:#333;}
+  .sw-bw{background:#eee;}
+  .sw-wb{background:#111;}
+  .sw-wb .bar{background:#eee;}
+  .sw-yb{background:#111;}
+  .sw-yb .bar{background:#e8c400;}
+
+  /* Text size — applies to passage/question/task/answer content, including textareas */
+  .textsize-regular .content,.textsize-regular .left-pane,.textsize-regular .right-pane,.textsize-regular textarea.answer-box{font-size:13px;}
+  .textsize-large .content,.textsize-large .left-pane,.textsize-large .right-pane,.textsize-large textarea.answer-box{font-size:17px;}
+  .textsize-extralarge .content,.textsize-extralarge .left-pane,.textsize-extralarge .right-pane,.textsize-extralarge textarea.answer-box{font-size:21px;}
+
+  .final-action-btn{background:#fff;color:#111;border:1px solid #111;padding:7px 16px;border-radius:3px;font-size:12px;cursor:pointer;display:flex;align-items:center;gap:6px;white-space:nowrap;}
+  .final-action-btn:hover{background:#f2f2f2;}
+  .final-action-btn.primary{background:#111;color:#fff;}
+  .final-action-btn.primary:hover{background:#000;}
+  .transition-body{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-top:10px;gap:10px;}
+  .transition-body h2{font-size:18px;color:var(--ielts-red);margin:0;}
+  .transition-body p{font-size:13px;color:#333;margin:0;}
+
+  .results-wrap{padding:30px 40px;overflow-y:auto;height:100%;}
+  .results-wrap h1{color:var(--ielts-red);font-size:24px;margin-bottom:4px;}
+  .results-sub{color:#666;font-size:13px;margin-bottom:24px;}
+  .report-section{border:1px solid #ddd;border-radius:4px;padding:20px 24px;margin-bottom:22px;}
+  .report-section h2{font-size:16px;margin:0 0 14px;color:var(--ielts-red);}
+  .score-summary{display:flex;gap:24px;margin-bottom:18px;flex-wrap:wrap;}
+  .score-box{border:1px solid #ddd;border-radius:4px;padding:14px 22px;text-align:center;min-width:110px;}
+  .score-box .num{font-size:26px;font-weight:800;color:var(--ielts-red);}
+  .score-box .lbl{font-size:11px;color:#666;margin-top:4px;}
+  table.review-table{width:100%;border-collapse:collapse;font-size:12.5px;}
+  table.review-table th, table.review-table td{border:1px solid #ddd;padding:6px 8px;text-align:left;}
+  table.review-table th{background:var(--bg-panel);}
+  .ok{color:#1a8a3d;font-weight:bold;}
+  .no{color:var(--ielts-red);font-weight:bold;}
+  .report-answer{white-space:pre-wrap;font-size:13.5px;line-height:1.7;background:#fafafa;border:1px solid #eee;border-radius:3px;padding:14px 16px;margin-top:6px;}
+  .report-wc{font-size:11px;color:#888;margin-top:6px;}
+  .restart-btn,.download-btn{margin-top:10px;background:#111;color:#fff;border:none;padding:10px 22px;border-radius:3px;cursor:pointer;font-size:14px;margin-right:12px;}
+  .download-btn{background:var(--ielts-red);}
+  .brand-footer{margin-top:10px;padding-top:18px;border-top:1px solid #eee;display:flex;align-items:center;gap:12px;font-size:12px;color:#666;}
+  .brand-footer a{color:var(--focus-blue);text-decoration:none;font-weight:bold;}
+
+  body.contrast-wb .content-wrap,body.contrast-wb .main-wrap,body.contrast-wb .topbar,body.contrast-wb .bottombar,body.contrast-wb .content,body.contrast-wb .left-pane,body.contrast-wb .right-pane{background:#000 !important;color:#fff !important;}
+  body.contrast-wb .part-banner{background:#1a1a1a;border-color:#444;}
+  body.contrast-wb input.blank,body.contrast-wb select,body.contrast-wb .drop-slot,body.contrast-wb .drag-item,body.contrast-wb textarea.answer-box{background:#111;color:#fff;border-color:#666;}
+  body.contrast-wb .left-pane{border-color:#444;}
+
+  body.contrast-yb .content-wrap,body.contrast-yb .main-wrap,body.contrast-yb .topbar,body.contrast-yb .bottombar,body.contrast-yb .content,body.contrast-yb .left-pane,body.contrast-yb .right-pane{background:#000 !important;color:#f2d70a !important;}
+  body.contrast-yb .part-banner{background:#1a1a1a;border-color:#555;}
+  body.contrast-yb input.blank,body.contrast-yb select,body.contrast-yb .drop-slot,body.contrast-yb .drag-item,body.contrast-yb textarea.answer-box{background:#111;color:#f2d70a;border-color:#f2d70a;}
+  body.contrast-yb .left-pane{border-color:#555;}
+
+
+  .review-btn{margin-top:10px;background:#1a8a3d;color:#fff;border:none;padding:10px 22px;border-radius:3px;cursor:pointer;font-size:14px;margin-right:12px;font-weight:700;}
+  .review-btn:hover{filter:brightness(.95);}
+  .review-mode .blank:disabled,.review-mode select:disabled,.review-mode input:disabled,.review-mode textarea:disabled{opacity:1;color:inherit;-webkit-text-fill-color:inherit;cursor:default;}
+  .review-feedback{display:inline-flex;align-items:center;gap:6px;margin-left:8px;padding:3px 7px;border-radius:3px;font-size:12px;font-weight:700;vertical-align:middle;}
+  .review-feedback.correct{background:#e9f8ee;color:#137333;border:1px solid #9bd7ad;}
+  .review-feedback.wrong{background:#fff0f0;color:#b00020;border:1px solid #ef9a9a;}
+  .review-correct-answer{font-weight:600;color:#137333;}
+  .review-wrong-control{border-color:#d2122e !important;box-shadow:0 0 0 1px #d2122e !important;}
+  .review-correct-control{border-color:#1a8a3d !important;box-shadow:0 0 0 1px #1a8a3d !important;}
+  .review-multi-feedback{margin:7px 0 0 22px;}
+  .transcript-panel{flex:0 0 35%;max-width:540px;overflow-y:auto;border-left:1px solid var(--border);background:#fafafa;padding:18px 20px 80px;}
+  .transcript-title{position:sticky;top:-18px;background:#fafafa;padding:4px 0 10px;font-size:14px;font-weight:800;color:var(--ielts-red);border-bottom:1px solid #ddd;margin-bottom:12px;}
+  .transcript-text{white-space:pre-wrap;font-size:12.5px;line-height:1.65;color:#333;}
+  .review-stage-tabs{display:flex;gap:6px;align-items:center;flex-shrink:0;}
+  .review-tab,.review-part-btn,.review-report-btn{border:1px solid #bbb;background:#fff;padding:6px 10px;border-radius:3px;font-size:12px;cursor:pointer;white-space:nowrap;}
+  .review-tab.active,.review-part-btn.active{background:var(--ielts-red);border-color:var(--ielts-red);color:#fff;font-weight:700;}
+  .review-report-btn{background:#111;color:#fff;border-color:#111;font-weight:700;margin-left:auto;}
+  .review-saved-note{background:#eef4ff;border:1px solid #aac3ef;border-radius:3px;padding:9px 12px;margin-bottom:10px;font-size:12px;font-weight:700;color:#214f93;}
+  @media(max-width:900px){.transcript-panel{max-width:none;flex:0 0 auto;max-height:42vh;border-left:none;border-top:1px solid var(--border);}.review-stage-tabs{gap:3px}.review-tab,.review-part-btn,.review-report-btn{padding:5px 7px;font-size:11px;}}
+
+  .hidden{display:none !important;}
+
+  @media (max-width:900px){
+    .promo-banner{min-height:60px;gap:8px;padding:7px 10px;flex-wrap:wrap;}
+    .promo-banner .brand-badge{width:40px;height:40px;}
+    .promo-banner .brand-badge .photo{width:34px;height:34px;}
+    .promo-text{font-size:14px;white-space:normal;text-align:center;}
+    .promo-link{font-size:13px;padding:6px 11px;}
+    .promo-telegram-icon{width:20px;height:20px;font-size:12px;}
+    .content-wrap{flex-direction:column;}
+    .left-pane{border-right:none;border-bottom:1px solid var(--border);max-height:42vh;}
+    .notes-panel{position:absolute;right:0;top:0;bottom:0;z-index:45;}
+  }
+</style>
+</head>
+<body>
+<div id="app">
+
+  <!-- PASSWORD -->
+  <div class="gate-screen" id="screen-password">
+    <div class="promo-banner">
+      <div class="promo-text">For the authentic tests, join</div>
+      <a class="promo-link" href="https://t.me/+1meJNfCKsg85ODQ6" target="_blank" rel="noopener" aria-label="Open @jasurbekisaev on Telegram">
+        <span class="promo-telegram-icon">➤</span><span>@jasurbekisaev</span>
+      </a>
+    </div>
+    <div class="gate-card">
+      <div class="gate-brand-row">
+        <div class="gate-logo">IELTS</div>
+      </div>
+      <div class="gate-sub">Full Mock Test</div>
+      <label for="pwd-input">Enter Password</label>
+      <input type="password" id="pwd-input" placeholder="Password" autocomplete="off">
+      <div class="gate-error" id="pwd-error"></div>
+      <button class="gate-btn" id="pwd-submit">Continue</button>
+      <div class="gate-footer">Full Mock Test — <a href="https://t.me/+1meJNfCKsg85ODQ6" target="_blank" rel="noopener">Jasurbek's blog</a></div>
+    </div>
+  </div>
+
+  <!-- ID -->
+  <div class="gate-screen hidden" id="screen-id">
+    <div class="promo-banner">
+      <div class="promo-text">For the authentic tests, join</div>
+      <a class="promo-link" href="https://t.me/+1meJNfCKsg85ODQ6" target="_blank" rel="noopener" aria-label="Open @jasurbekisaev on Telegram">
+        <span class="promo-telegram-icon">➤</span><span>@jasurbekisaev</span>
+      </a>
+    </div>
+    <div class="gate-card">
+      <div class="gate-brand-row">
+        <div class="gate-logo">IELTS</div>
+      </div>
+      <div class="gate-sub">Enter your Test Taker ID</div>
+      <label for="id-input">Test Taker ID</label>
+      <input type="text" id="id-input" placeholder="e.g. 123456789" autocomplete="off">
+      <div class="gate-error" id="id-error"></div>
+      <button class="gate-btn" id="id-submit">Start Test</button>
+      <div class="gate-footer">Full Mock Test — <a href="https://t.me/+1meJNfCKsg85ODQ6" target="_blank" rel="noopener">Jasurbek's blog</a></div>
+    </div>
+  </div>
+
+  <!-- TEST SHELL (shared by Listening / Reading / Writing) -->
+  <div class="hidden" id="screen-test" style="height:100%;display:flex;flex-direction:column;">
+    <div class="promo-banner">
+      <div class="promo-text">For the authentic tests, join</div>
+      <a class="promo-link" href="https://t.me/+1meJNfCKsg85ODQ6" target="_blank" rel="noopener" aria-label="Open @jasurbekisaev on Telegram">
+        <span class="promo-telegram-icon">➤</span><span>@jasurbekisaev</span>
+      </a>
+    </div>
+    <div class="topbar">
+      <div class="topbar-left">
+        <div class="ielts-logo">IELTS</div>
+        <div class="taker-id-block">
+          <div class="stage-label" id="stage-label">Listening</div>
+          <div><span class="label">Test taker ID:</span> <span id="taker-id-display" style="color:#333;"></span></div>
+          <div class="status-line" id="status-line">—</div>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <span title="Connection">📶</span>
+        <span title="Notifications">🔔</span>
+        <button class="icon-btn" id="hamburger-btn" title="Menu">☰</button>
+        <button class="icon-btn" id="notes-toggle-btn" title="Notes">✏️</button>
+      </div>
+    </div>
+
+    <div class="main-wrap">
+      <div class="content-wrap" id="content-wrap"><!-- populated by JS per stage --></div>
+
+      <div class="notes-panel" id="notes-panel">
+        <div class="notes-panel-title">Notes</div>
+        <div id="notes-list"></div>
+      </div>
+
+      <div class="audio-gate-overlay" id="audio-gate-overlay">
+        <div class="headphone-icon">🎧</div>
+        <p>You will be listening to an audio clip during this test. You will not be permitted to pause or rewind the audio while answering the questions.</p>
+        <p><b>To continue, click Play.</b></p>
+        <button class="play-btn" id="play-audio-btn">▶ Play</button>
+      </div>
+
+      <div class="menu-overlay" id="menu-overlay">
+        <div class="menu-header">
+          <button class="back-btn" id="menu-back-btn">‹ Options</button>
+          <span id="menu-header-title" class="title-text">Options</span>
+          <button class="close-btn" id="menu-close-btn">✕</button>
+        </div>
+        <div class="menu-body">
+          <div id="menu-root-view">
+            <div class="menu-item danger" id="menu-submit-btn" style="margin-bottom:16px;"><span>🚀 Go to submission page</span><span class="chev">›</span></div>
+            <div class="menu-item" id="menu-contrast-btn"><span>◐ Contrast</span><span class="chev">›</span></div>
+            <div class="menu-item" id="menu-textsize-btn"><span>🔍 Text size</span><span class="chev">›</span></div>
+          </div>
+          <div id="menu-contrast-view" class="hidden">
+            <div class="option-row" data-contrast="bw"><span><span class="check">✔</span> Black on white</span><span class="swatch sw-bw"><span class="bar"></span><span class="bar"></span><span class="bar"></span></span></div>
+            <div class="option-row" data-contrast="wb"><span><span class="check"></span> White on black</span><span class="swatch sw-wb"><span class="bar"></span><span class="bar"></span><span class="bar"></span></span></div>
+            <div class="option-row" data-contrast="yb"><span><span class="check"></span> Yellow on black</span><span class="swatch sw-yb"><span class="bar"></span><span class="bar"></span><span class="bar"></span></span></div>
+          </div>
+          <div id="menu-textsize-view" class="hidden">
+            <div class="option-row" data-textsize="regular"><span><span class="check">✔</span> Regular</span></div>
+            <div class="option-row" data-textsize="large"><span><span class="check"></span> Large</span></div>
+            <div class="option-row" data-textsize="extralarge"><span><span class="check"></span> Extra large</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="nav-arrows" id="nav-arrows">
+        <button id="prev-btn">←</button>
+        <button id="next-btn">→</button>
+      </div>
+    </div>
+
+    <div class="bottombar" id="bottombar"></div>
+  </div>
+
+  <!-- TRANSITION (reused between Listening→Reading and Reading→Writing) -->
+  <div class="hidden" id="screen-transition" style="height:100%;display:flex;flex-direction:column;position:relative;">
+    <div class="promo-banner">
+      <div class="promo-text">For the authentic tests, join</div>
+      <a class="promo-link" href="https://t.me/+1meJNfCKsg85ODQ6" target="_blank" rel="noopener" aria-label="Open @jasurbekisaev on Telegram">
+        <span class="promo-telegram-icon">➤</span><span>@jasurbekisaev</span>
+      </a>
+    </div>
+    <div class="topbar">
+      <div class="topbar-left">
+        <div class="ielts-logo">IELTS</div>
+        <div class="taker-id-block">
+          <div><span class="label">Test taker ID:</span> <span id="taker-id-display-t" style="color:#333;"></span></div>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <button class="final-action-btn" id="transition-back-btn">← Back</button>
+        <button class="final-action-btn primary" id="transition-next-btn">Next ✈</button>
+      </div>
+    </div>
+    <div class="transition-body">
+      <h2 id="transition-title">Section complete</h2>
+      <p id="transition-msg">Click Next to continue.</p>
+    </div>
+    <div class="bottombar"></div>
+  </div>
+
+  <!-- RESULTS / FINAL REPORT -->
+  <div class="hidden results-wrap" id="screen-results">
+    <h1>IELTS Full CDI Mock Test 12 — Report</h1>
+    <div class="results-sub">Test taker ID: <span id="results-taker-id"></span></div>
+
+    <div class="report-section">
+      <h2>Listening — Checked</h2>
+      <div class="score-summary">
+        <div class="score-box"><div class="num" id="l-score-correct">0</div><div class="lbl">Correct</div></div>
+        <div class="score-box"><div class="num">40</div><div class="lbl">Total</div></div>
+        <div class="score-box"><div class="num" id="l-score-band">0.0</div><div class="lbl">Est. Band</div></div>
+      </div>
+      <table class="review-table"><thead><tr><th style="width:50px;">Q#</th><th>Your Answer</th><th>Correct Answer</th><th style="width:60px;">Result</th></tr></thead><tbody id="l-review-body"></tbody></table>
+    </div>
+
+    <div class="report-section">
+      <h2>Reading — Checked</h2>
+      <div class="score-summary">
+        <div class="score-box"><div class="num" id="r-score-correct">0</div><div class="lbl">Correct</div></div>
+        <div class="score-box"><div class="num">40</div><div class="lbl">Total</div></div>
+        <div class="score-box"><div class="num" id="r-score-band">0.0</div><div class="lbl">Est. Band</div></div>
+      </div>
+      <table class="review-table"><thead><tr><th style="width:50px;">Q#</th><th>Your Answer</th><th>Correct Answer</th><th style="width:60px;">Result</th></tr></thead><tbody id="r-review-body"></tbody></table>
+    </div>
+
+    <div class="report-section">
+      <h2>Writing — Saved (not scored)</h2>
+      <b style="font-size:13px;">Task 1</b>
+      <div class="report-answer" id="w1-answer"></div>
+      <div class="report-wc" id="w1-wc"></div>
+      <b style="font-size:13px;display:block;margin-top:16px;">Task 2</b>
+      <div class="report-answer" id="w2-answer"></div>
+      <div class="report-wc" id="w2-wc"></div>
+    </div>
+
+    <button class="review-btn" id="review-test-btn">🔎 Review Test</button>
+    <button class="download-btn" id="download-pdf-btn">⬇ Download Full Report as PDF</button>
+    <button class="restart-btn" id="restart-btn">Restart Test</button>
+
+    <div class="brand-footer">
+      <span>📢</span><span>Full Mock Test — <a href="https://t.me/+1meJNfCKsg85ODQ6" target="_blank" rel="noopener">Jasurbek's blog (Telegram)</a></span>
+    </div>
+  </div>
+
+</div>
+
+<audio id="test-audio" preload="auto" src="https://audio.jukehost.co.uk/019fcc48-7925-7328-bf1f-c180de41db60"></audio>
+
+<script>
+(() => {
+  const REQUIRED_PASSWORD = "jasurbekisaev";
+  const MAP_IMAGE_SRC = "";
+  const TASK1_IMG = "https://engnovatewebsitestorage.blob.core.windows.net/ielts-writing-task-1-images/8b07851869a75868";
+  const LISTENING_TRANSCRIPTS = {"1":"(0:09) Section 1. You will hear a man telephoning to ask for information about swimming lessons. (0:17) First, you have some time to look at questions 1 to 6 on page 2. (0:53) You will see that there is an example that has been done for you. (0:57) On this occasion only, the conversation relating to this will be played first.\n(1:06) Hello, City Swim School. (1:09) Oh, hello. Er, I wanted to ask about swimming lessons.\nThat's in a class, not individual. (1:16) Right. Well, we do group lessons at various levels.\n(1:21) To start off with, we have what we call the Water Babies class. (1:28) The first class is called Water Babies. So, babies has been written in the space.\n(1:36) Now we shall begin. (1:39) You should answer the questions as you listen because you will not hear the recording a second time. (1:46) Listen carefully and answer questions 1 to 6. (1:54) Hello, City Swim School.\n(1:56) Oh, hello. Er, I wanted to ask about swimming lessons. That's in a class, not individual.\n(2:03) Right. Well, we do group lessons at various levels. (2:08) To start off with, we have what we call the Water Babies class.\n(2:13) That's for babies of three months and over. (2:16) Really? As young as that? (2:17) Yes, that's really the best time to start. (2:21) Right.\nWell, we do have a baby, so I'll make a note of that. (2:26) What do they actually do in the lessons? (2:29) Well, the main aim is just to familiarise them with the water so they feel at ease there. (2:35) They get the children to enjoy themselves.\n(2:38) They have lots of toys and things they can use to play with in the water. (2:43) Right. And how much do the lessons cost? (2:46) They're held on Tuesday mornings and each lesson costs £3.80. (2:53) It's not really a course as such.\n(2:55) OK. Well, I'll talk to my wife about that. (2:59) Er, but I was actually ringing about lessons for me.\n(3:03) OK. So, are you a beginner? (3:06) Not exactly, but I'm not very good. (3:09) Well, the beginners' classes are really for people who don't have any experience of swimming.\n(3:16) They aim to teach you techniques for breathing in the water (3:19) and they get you to do things like put your head underwater and open your eyes. (3:23) OK. I can do that.\n(3:26) And by the end of the course, they aim to have you swimming 5 metres. (3:31) I think I can probably just about do that. (3:35) OK.\nSo, you'd be better in the intermediate class then. (3:40) That's where you learn the main swimming strokes. (3:43) Front stroke, back stroke and so on.\n(3:46) What about diving? (3:48) Yes, they teach you how to do that. (3:50) And you'd also do some underwater swimming. (3:54) Not with a tank or anything? (3:56) Oh no, not scuba, just ordinary underwater swimming.\n(4:02) And in the intermediate course, you also look at water safety, (4:06) both in the pool and when swimming in other places. (4:10) OK. Well, that sounds the right level for me, I think.\n(4:14) So, how much does that cost? (4:17) £61 for a course. That's 10 lessons. (4:21) Can you tell me a bit more about the class? (4:23) How many people would there be in it? (4:25) Well, the intermediate class is usually around 8 to 10.\n(4:30) That's what we aim at, though occasionally it might go up to 12. (4:35) OK. That sounds quite a reasonable size, not too many.\n(4:38) And the class is for adults, is it? (4:41) Yes. (4:42) OK. And just out of interest, is there an advanced class? (4:47) Yes, they focus on developing more efficient swimming techniques (4:51) and on working on your speed.\n(4:54) And they also prepare you for competitive swimming. (4:57) OK. Now, I think I'd want to start with the intermediate one, really.\n(5:06) Before you hear the rest of the conversation, (5:09) you have some time to look at questions 7 to 10 on page 3. (5:33) Now listen and answer questions 7 to 10. (5:41) Now, is there anything special I need to know? (5:45) Well, the classes are on Tuesdays and the first lesson is on January 13th. (5:51) So, you need to register before then.\n(5:54) January 8th is the latest, but it's filling up quickly, (5:58) so I'd do it straight away. (6:00) You can pick up a form here or get one off the internet. (6:03) And classes are at 7.30pm. (6:06) Right.\nThen I just roll up with my swimming trunks? (6:10) Do I have to bring my own towel? (6:12) That's right. We provide all participants with a swimming hat, though. (6:17) Oh.\nI don't usually wear one. (6:20) Well, we do insist on it, actually. (6:22) It helps the instructor to identify you, apart from anything else.\n(6:27) Oh, and don't forget you need a 20p coin for the locker. (6:30) Oh, OK. Right.\nWell, I've been meaning to do this for ages. (6:36) I really need to get some more exercise, (6:38) and everyone says swimming is good for your health. (6:41) Yes, and a lot of people find it improves their confidence, too.\n(6:45) And of course it could save your life, or even someone else's. (6:49) That's right. OK.\nWell, thanks very much. Goodbye. (6:54) Goodbye.\n(6:58) That is the end of Section 1. (7:00) You now have half a minute to check your answers.","2":"(7:32) Section 2. (7:34) You will hear an audio guide introducing visitors to a museum. (7:39) First, you have some time to look at questions 11 to 15 on page 3. (8:14) Now listen carefully and answer questions 11 to 15.\n(8:21) Welcome to the Global Museum, (8:24) located at the heart of this truly multicultural city, (8:27) which is home to more than 60 different nationalities. (8:32) The museum has a number of exciting displays and exhibitions, (8:35) and this audio guide is designed to help you make the most of your visit. (8:40) Altogether, the museum has 18 different galleries, (8:43) and this season sees the opening of three new exhibitions.\n(8:47) We recommend that you begin your tour by visiting this season's highlights. (8:52) The Heritage Clothes exhibition is located in Gallery 5 of the museum. (8:58) People who live in the area have spent two years preparing this exhibition, (9:03) which brings together some of the fascinating garments (9:06) traditionally worn in their own communities.\n(9:09) They research the history of their community's clothing traditions (9:12) and the customs and rituals associated with them. (9:16) Altogether, 16 countries are represented, (9:19) from Ghana to Korea, from Turkey to Nepal. (9:24) The photographs that accompany each display case (9:26) were taken by some of the city college students who are studying design (9:30) and show the clothes being modelled by the real people who wear them (9:34) in the course of their everyday lives.\n(9:37) Another highlight this season is the exhibition called Toys from the Past, (9:42) which can be found in Gallery 9. (9:45) This exhibition, which will appeal to people of all ages, (9:48) is on tour throughout the country and will be here for 10 weeks only. (9:53) The exhibits include dolls made over 100 years ago (9:56) with beautiful porcelain faces and, in some cases, real hair. (10:02) The collection covers the favourite toys, (10:05) such as wooden train sets from many different generations, (10:08) and provides plenty of interest for children and adults.\n(10:12) The gigantic board games, which are laid out on the gallery floor, (10:16) are one of the most popular activities in the exhibition (10:19) and should not be missed. (10:21) This exhibition concludes with a special display of miniature toys. (10:26) These small objects are on loan from countries all over the world (10:30) and, in some cases, measure no more than a few centimetres.\n(10:35) There's a tiny car made from matchsticks, (10:37) a toy aeroplane complete with pilot and passengers made out of seashells, (10:42) and some exquisite little buildings no higher than 4 centimetres. (10:50) Before you hear the rest of the talk, (10:52) you have some time to look at questions 16 to 20 on pages 3 and 4. (11:27) Now listen and answer questions 16 to 20. (11:34) The final gallery highlight of the season is the Biscuit Gallery, number 15.\n(11:40) Many years ago, this city was famous for its biscuits, (11:43) although today the factory no longer exists. (11:47) Did you know, for example, (11:48) that before biscuits were packed in paper or cardboard boxes, (11:53) biscuit tins were fashion items? (11:55) The factory made tins, round, square, triangular, hexagonal, (12:01) for a whole range of different occasions, (12:03) to celebrate national events, festivals, famous faces and so on. (12:08) One fascinating display deals with people's favourite biscuits.\n(12:13) There are sweet biscuits and savoury ones, (12:16) biscuits filled with jam and biscuits filled with currants, (12:20) biscuits with pink, yellow and white sugar icing, (12:23) or coloured sugar flowers. (12:26) When the factory finally closed, (12:28) it announced that people's favourite biscuit was not, (12:31) as you might expect, a chocolate biscuit or one filled with jam and cream, (12:35) but a plain savoury one which was eaten with cheese. (12:41) When you get to the end of the exhibition, (12:43) there's an entertaining hands-on activity, (12:45) to fill your own biscuit tin.\n(12:48) All the biscuits ever produced by the company (12:50) are piled up on a table along with various tins. (12:54) The biscuits are made out of thin pieces of wood, (12:57) but the weight, colours and shapes replicate the original biscuits. (13:02) Your job is to fill a tin with biscuits, (13:05) so that when the lid is taken off, (13:07) they sit there as neatly as they did when the job was done by machine.\n(13:11) It's not as easy as it looks. (13:14) If you would like to buy a memento of your visit, (13:16) there is a museum gift shop selling postcards, (13:19) souvenirs and handmade pottery, (13:22) next to the information desk on the ground floor. (13:25) And finally, (13:26) if you don't want to carry your coats and bags around with you during your visit, (13:30) please make use of the free lockers provided by the museum.\n(13:33) Enjoy your visit. (13:39) That is the end of section 2. (13:41) You now have half a minute to check your answers.","3":"(14:31) Section 3. (14:33) You will hear a discussion between a student called Helen and her tutor (14:37) about an assignment that Helen is working on.\n(14:41) First, you have some time to look at questions 21 to 24 on page 5. (15:17) Now listen carefully and answer questions 21 to 24. (15:25) Come in, Helen. How can I help you? (15:28) Well, I'm doing research for the anthropology assignment, (15:31) and I was hoping to check a few details.\n(15:34) Sure. (15:35) You chose the topic of Pacific Island tupper cloth, didn't you? (15:39) What have you found out so far? (15:41) Well, I was going to introduce my assignment (15:44) by saying that the tupper cloth is a fabric made from bark. (15:48) Just the outer layer of the trees.\n(15:51) It's particularly common in the Pacific Islands, but not exclusive to them. (15:56) In fact, many other peoples around the world have made high-quality cloth from bark. (16:01) But what sets Pacific tupper apart (16:04) is the incredible variety of roles it's played in this region.\n(16:09) Yes, nice introduction, (16:11) though I think you could be more specific regarding dates. (16:14) OK, so what about the raw materials used? (16:19) Well, tupper cloth is made from several species of tree. (16:23) In the Pacific, the paper mulberry tree is most common, (16:27) but it doesn't thrive in all conditions.\n(16:30) In fact, it wasn't originally found in the islands, (16:33) but was carried in their canoes by the first migrants. (16:37) Tupper is also made from the breadfruit tree, (16:40) which is convenient because its fruit is a staple food. (16:43) The paper mulberry tree is only grown for tupper making, though.\n(16:49) Yes, that's good. (16:51) Now, what about the Maori people here in New Zealand? (16:55) But the Maori don't make tupper now. (16:57) That's right, and you need to account for it.\n(17:00) We know that when Maori migrated here from the other Pacific Islands, (17:04) they were prepared to make tupper (17:06) because they brought the paper mulberry tree with them. (17:09) The thing was, after they'd been in New Zealand a bit, (17:13) they found the flax plant, which is superior to tupper (17:16) because it makes a stronger fabric. (17:19) By the time Europeans arrived in the 18th century, (17:22) Maori were making all their fabric from flax (17:25) and had been for some time.\n(17:27) Okay. (17:29) So, with the production process itself, (17:32) first the inner bark is beaten with wooden hammers (17:35) to soften the fibres. (17:37) Then the different pieces are glued together (17:39) using an adhesive paste made from the arrowroot tuber.\n(17:44) This is the only way to fabricate large pieces of cloth (17:47) because bark strands are too fine to be woven together (17:51) and stitching isn't strong enough. (17:56) Before you hear the rest of the discussion, (17:59) you have some time to look at questions 25 to 30 on page 6. (18:34) Now listen and answer questions 25 to 30. (18:41) So, now you need details about different countries.\n(18:44) Where would you start? (18:46) I think Samoa is the obvious place. (18:49) It's famous for its very fine cloth called siapo, (18:52) which is hand-painted with representations of the ancestors. (18:57) Still today, at the most profound events in life, (19:00) such as births, funerals, weddings and the investiture of chiefs, (19:05) Samoans wear siapo robes (19:07) to add significance and meaning to the ceremony.\n(19:11) OK, then I could talk about Tonga. (19:14) It seems to me that the great innovation in Tonga (19:17) has been developing a simple, coarse cloth (19:20) which is quick and easy to make. (19:23) This is suitable for all sorts of everyday functions (19:26) around the house like bed covers, mosquito nets and curtains.\n(19:32) Good point. (19:33) Now, what about Cook Island's tapa? (19:35) Well, the soil there is poor quality (19:39) so the breadfruit tree is often used. (19:42) One type of thick cloth called tikoru was wrapped around the poles (19:47) and used to mark the entrances to places of worship (19:50) so it was highly regarded in local culture.\n(19:54) You might mention Fiji as well, (19:56) which is interesting because tapa was actually used as a currency there. (20:01) Fijians used to sail between the islands (20:03) and exchange tapa for other commodities like canoes or pigs. (20:08) I know that in Tahiti the tapa cloth is different (20:11) because the patterns are in colour (20:13) which is considered more valuable than the usual brown patterns.\n(20:17) You're right about the Tahitians using coloured pigments (20:20) but they aren't more valuable. (20:22) The colours are only a decoration. (20:25) People enjoy wearing bright robes (20:27) especially for dancing and competitive games (20:30) and do it just for fun.\n(20:31) Oh, I'll make a note of it. (20:34) Well, the last place I was going to mention was Tikopia. (20:39) Even today it's commonplace to see people wearing clothes made of tapa cloth.\n(20:44) In many of the other islands, (20:46) the tapa only comes out on special occasions (20:48) but here you see people working in the gardens wearing tapa. (20:53) Sounds promising, Helen. (20:54) I'll look forward to reading your assignment.\n(21:00) That is the end of Section 3. (21:02) You now have half a minute to check your answers.","4":"(21:42) Section 4. (21:44) You'll hear part of a talk about research into learner persistence (21:48) given by a university lecturer to her colleagues. (21:53) First you have some time to look at questions 31 to 40 (21:56) on pages 7 and 8. (22:49) Now listen carefully and answer questions 31 to 40.\n(22:56) My talk is about a research study I did over a period of five years (23:01) on learner persistence, (23:04) why some people stick at academic study better than others. (23:08) As teachers, you will know that there is a tremendous variation (23:12) in the learner's response to certain things. (23:15) For example, a short period of illness (23:18) might completely destabilize some students (23:21) and cause them to give up their degree studies.\n(23:24) Other learners might overcome tremendous difficulties to stay the course. (23:30) I am particularly interested in this second group (23:33) who are the ones with learner persistence. (23:37) What I decided to do was design a research study (23:41) using a sample of my university's third-year undergraduate students, (23:46) 295 in all, (23:48) who obviously had already stayed the course pretty well.\n(23:51) The sample was drawn from a range of ages, (23:55) but there was deliberately a significant number of mature students, (24:00) and all respondents were living at home in the local region. (24:04) I wanted to have this element of consistency, (24:07) not having some coming from outside the area (24:10) and living in university accommodation. (24:13) It should be noted, though, (24:14) that there was significant variation in home background (24:17) to reflect the variation in our student population.\n(24:22) I designed questionnaires, (24:23) which were devised to elicit what their concerns had been (24:26) as they started the course, (24:28) and what had sustained them throughout the three years. (24:32) Findings from the first section (24:34) indicated that their worries when they started (24:37) varied from financial concerns, (24:39) though this had not been as strong as I expected, (24:42) to career prospects. (24:44) But mature students with children (24:47) tended to emphasize uncertainties about their relationship with them.\n(24:57) The second section of my questionnaire (24:58) looked at learner persistence under three main headings, (25:02) social and environmental factors, (25:05) other factors, (25:06) and intrinsic or personal characteristics. (25:10) I identified three levels of importance for each of these. (25:14) At the first level, (25:15) those points identified by participants (25:18) as most important in learner persistence.\n(25:21) For social factors, (25:23) many respondents said how crucial it had been to have good support, (25:27) though there was no one specific source. (25:30) It could be family or friends. (25:33) As regards other factors, (25:35) students are heartened not so much by high grades, (25:38) but by what they regard as success in study.\n(25:42) And for personal characteristics, (25:44) many respondents reported that they took pleasure in challenge (25:48) and that this was regarded as very significant. (25:52) At the second level of importance, (25:55) in the first category, (25:56) a sizable percentage talked about the fact (25:59) that they had enjoyed themselves in school (26:02) as an important social factor. (26:04) In the second column, other factors, (26:07) a number of people said that what was of most importance (26:10) was decent health.\n(26:11) This had a fairly strong influence (26:14) on their persistence in their studies. (26:17) And then under the heading of personal characteristics, (26:20) there were quite a large percentage of respondents (26:22) who mentioned they felt it was important (26:25) to have lots of interests in their everyday lives. (26:29) This gave them a depth and sense of perspective, (26:32) which less persistent learners might lack.\n(26:36) And then on to the third level. (26:38) Under social factors, (26:39) several respondents talked about good relationships (26:42) with their tutors. (26:44) For other factors, they mentioned lack or absence (26:48) of any problems in their families.\n(26:50) And finally, under column three, (26:52) they identified an ability to juggle several roles, (26:56) what we might call their capacity for multitasking. (27:00) Now, these findings obviously helped inform (27:03) the design of activities, as I mentioned. (27:05) But in addition, (27:07) a number of further recommendations emerged.\n(27:10) Firstly, I propose that the department (27:12) distributes questionnaires to first-year students (27:15) to help get an idea of their maturity (27:18) when starting the course. (27:20) This is really our overriding concern. (27:23) Secondly, I recommend we look into ways (27:26) of offering induction courses for some selected students (27:29) to allow them to take on the role of advisors.\n(27:32) We think they are the best people to act in that role. (27:37) This policy will make support (27:39) much more accessible to our students. (27:42) Thirdly, this help is often most needed (27:45) in the evening and night when offices are closed, (27:48) and so we should set up online services (27:51) instead of the more traditional telephone services.\n(27:55) Research has shown that these services (27:57) are actually more accessible to the majority of students. (28:01) And finally, it is often important to be proactive. (28:06) If students are not meeting deadlines, (28:08) then someone should contact them (28:10) rather than wait for them to come to us.\n(28:13) Now, are there any questions about the points... (28:19) That is the end of Section 4. (28:22) You now have half a minute to check your answers."};
+  const TELEGRAM_LINK = "https://t.me/+1meJNfCKsg85ODQ6";
+  const TELEGRAM_NAME = "Jasurbek's blog";
+
+  // ---------------- ANSWER KEYS ----------------
+  const listeningAnswerKey = {"1":"Toys","2":"Breathing","3":"Diving","4":"Safety","5":"Adults","6":"Speed","7":"January the 13th","8":"Hat","9":"Locker","10":"Confidence","11":"B","12":"A","13":"B","14":"C","15":"C","16":"B","17":"A","18":"C","19":"Information desk","20":"Lockers","21":"C","22":"B","23":"C","24":"A","25":"C","26":"B","27":"C","28":"D","29":"A","30":"B","31":"B","32":"A","33":"Challenge","34":"School","35":"Health","36":"Interests","37":"Tutors","38":"Maturity","39":"Advisors","40":"Online help"};
+
+  const readingAnswerKey = {"1":"C","2":"B","3":"C","4":"D","5":"FALSE","6":"TRUE","7":"NOT GIVEN","8":"TRUE","9":"ice-free","10":"agriculture","11":"greenhouse gases","12":"garbage","13":"TRUE","14":"FALSE","15":"NOT GIVEN","16":"TRUE","17":"TRUE","18":"FALSE","19":"C","20":"A","21":"B","22":"A","23":"C","24":"speed record","25":"add amenities","26":"still in place","27":"bread and butter","28":"ii","29":"i","30":"vii","31":"vi","32":"authentic","33":"elegant","34":"honeymoon","35":"widespread","36":"NOT GIVEN","37":"TRUE","38":"TRUE","39":"FALSE","40":"C"};
+
+  // ---------------- GLOBAL STATE ----------------
+  const state = {
+    stage:"listening", // listening | reading | writing
+    takerId:"",
+    notes:[],
+    contrast:"bw",
+    textsize:"regular",
+    blurAutoSubmitEnabled:false,
+    autoHandled:false,
+
+    lCurrentPart:1, lAnswers:{}, audioStarted:false,
+    rCurrentPart:1, rAnswers:{}, rTimeLeft:60*60, rTimerInterval:null,
+    wCurrentTask:1, wAnswers:{1:"",2:""}, wTimeLeft:60*60, wTimerInterval:null,
+    reviewMode:false
+  };
+
+  const $ = (id) => document.getElementById(id);
+  const show = (el) => el.classList.remove("hidden");
+  const hide = (el) => el.classList.add("hidden");
+
+  // ================= PASSAGES (Reading) =================
+  const passage1 = {"title":"How we manage the land on Earth","sub":"You should spend about 20 minutes on Questions 1-12 which are based on Reading Passage 1 below.","paras":[["","Overpopulation, climate change, mass migration, farming issues and the use of natural resources are all affecting our relationship with terra firma, and it has never been more complicated. It is increasingly looking like Earth's land is being overlooked rather than valued as precious resource."],["","For those living in Malé, the overcrowded capital of the Maldives, there is no choice but to build upwards. Caged by the sea, they have no more land to spread onto, yet the city's population has soared by nearly 52% since 2006. The last census in 2014 counted 158,000 people crammed into the city's 5.7 sq km of space, and officials say the figure has since grown further."],["","Space is such a premium in Malé that pavements are often less than one metre wide, forcing pedestrians to walk in single file, while many streets have no sidewalk at all. Malé, capital of the Maldives, is emblematic of modern-day land issues: A small, increasingly urbanising space with a skyrocketing population. Rents have risen exorbitantly and, in some of the poorest areas, up to 40 people can be squeezed into buildings with just 23.2 sq metres of space - about the same size as a small studio flat. With so many people living under each other's feet, crime, drugs and domestic violence have risen alarmingly while the city frequently runs out of water. An entirely new island has risen next door out of the sea itself simply from the city's garbage."],["","In the early 1990s the tallest buildings in the city were only two storeys high, whereas now the average height is eight storeys and some are as high as 25 storeys high. People are coming here because this is where the health, education and jobs are, but overpopulation is leading to many socioeconomic problems."],["","Although extreme, Malé is an example in miniature of something that is happening on a far larger scale around the world. With 83 million more people appearing on the planet every year, rising populations are placing increasing pressure on the land. The UN's latest estimates state that there are 7.6 billion people jostling for space on Earth at present and that number will rise to 9.8 billion by 2050. By the end of the century, their projections say there could be 11.2 billion people on our planet."],["","With 83 million more people appearing on the planet every year, rising populations are placing increasing pressure on the land. Each of those people will need somewhere to live, a place to work and fertile land to provide them with food. They will need water and energy to stay warm or to light their way at night. They will want roads to drive on and places to park. For the lucky ones, there will be space for their pastimes and leisure activities."],["","At first, it can be easy to dismiss fears that mankind may one day run out of space as ridiculous. Physically, the land can easily accommodate 11 billion people - there are around 51.7million sq miles of ice-free land on the planet."],["","But large tracts of land remain virtually uninhabitable due to their climate or their remote location: Enormous tracts of Siberia are too inhospitable to be lived upon, and the huge landmass at the centre of Australia is too arid to support many people, meaning the majority of its population is clustered along its coastline."],["","The cities and towns we live in account for less than 3% of the Earth's total land area, but between 35% and 40% is used for agriculture. As populations grow, many fear that more h land will be used up to grow more food. And land management has a lot to do with resource management - what eat, how we grow it, and how we eat it."],["","To feed the world's growing population, a study by researchers at Stanford University estimated that between 10,400-18,900 sq miles of additional land will be required, and that there is a reserve of 1.7 million sq miles thought to be suitable for growing crops left in the world."],["","The researchers predicted that increasing demand for food, biofuels, industrial forestry and the spread of urbanisation will result in this reserve of land being completely used up by 2050."],["","The bad news is that the demand for new cropland and pastures for animals is already thought to have caused 80% of the deforestation taking place around the world today, wiping out large areas of rich biodiversity and trees that act as natural sinks for greenhouse gases."],["","The way we use land right now is extremely inefficient, so much of our land is being used to grow food for livestock - 75% of the world's agricultural land is used for feeding animals that we then eat ourselves. About 40% of the food grown in the world is also never eaten by anybody - it is thrown away."]]};
+  const passage2 = {"title":"The monster ships that changed how we travel","sub":"You should spend about 20 minutes on Questions 13-27 which are based on Reading Passage 2 below.","paras":[["","When the world's then-largest ocean liner embarked on its first transatlantic voyage in September 1907, thousands of spectators gathered at the docks of Liverpool to watch. Cunard's RMS Lusitania had been outfitted with a new type of engine that differed from that of its rivals - and it would go on to break the speed record for the fastest ocean crossing not once, but twice."],["","Between 1850 and 1900, three British passenger lines - Cunard, Inman and White Star - dominated transatlantic travel. Toward the end of the century, as increasing numbers of emigrants sought passage to the US and a growing class of Gilded Age travellers demanded speed and luxury, corporate rivalry intensified. Pressure from other European lines forced the British companies to add amenities like swimming pools and restaurants."],["","Not unlike today's rivalries between, say, aircraft manufacturers like Airbus and Boeing, each raced to make its ocean liners the largest, fastest and most opulent. In the process, they launched the modern age of leisure cruising - and developed innovations and technologies that continue to be used on cruise ships today."],["","In the mid-19th Century, there were two main players. Inman's inaugural steamship, launched in 1850, made it the first major British line to replace traditional side-mounted paddlewheels with a screw propeller - an apparatus with fixed blades turning on a central axis. With the added speed and fuel efficiency this brought, plus a sleek iron hull that was more durable than wood, Inman established itself as a company unafraid to try new technology for faster crossings."],["","Inman's main rival, Cunard, focused on safety instead. The Cunard way was to let competitors introduce new-fangled technology and let them deal with the setbacks, once that technology had proved itself, only then would Cunard consider using it."],["","But Cunard risked being left behind both by Inman and by a new rival which burst onto the scene in 1870 - the White Star line's splashy debut included five huge ocean liners, dubbed floating hotels. Their flagship, RMS Oceanic, launched in 1871 and the contrast with Cunard was stark, for example where Oceanic had bathtubs, Cunard offered a sink."],["","In 1888, Inman introduced ships which no longer required auxiliary sails, giving ocean liners a similar look to the one they have today."],["","Cunard, meanwhile, ventured into the new world of telecommunications by installing the first Marconi wireless stations, which allowed radio operators to transmit messages at sea, on its sister ships RMS Lucania and RMS Campania. First-class passengers could even book European hotels by wireless before reaching port."],["","In 1897, Germany entered the fray with the SS Amerika, wowed its well-heeled guests by introducing the first à la carte restaurant at sea: the Ritz-Carlton, brainchild of Paris hotelier Cesar Ritz and renowned chef Auguste Escoffier. It allowed guests to order meals at their leisure and dine with their friends rather than attend rigidly scheduled seatings - a forerunner of the kind of freestyle dining seen on today's cruise ships."],["","To complicate matters, American banking tycoon JP Morgan was buying up smaller companies to create a US-based shipping-and-railroad monopoly. In 1901, White Star became his biggest acquisition. Suddenly, the battles weren't only in the boardrooms: building the world's top ocean liners was now a point of national pride."],["","With the help of a £2.6 million government loan (equivalent to more than £261 million today), Britain's Cunard line launched the massive twins RMS Lusitania and RMS Mauretania. Both had the first steam turbine engines of any superliner."],["","White Star fought back with RMS Olympic and RMS Titanic that would feature double hulls and watertight bulkheads. With standard reciprocating engines, they were slower than the Cunarders, but surpassed them in size and elegance, even debuted the first indoor swimming pools at sea."],["","History changed course when Titanic hit an iceberg on 14 April 1912 and sank on her first transatlantic voyage. As a result of the tragedy, safety regulations were updated to require lifeboat berths for every passenger and 24-hour radio surveillance (rules which are still in place)."],["","But there were more challenges to come. World War One broke out in 1914 and European governments requisitioned liners for war service. Despite a post-war liner-building boom, US anti-immigration laws reduced the number of transatlantic emigrants - the liners' bread and butter - in the 1920s."],["","In 1957, more people crossed the Atlantic by ship than ever before, but by the following year, jet passengers outnumbered them. Cunard said flying was a just fad, and that it was not a genuine concern."],["","Despite Cunard's best efforts, by the late 1950s more people were flying than taking ships to their destinations. Air travel and high operating costs doomed most transatlantic liners by the 1970s - only Cunard's RMS Queen Mary 2 makes regular transatlantic crossings now."]]};
+  const passage3 = {"title":"","sub":"You should spend about 20 minutes on Questions 28-40 which are based on Reading Passage 3 below.","paras":[["A","When you get tired of typical sight-seeing, when you have had enough of monuments, statues, and cathedrals, then think outside the box. Read the four paragraphs below about the innovative types of tourism emerging around the globe and discover ways to spice up your itinerary."],["B","One could eat your way through your travels if one wished. A comparatively new kind of tourism is gaining popularity across the world. In this, food and beverages are the main factors that motivate a person to travel to a particular destination. Combining food, drink and culture, this type of travel provides for an authentic experience, the food and restaurants reflecting the local and unique flavors of a particular region or country. Studies conducted into this travel phenomenon have shown that food plays, consciously or unconsciously, an important part in the vacations of a good number of travelers. Those trying this are looking for a more participatory style of holiday experience. Analysts have noticed a shift from 'passive observation' to 'interaction and involvement' in tourists, whereby the visitor comes into close contact with locals and their way of life rather than remaining a mere spectator."],["C","This is a novel approach to tourism in which visitors do not visit the ordinary tourist attractions in traditional fashion. Rather, they let their whims be their guides! Destinations are chosen not on their standard touristic merit but on the basis of an idea or concept often involving elements of humor, serendipity, and chance. One example is known as Monopoly-travel. Participants armed with the local version of a Monopoly game board explore a city at the whim of a dice roll, shuttling between elegant shopping areas and the local water plant - with the occasional visit to jail. Another example is Counter-travel, which requires you to take snapshots with your back turned to landmarks like the Eiffel Tower or Big Ben. Joël Henry, the French founder of Latourex, has developed dozens of ideas since coming up with the concept in 1990. The traveler must increase his or her receptiveness, in this way, no trip is ever planned or predictable. Henry's most unusual invention is known as 'Erotravel', where a couple heads to the same town but travels there separately. The challenge is to find one another abroad. He and his wife have engaged in the pursuit in five cities and have managed to meet up every time."],["D","This involves any crop-based or animal based operation or activity that brings visitors to a farm or ranch. It has recently become widespread in America, and participants can choose from a wide range of activities that include picking fruits and vegetables, riding horses, tasting honey, learning about wine and cheese making, or shopping in farm gift shops for local and regional products or handicrafts. For rural economies struggling to stay afloat in this age of industrial farming, it has become an important and marketable opportunity for improving the incomes and potential economic viability of small farms and rural communities. In western North Carolina, the organization 'HandMade in America' is using this method to develop their local economy and craft trades, and to educate visitors about farming practices. On their website, it is described as a niche market. As people are becoming more interested in the ecological importance of local food production, related projects reinforce the need to support local growers and allow visitors to experience the relationship between food and our natural environment."],["E","This is the trend of traveling to destinations that are first seen in movies, for instance, touring London in a high-speed boat like James Bond or visiting the stately homes that are seen in Jane Austin films. The term was first coined in the US press in the New York Post by journalist Gretchen Kelly, who wrote a 2007 article entitled 'The sexiest film locations from 2007 to visit now.' Currently, summer blockbuster movies are being used as themed marketing tools by companies like Expedia and Fandango, who are promoting trips to where the Steven Spielberg film, Indiana Jones and the Kingdom of the Crystal Skull was made. Corporations as well as convention and tourism boards are exploiting the trend, creating their own location based travel maps, like the Elizabeth: The Golden Age movie map published by VisitBritain, Britain's official travel and tourism guide. Other travel itineraries have been created by tourism boards for movies including The Da Vinci Code (France), In Bruges (Belgium), and P.S. I Love You (Ireland). Although a new concept, it's fast becoming a major factor in the choices travelers make in an increasingly tight economic climate. If a traveler has seen a site in a major motion picture, its media exposure makes it a compelling choice for a family vacation or honeymoon."]]};
+
+  // ================= SHARED HELPERS =================
+  function inputBlank(qnum, answersObj, width){
+    const val = answersObj[qnum] || "";
+    return `<input class="blank" data-q="${qnum}" value="${val}" placeholder="${qnum}" style="${width?('width:'+width+'px;'):''}">`;
+  }
+  function mcQuestion(qnum, text, options, answersObj){
+    const selected = answersObj[qnum];
+    return `<div class="mc-question"><span class="qnum">${qnum}</span> ${text}
+      <div class="mc-opts">${options.map((opt,i)=>{
+        const val = String.fromCharCode(97+i);
+        return `<label><input type="radio" name="q${qnum}" value="${val}" ${selected===val?'checked':''}> ${val.toUpperCase()}) ${opt}</label>`;
+      }).join("")}</div></div>`;
+  }
+
+  // ================= LISTENING RENDER =================
+  function lInputBlank(qnum, width){ return inputBlank(qnum, state.lAnswers, width); }
+  function lMcQuestion(qnum, text, options){
+    const selected = state.lAnswers[qnum];
+    return `<div class="mc-question"><span class="qnum">${qnum}</span> ${text}
+      <div class="mc-opts">${options.map((opt,i)=>{
+        const val = String.fromCharCode(65+i);
+        return `<label><input type="radio" name="q${qnum}" value="${val}" ${selected===val?'checked':''}> ${val}) ${opt}</label>`;
+      }).join("")}</div></div>`;
+  }
+  function parseQuestionRange(group){
+    const parts=String(group).split("-").map(Number);
+    if(parts.length===2 && Number.isFinite(parts[0]) && Number.isFinite(parts[1])){
+      const start=Math.min(parts[0],parts[1]), end=Math.max(parts[0],parts[1]);
+      return Array.from({length:end-start+1},(_,i)=>start+i);
+    }
+    return parts.filter(Number.isFinite);
+  }
+
+  function multiSelectBlock(group, title, options, answersObj){
+    const qnums = parseQuestionRange(group);
+    const selected = new Set(qnums.map(q=>answersObj[q]).filter(Boolean));
+    return `<div class="mc-question" data-multi-block="${group}"><div style="font-weight:600;margin:7px 0 8px;">${title}</div><div class="multi-select-hint">Select ${qnums.length} answer${qnums.length===1?"":"s"}</div>
+      <div class="mc-opts">${options.map((opt,i)=>{
+        const val=String.fromCharCode(65+i);
+        return `<label><input type="checkbox" data-multi-group="${group}" value="${val}" ${selected.has(val)?'checked':''}> ${val}) ${opt}</label>`;
+      }).join("")}</div></div>`;
+  }
+
+  function dragMatchBlock(group, options, rows, answersObj, compact=false){
+    const used = rows.map(r => answersObj[r.q]).filter(Boolean);
+    const optionMap = Object.fromEntries(options.map(o => [o.value,o.label]));
+    return `
+      <div class="drag-help">Drag an answer into a box. On touch devices, tap an answer and then tap a box. Use × to clear an answer.</div>
+      <div class="drag-layout">
+        <div class="drag-question-list">
+          ${rows.map(r=>{
+            const val = answersObj[r.q] || "";
+            const label = optionMap[val] || "";
+            return `<div class="drag-row">
+              <span class="qnum">${r.q}</span>
+              <div class="drag-prompt">${r.text}</div>
+              <div class="drop-slot match-slot ${compact?'compact':''} ${val?'filled':''}" data-drop-group="${group}" data-q="${r.q}">
+                ${val?`<span class="drop-answer"><b>${val}</b>${label && label!==val?` — ${label}`:""}</span><button type="button" class="clear-drop" title="Clear">×</button>`:'<span class="drop-answer">Drop here</span>'}
+              </div>
+            </div>`;
+          }).join("")}
+        </div>
+        <div class="drag-pool wide">
+          <div class="drag-pool-title">Answer choices</div>
+          ${options.map(o=>`<div class="drag-item ${used.includes(o.value)?'used':''}" draggable="true" data-drag-group="${group}" data-value="${o.value}" data-label="${o.label.replace(/"/g,'&quot;')}"><b>${o.value}</b>${o.label && o.label!==o.value?` — ${o.label}`:""}</div>`).join("")}
+        </div>
+      </div>`;
+  }
+
+  function attachDragDrop(container, answersObj, refreshBottom){
+    if (!container) return;
+    let selected = null;
+    const allItems = (group) => [...container.querySelectorAll('.drag-item')].filter(el => el.dataset.dragGroup===group);
+    const allSlots = (group) => [...container.querySelectorAll('.match-slot')].filter(el => el.dataset.dropGroup===group);
+    const optionLabel = (group,value) => { const item=allItems(group).find(el=>el.dataset.value===value); return item?item.dataset.label:value; };
+    const refreshGroup = (group) => {
+      const used = new Set(allSlots(group).map(s => answersObj[s.dataset.q]).filter(Boolean));
+      allItems(group).forEach(item => { item.classList.toggle('used',used.has(item.dataset.value)); item.classList.toggle('selected',!!selected&&selected.group===group&&selected.value===item.dataset.value); });
+      allSlots(group).forEach(slot => { const value=answersObj[slot.dataset.q]||""; slot.classList.toggle('filled',!!value); const label=value?optionLabel(group,value):""; slot.innerHTML=value?`<span class="drop-answer"><b>${value}</b>${label&&label!==value?` — ${label}`:""}</span><button type="button" class="clear-drop" title="Clear">×</button>`:'<span class="drop-answer">Drop here</span>'; });
+    };
+    const assign = (group,q,value) => { allSlots(group).forEach(slot=>{if(slot.dataset.q!==String(q)&&answersObj[slot.dataset.q]===value) delete answersObj[slot.dataset.q];}); answersObj[q]=value; selected=null; refreshGroup(group); refreshBottom(); };
+    container.addEventListener('dragstart',e=>{const item=e.target.closest('.drag-item');if(!item)return;e.dataTransfer.setData('text/plain',JSON.stringify({group:item.dataset.dragGroup,value:item.dataset.value}));e.dataTransfer.effectAllowed='move';});
+    container.addEventListener('dragover',e=>{const slot=e.target.closest('.match-slot');if(!slot)return;e.preventDefault();slot.classList.add('drag-over');});
+    container.addEventListener('dragleave',e=>{const slot=e.target.closest('.match-slot');if(slot)slot.classList.remove('drag-over');});
+    container.addEventListener('drop',e=>{const slot=e.target.closest('.match-slot');if(!slot)return;e.preventDefault();slot.classList.remove('drag-over');try{const data=JSON.parse(e.dataTransfer.getData('text/plain'));if(data.group===slot.dataset.dropGroup)assign(data.group,slot.dataset.q,data.value);}catch(_){}});
+    container.addEventListener('click',e=>{const clear=e.target.closest('.clear-drop');if(clear){const slot=clear.closest('.match-slot');delete answersObj[slot.dataset.q];selected=null;refreshGroup(slot.dataset.dropGroup);refreshBottom();return;}const item=e.target.closest('.drag-item');if(item){selected={group:item.dataset.dragGroup,value:item.dataset.value};refreshGroup(item.dataset.dragGroup);return;}const slot=e.target.closest('.match-slot');if(slot&&selected&&selected.group===slot.dataset.dropGroup)assign(selected.group,slot.dataset.q,selected.value);});
+    container.addEventListener('dblclick',e=>{const slot=e.target.closest('.match-slot');if(!slot)return;delete answersObj[slot.dataset.q];selected=null;refreshGroup(slot.dataset.dropGroup);refreshBottom();});
+  }
+
+  function partBanner(title, range){ return `<div class="part-banner"><b>${title}</b>${range?`<div class="instr">Answer questions ${range}.</div>`:""}</div>`; }
+
+
+  const currentListeningParts = {"1":{"title":"Part 1","range":"1-10","html":"\n<div class=\"instructions\"><b>Questions 1-10</b><br>Complete the notes below.<br>Write <b>ONE WORD AND/OR A NUMBER</b> for each answer.</div>\n<div class=\"box notes\">\n<h3 style=\"text-align:center;\">Swimming Lessons</h3>\n<div style=\"text-align:center;margin-top:-10px;\">Classes available</div>\n<h4>Water <i>Babies</i></h4>\n<p>For babies of three months upwards</p>\n<p>Focus &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; - water familiarisation using {{input:1:170}}</p>\n<p>Cost &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; - £3.80 per lesson</p>\n<h4>Beginners</h4>\n<p>For people with no experience of swimming</p>\n<p>Focus</p>\n<ul><li>{{input:2:170}} techniques</li><li>opening the eyes underwater</li><li>swimming five metres</li></ul>\n<h4>Intermediate</h4>\n<p>Focus</p>\n<ul><li>learning main swimming strokes</li><li>introduction to {{input:3:170}}</li><li>swimming underwater</li><li>{{input:4:170}} in the water</li></ul>\n<p>Cost</p>\n<ul><li>£61 per course</li></ul>\n<p>Other information</p>\n<ul><li>maximum of 12 pupils per class</li><li>class is for {{input:5:170}}</li></ul>\n<h4>Advances</h4>\n<ul><li>Focus<ul><li>more efficient techniques</li><li>improving {{input:6:170}}</li><li>competitions</li></ul></li></ul>\n<h4>Other information</h4>\n<ul><li>Date when Intermediate course begins: Tuesday {{input:7:190}} (need to register soon)</li><li>Time: 7.30 p.m.</li><li>Participants will be provided with a swimming {{input:8:170}}</li><li>Bring change for the {{input:9:170}}</li></ul>\n<h4>Benefits of swimming</h4>\n<ul><li>Health benefits</li><li>Improvement in {{input:10:170}}</li><li>Could save a life</li></ul>\n</div>"},"2":{"title":"Part 2","range":"11-20","html":"\n<div class=\"instructions\"><b>Questions 11-18</b><br>Choose the correct letter, <b>A, B or C</b>.</div>\n{{mc:11:The Heritage Clothes exhibition was put together by|museum staff.|local residents.|clothing manufacturers.}}\n{{mc:12:The photographs show the clothes worn by|their owners.|professional models.|design students.}}\n{{mc:13:The exhibition called Toys from the Past is|displayed in a new gallery.|on show for a limited time.|aimed specially at children.}}\n{{mc:14:Visitors to Toys from the Past are recommended to|play with the toy trains.|look at all the dolls.|see the board games.}}\n{{mc:15:The miniature toys have been|made by the museum.|bought by the museum.|borrowed by the museum.}}\n{{mc:16:The biscuit factory made tins|for people all over the world.|of different shapes.|for many famous people.}}\n{{mc:17:People's favourite biscuit used to be|an unsweetened one.|one covered in chocolate.|one filled with cream.}}\n{{mc:18:The hands-on activity allows people to|make some biscuits.|taste some of the biscuits.|pack a biscuit tin.}}\n<div class=\"instructions section-gap\"><b>Questions 19 and 20</b><br>Write <b>NO MORE THAN TWO WORDS</b> for each answer.</div>\n<div class=\"box notes\">\n<p>19 The gift shop is located beside the {{input:19:210}} on the ground floor.</p>\n<p>20 Free {{input:20:180}} are available for visitors' belongings.</p>\n</div>"},"3":{"title":"Part 3","range":"21-30","html":"\n<div class=\"instructions\"><b>Questions 21-24</b><br>Choose the correct letter, <b>A, B or C</b>.</div>\n<h3 style=\"text-align:center;font-size:16px;\">Pacific tapa cloth</h3>\n{{mc:21:Pacific tapa cloth is different from other types of tapa cloth because it is|the only tapa made today.|better quality than others.|put to a wider range of uses.}}\n{{mc:22:What does Helen say about the paper mulberry tree?|It is also a source of food.|It is not native to the Pacific.|It can grow in any environment.}}\n{{mc:23:Why did Maori people of New Zealand stop making tapa?|They could not find the right trees in New Zealand.|They were introduced to other fabrics by the Europeans.|They found a better material for making fabric.}}\n{{mc:24:Large pieces of tapa are made from smaller pieces which are|stuck together.|woven together.|sewn together.}}\n<div class=\"instructions section-gap\"><b>Questions 25-30</b><br>According to the speakers, what function has tapa cloth played in the following countries?</div>\n<div class=\"choice-box\"><b>Functions</b><br>A &nbsp; recreational<br>B &nbsp; practical<br>C &nbsp; spiritual<br>D &nbsp; commercial</div>\n{{select:25:Samoa:A|B|C|D}}\n{{select:26:Tonga:A|B|C|D}}\n{{select:27:Cook Islands:A|B|C|D}}\n{{select:28:Fiji:A|B|C|D}}\n{{select:29:Tahiti:A|B|C|D}}\n{{select:30:Tikopia:A|B|C|D}}"},"4":{"title":"Part 4","range":"31-40","html":"\n<div class=\"instructions\"><b>Questions 31 and 32</b><br>Choose the correct letter, <b>A, B or C</b>.</div>\n{{mc:31:Participants in the learner Persistence study were all drawn from the same|age group.|geographical area.|socio-economic level.}}\n{{mc:32:The study showed that when starting their course, older students were most concerned about|effects on their home life.|implications for their future career.|financial constraints.}}\n<div class=\"instructions section-gap\"><b>Questions 33-37</b><br>Write <b>ONE WORD ONLY</b> for each answer.</div>\n<div class=\"box notes\">\n<h3 style=\"text-align:center;\">Research findings</h3>\n<table style=\"width:100%;border-collapse:collapse;line-height:1.4;\">\n<tr><th style=\"border:1px solid #ccc;padding:9px;\"></th><th style=\"border:1px solid #ccc;padding:9px;\">Social and Environmental Factors</th><th style=\"border:1px solid #ccc;padding:9px;\">Other Factors</th><th style=\"border:1px solid #ccc;padding:9px;\">Personal Characteristics</th></tr>\n<tr><td style=\"border:1px solid #ccc;padding:9px;\">First level of importance</td><td style=\"border:1px solid #ccc;padding:9px;\">Effective support</td><td style=\"border:1px solid #ccc;padding:9px;\">Perceived success in study</td><td style=\"border:1px solid #ccc;padding:9px;\">Enjoyment of a {{input:33:140}}</td></tr>\n<tr><td style=\"border:1px solid #ccc;padding:9px;\">Second level of importance</td><td style=\"border:1px solid #ccc;padding:9px;\">Positive experiences at {{input:34:140}}</td><td style=\"border:1px solid #ccc;padding:9px;\">Good {{input:35:140}}</td><td style=\"border:1px solid #ccc;padding:9px;\">Many {{input:36:140}} in daily life</td></tr>\n<tr><td style=\"border:1px solid #ccc;padding:9px;\">Third level of importance</td><td style=\"border:1px solid #ccc;padding:9px;\">Good interaction with the {{input:37:140}}</td><td style=\"border:1px solid #ccc;padding:9px;\">No family problems</td><td style=\"border:1px solid #ccc;padding:9px;\">Capacity for multi-tasking</td></tr>\n</table>\n</div>\n<div class=\"instructions section-gap\"><b>Questions 38-40</b><br>Write <b>NO MORE THAN TWO WORDS</b> for each answer.</div>\n<div class=\"box notes\">\n<h4>Recommendations</h4>\n<ul><li>Ask new students to complete questionnaires to gauge their level of {{input:38:180}}</li><li>Train selected students to act as {{input:39:180}}</li><li>Outside office hours, offer {{input:40:180}} help.</li><li>Follow up students who miss deadlines.</li></ul>\n</div>"}};
+  const currentReadingQuestions = {"1":"\n<div class=\"instructions\"><b>Questions 1-4</b><br>Read the text and choose the correct letter, <b>A, B, C or D</b>.<br>Write the correct letter on your answer sheet for questions 1-4.</div>\n{{mc:1:The height of most city buildings are now measured to be at a general level of|25-storeys|2-storeys|8-storeys|40-storeys}}\n{{mc:2:The estimated spare land available that is considered to be good for agricultural use, such as the growing of vegetables is|51.7m sq miles|1.7m sq miles|10,000 sq miles|18,900 sq miles}}\n{{mc:3:The current population figure produced by the United Nations for our planet is an estimated|11.2 billion|11 billion|7.6 billion|9.8 billion}}\n{{mc:4:The percentage figure for the food we humans grow on Earth that is discarded as waste is approximately|75%|3%|52%|40%}}\n<div class=\"instructions section-gap\"><b>Questions 5-8</b><br>Do the following statements agree with the information given in the passage on the previous page?<br>Choose <b>TRUE, FALSE</b> or <b>NOT GIVEN</b>.</div>\n{{tfng:5:From 2006 onwards, the rate of city dwellers in the Maldivian capital has grown at just under 50%.}}\n{{tfng:6:Walking single file is common on the pavement due to the crowding.}}\n{{tfng:7:Water shortages are an almost every day occurrence in the city mentioned.}}\n{{tfng:8:Large portions of the land on Earth are completely unsuited for human occupation.}}\n<div class=\"instructions section-gap\"><b>Questions 9-12</b><br>Complete the sentences below.<br>Write <b>ONE OR TWO WORDS ONLY</b> to complete the sentences.</div>\n<div class=\"box notes\">\n<p>Almost 52 million sq km of land is available to handle the more than 11 billion projected populations as it is classified as being {{input:9:180}}</p>\n<p>Whereas cities account for less than 5% of land usage, just over a third of the land available on Earth is used for {{input:10:180}}</p>\n<p>The loss of vast expanses of healthy forests that act naturally to absorb {{input:11:190}}</p>\n<p>A brand new piece of man-made land has been formed besides the current city, jumping out from the sea itself, made solely by using unwanted {{input:12:180}}</p>\n</div>","2":"\n<div class=\"instructions\"><b>Questions 13-18</b><br>Do the following statements agree with the information given in passage 2?<br>Choose <b>TRUE, FALSE</b> or <b>NOT GIVEN</b>.</div>\n{{tfng:13:The competition between modern day airline manufacturers is very much like the early days of ship construction.}}\n{{tfng:14:Inman was fearful of using the latest available materials alongside progressive construction methods to cut crossing times.}}\n{{tfng:15:Following the invention of the radio, second class guests could reserve rooms to stay in the cities they were heading to from the ship they were on.}}\n{{tfng:16:By borrowing a substantial amount of money, a leading British company built a couple of huge identical ships with the very first steam engine propulsion.}}\n{{tfng:17:Crossing the Atlantic is done by the one remaining cruise ship these days on a scheduled timetable.}}\n{{tfng:18:A German company introduced fixed and tightly controlled set-seating meal times on their newest ships.}}\n<div class=\"instructions section-gap\"><b>Questions 19-23</b><br>Match letters <b>A-C</b>, to the statements numbered below 19-23.<br>Which company does each of the following statements refer to?</div>\n<div class=\"choice-box\">A &nbsp; Cunard<br>B &nbsp; Inman<br>C &nbsp; White Star</div>\n{{select:19:Being acquired by a high-powered financier meant that the proud thoughts of a nation were at stake.:A|B|C}}\n{{select:20:Claiming air travel was a short-term temporary fashionable form of travel not to be overly worried about.:A|B|C}}\n{{select:21:Using alternate newer technologies rendered older wind powered systems obsolete giving them the modern-day look.:A|B|C}}\n{{select:22:Patiently waiting for their rivals to prove that new technologies and systems worked before implementing them themselves.:A|B|C}}\n{{select:23:Producing massive ocean going vessels that gained them the nickname 'hotels that float'.:A|B|C}}\n<div class=\"instructions section-gap\"><b>Questions 24-27</b><br>Complete the sentences below.<br>Choose <b>NO MORE THAN TWO TO THREE WORDS</b> from the passage for each answer.</div>\n<div class=\"box notes\">\n<p>It was a couple of times in the early 1900s that the newest ship of the day broke the {{input:24:190}}</p>\n<p>As European firms excelled, it forced the U.K.-based companies to improve their ships and in particular to {{input:25:190}}</p>\n<p>Due to a terrible disaster, new rules were put in place after that we can see today are {{input:26:190}}</p>\n<p>It was often whole families in the early part of the 20th Century, moving from Europe to America that was known to the industry as their {{input:27:190}}</p>\n</div>","3":"\n<div class=\"instructions\"><b>Questions 28-31</b><br>Reading Passage 3 has five sections, <b>A-E</b>.<br>Choose the correct heading for sections <b>B-E</b> from the list of headings below.<br>Write the correct number, <b>i-viii</b>.</div>\n<div class=\"choice-box\"><b>List of Headings</b><br>i &nbsp; Experimental Tourism<br>ii &nbsp; Cuisine Tourism<br>iii &nbsp; Adventure Tourism<br>iv &nbsp; Fashion Tourism<br>v &nbsp; Photographic Travels<br>vi &nbsp; Set-jetting.<br>vii &nbsp; Agritourism.<br>viii &nbsp; Introduction<br>ix &nbsp; Capital Cities<br><br><b>Example:</b><br>Section A &nbsp; viii</div>\n{{select:28:Section B:i|ii|iii|iv|v|vi|vii|viii|ix}}\n{{select:29:Section C:i|ii|iii|iv|v|vi|vii|viii|ix}}\n{{select:30:Section D:i|ii|iii|iv|v|vi|vii|viii|ix}}\n{{select:31:Section E:i|ii|iii|iv|v|vi|vii|viii|ix}}\n<div class=\"instructions section-gap\"><b>Questions 32-35</b><br>Look at the following statements (Questions 32-35).<br>Read passage 3 and complete the sentences using <b>one word only</b> from the text.</div>\n<div class=\"box notes\">\n<p>Putting together and enjoying culinary delights ensures the trip is more {{input:32:180}}</p>\n<p>Moving quickly between more mundane public service facilities and malls that are more {{input:33:180}}</p>\n<p>Film sets for hugely popular blockbuster movies are attracting couples to go there for their {{input:34:180}}</p>\n<p>In the USA, visiting a strawberry picking field or listening to lectures on producing good wine is becoming increasingly {{input:35:180}}</p>\n</div>\n<div class=\"instructions section-gap\"><b>Questions 36-39</b><br>Do the following statements agree with the information given in passage 2?<br>Choose <b>TRUE, FALSE</b> or <b>NOT GIVEN</b>.</div>\n{{tfng:36:Enjoying good foods is the most critical part of any good holiday for the majority of travellers.}}\n{{tfng:37:Taking photos facing directly opposite from and facing away from a popular tourist site is a need for Counter-travel.}}\n{{tfng:38:People are gaining appreciation for the need to back those producing local grown vegetables and other crops.}}\n{{tfng:39:The term for promoting travel related to the film industry was first used in the British media.}}\n<div class=\"instructions section-gap\"><b>Question 40</b><br>Read the text and choose the best match for the underlined phrase in the text, from the three options, <b>A-C</b>.</div>\n{{mc:40:For people who are bored of doing the usual activities such as looking at the common tourist attractions, they need to reconsider things from a different perspective. This means to think is a way that is ...|unique.|new.|creative.}}"};
+
+  function upperMcQuestion(qnum,text,options,answersObj){
+    const selected=answersObj[qnum]||"";
+    return `<div class="mc-question"><span class="qnum">${qnum}</span> ${text}<div class="mc-opts">${options.map((opt,i)=>{const val=String.fromCharCode(65+i);return `<label><input type="radio" name="q${qnum}" value="${val}" ${selected===val?'checked':''}> ${val}) ${opt}</label>`;}).join("")}</div></div>`;
+  }
+
+  function renderCurrentTemplate(template,section){
+    const answersObj=section==="listening"?state.lAnswers:state.rAnswers;
+    let html=template;
+
+    html=html.replace(/\{\{input:(\d+):(\d+)\}\}/g,(_,q,w)=>inputBlank(Number(q),answersObj,Number(w)));
+    html=html.replace(/\{\{tfng:(\d+):(.*?)\}\}/gs,(_,q,text)=>tfngSelect(Number(q),text));
+    html=html.replace(/\{\{ynng:(\d+):(.*?)\}\}/gs,(_,q,text)=>ynngSelect(Number(q),text));
+    html=html.replace(/\{\{mc:(\d+):(.*?)\}\}/gs,(_,q,body)=>{const parts=body.split("|");return upperMcQuestion(Number(q),parts[0],parts.slice(1),answersObj);});
+    html=html.replace(/\{\{multi:([\d-]+):(.*?)\}\}/gs,(_,group,body)=>multiSelectBlock(group,"",body.split("|"),answersObj));
+    html=html.replace(/\{\{select:(\d+):([^:]+):(.*?)\}\}/gs,(_,q,prompt,body)=>{
+      const opts=body.split("|");
+      const val=answersObj[q]||"";
+      return `<div class="help-select-row"><span class="qnum">${q}</span><span style="flex:1;">${prompt}</span><select class="blank-select" data-q="${q}"><option value="">--</option>${opts.map(o=>`<option value="${o}" ${val===o?'selected':''}>${o}</option>`).join("")}</select></div>`;
+    });
+    html=html.replace(/\{\{short:(\d+):(.*?)\}\}/gs,(_,q,prompt)=>{
+      const blank=inputBlank(Number(q),answersObj,180);
+      if(prompt.includes("______")) return `<div class="help-select-row"><span class="qnum">${q}</span><span style="flex:1;line-height:1.6;">${prompt.replace("______",blank)}</span></div>`;
+      return `<div class="help-select-row"><span class="qnum">${q}</span><span style="flex:1;line-height:1.6;">${prompt}</span>${blank}</div>`;
+    });
+
+    html=html.replace(/class="instructions section-gap"/g,'class="q-instructions" style="margin-top:24px;"');
+    html=html.replace(/class="instructions"/g,'class="q-instructions"');
+    html=html.replace(/class="box notes"/g,'class="notes-block" style="border:1px solid #777;padding:16px 18px;"');
+    html=html.replace(/class="choice-box"/g,'class="notes-block" style="border:1px solid #777;padding:16px 18px;line-height:1.8;"');
+    html=html.replace(/class="flow"/g,'class="notes-block" style="border:1px solid #777;padding:16px 18px;line-height:2.1;"');
+    return html;
+  }
+  function renderListeningPart1(){ return `${partBanner("Part 1","1–10")}${renderCurrentTemplate(currentListeningParts["1"].html,"listening")}`; }
+  function renderListeningPart2(){ return `${partBanner("Part 2","11–20")}${renderCurrentTemplate(currentListeningParts["2"].html,"listening")}`; }
+  function renderListeningPart3(){ return `${partBanner("Part 3","21–30")}${renderCurrentTemplate(currentListeningParts["3"].html,"listening")}`; }
+  function renderListeningPart4(){ return `${partBanner("Part 4","31–40")}${renderCurrentTemplate(currentListeningParts["4"].html,"listening")}`; }
+
+  const listeningRenderers={1:renderListeningPart1,2:renderListeningPart2,3:renderListeningPart3,4:renderListeningPart4};
+  const listeningRanges={1:[1,10],2:[11,20],3:[21,30],4:[31,40]};
+
+  function transcriptHtml(part){
+    const safe = String(LISTENING_TRANSCRIPTS[part] || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+    return `<aside class="transcript-panel"><div class="transcript-title">Transcript - Part ${part}</div><div class="transcript-text">${safe}</div></aside>`;
+  }
+  function renderListeningStage(part){
+    state.lCurrentPart=part;
+    if(state.reviewMode){
+      $("content-wrap").innerHTML=`<div class="content" id="content"></div>${transcriptHtml(part)}`;
+    }else{
+      $("content-wrap").innerHTML=`<div class="content" id="content"></div>`;
+    }
+    $("content").innerHTML=listeningRenderers[part]();
+    if(state.reviewMode){
+      applyReviewFeedback("listening","content",listeningRanges[part]);
+    }else{
+      attachListeningListeners();
+    }
+    $("content").scrollTop=0;
+    $("nav-arrows").classList.add("show");
+    $("prev-btn").disabled=(part===1);
+    $("next-btn").disabled=false;
+    $("prev-btn").onclick=()=>{if(state.lCurrentPart>1)renderListeningStage(state.lCurrentPart-1);};
+    $("next-btn").onclick=()=>{
+      if(state.lCurrentPart<4)renderListeningStage(state.lCurrentPart+1);
+      else if(state.reviewMode)openReviewStage("reading");
+      else handleSubmitClick();
+    };
+    renderBottomBarListening();
+  }
+  function attachListeningListeners(){
+    document.querySelectorAll("#content input.blank").forEach(inp=>inp.addEventListener("input",e=>{state.lAnswers[e.target.dataset.q]=e.target.value;renderBottomBarListening();}));
+    document.querySelectorAll("#content select").forEach(sel=>sel.addEventListener("change",e=>{state.lAnswers[e.target.dataset.q]=e.target.value;renderBottomBarListening();}));
+    document.querySelectorAll("#content input[type=radio]").forEach(r=>r.addEventListener("change",e=>{state.lAnswers[e.target.name.replace("q","")]=e.target.value;renderBottomBarListening();}));
+    document.querySelectorAll("#content input[type=checkbox][data-multi-group]").forEach(box=>{
+      box.addEventListener("change",e=>{
+        const group=e.target.dataset.multiGroup, qnums=parseQuestionRange(group);
+        let checked=[...document.querySelectorAll(`#content input[data-multi-group="${group}"]:checked`)];
+        if(checked.length>qnums.length){e.target.checked=false;checked=[...document.querySelectorAll(`#content input[data-multi-group="${group}"]:checked`)];}
+        const values=checked.map(el=>el.value);qnums.forEach((q,i)=>{if(values[i])state.lAnswers[q]=values[i];else delete state.lAnswers[q];});renderBottomBarListening();
+      });
+    });
+    attachDragDrop($("content"),state.lAnswers,renderBottomBarListening);
+    $("content").addEventListener("mouseup",handleTextSelection);
+  }
+
+  // ================= READING RENDER =================
+  function renderPassage(p){
+    return `<div class="passage-title">${p.title}</div><div class="passage-sub">${p.sub}</div>${p.paras.map(([letter,text])=>`<div class="passage-para"><span class="para-letter">${letter||""}</span><span class="para-text">${text}</span></div>`).join("")}`;
+  }
+  function rInputBlank(qnum,width){return inputBlank(qnum,state.rAnswers,width);}
+  function paraSelect(qnum,letters){const val=state.rAnswers[qnum]||"";return `<select class="blank-select" data-q="${qnum}"><option value="">--</option>${letters.map(l=>`<option value="${l}" ${val===l?'selected':''}>${l}</option>`).join("")}</select>`;}
+  function tfngSelect(qnum,text){const val=state.rAnswers[qnum]||"",opts=["TRUE","FALSE","NOT GIVEN"];return `<div class="tfng-row"><span class="qnum" style="margin-right:0;">${qnum}</span><span class="qtext">${text}</span><select data-q="${qnum}"><option value="">--</option>${opts.map(o=>`<option value="${o}" ${val===o?'selected':''}>${o}</option>`).join("")}</select></div>`;}
+  function ynngSelect(qnum,text){const val=state.rAnswers[qnum]||"",opts=["YES","NO","NOT GIVEN"];return `<div class="tfng-row"><span class="qnum" style="margin-right:0;">${qnum}</span><span class="qtext">${text}</span><select data-q="${qnum}"><option value="">--</option>${opts.map(o=>`<option value="${o}" ${val===o?'selected':''}>${o}</option>`).join("")}</select></div>`;}
+  function rMcQuestion(qnum,text,options){return mcQuestion(qnum,text,options,state.rAnswers);}
+  function choiceSelect(qnum,options){const val=state.rAnswers[qnum]||"";return `<select class="blank-select" data-q="${qnum}"><option value="">--</option>${options.map(o=>`<option value="${o}" ${val===o?'selected':''}>${o}</option>`).join("")}</select>`;}
+  function choiceRow(qnum,text,options){return `<div class="help-select-row"><span class="qnum">${qnum}</span><span style="flex:1;">${text}</span>${choiceSelect(qnum,options)}</div>`;}
+  function labeledChoiceSelect(qnum,options){const val=state.rAnswers[qnum]||"";return `<select class="blank-select" data-q="${qnum}" style="width:280px;"><option value="">-- Select --</option>${options.map(o=>`<option value="${o.value}" ${val===o.value?'selected':''}>${o.value} — ${o.label}</option>`).join("")}</select>`;}
+  function labeledChoiceRow(qnum,text,options){return `<div class="help-select-row" style="align-items:flex-start;"><span class="qnum">${qnum}</span><span style="flex:1;line-height:1.5;padding-top:5px;">${text}</span>${labeledChoiceSelect(qnum,options)}</div>`;}
+
+  function renderReadingQ1(){ return `${partBanner("Reading Passage 1","1–12")}${renderCurrentTemplate(currentReadingQuestions["1"],"reading")}`; }
+  function renderReadingQ2(){ return `${partBanner("Reading Passage 2","13–27")}${renderCurrentTemplate(currentReadingQuestions["2"],"reading")}`; }
+  function renderReadingQ3(){ return `${partBanner("Reading Passage 3","28–40")}${renderCurrentTemplate(currentReadingQuestions["3"],"reading")}`; }
+
+  const readingData={1:{passage:passage1,renderQ:renderReadingQ1,range:[1,12]},2:{passage:passage2,renderQ:renderReadingQ2,range:[13,27]},3:{passage:passage3,renderQ:renderReadingQ3,range:[28,40]}};
+  function renderReadingStage(part){
+    state.rCurrentPart=part;
+    $("content-wrap").innerHTML=`<div class="left-pane" id="left-pane"></div><div class="pane-resizer" id="pane-resizer" title="Drag to resize"></div><div class="right-pane" id="right-pane"></div>`;
+    $("left-pane").innerHTML=renderPassage(readingData[part].passage);
+    $("right-pane").innerHTML=readingData[part].renderQ();
+    enablePaneResizer();
+    if(state.reviewMode) applyReviewFeedback("reading","right-pane",readingData[part].range); else attachReadingListeners();
+    $("left-pane").scrollTop=0;$("right-pane").scrollTop=0;
+    $("nav-arrows").classList.remove("show");renderBottomBarReading();
+  }
+  function attachReadingListeners(){
+    document.querySelectorAll("#right-pane input.blank").forEach(inp=>inp.addEventListener("input",e=>{state.rAnswers[e.target.dataset.q]=e.target.value;renderBottomBarReading();}));
+    document.querySelectorAll("#right-pane select").forEach(sel=>sel.addEventListener("change",e=>{state.rAnswers[e.target.dataset.q]=e.target.value;renderBottomBarReading();}));
+    document.querySelectorAll("#right-pane input[type=radio]").forEach(r=>r.addEventListener("change",e=>{state.rAnswers[e.target.name.replace("q","")]=e.target.value;renderBottomBarReading();}));
+    document.querySelectorAll("#right-pane input[type=checkbox][data-multi-group]").forEach(box=>{
+      box.addEventListener("change",e=>{const group=e.target.dataset.multiGroup,qnums=parseQuestionRange(group);let checked=[...document.querySelectorAll(`#right-pane input[data-multi-group="${group}"]:checked`)];if(checked.length>qnums.length){e.target.checked=false;checked=[...document.querySelectorAll(`#right-pane input[data-multi-group="${group}"]:checked`)];}const values=checked.map(el=>el.value);qnums.forEach((q,i)=>{if(values[i])state.rAnswers[q]=values[i];else delete state.rAnswers[q];});renderBottomBarReading();});
+    });
+    $("right-pane").addEventListener("mouseup",handleTextSelection);$("left-pane").addEventListener("mouseup",handleTextSelection);
+  }
+
+  // ================= PANE RESIZER =================
+  function enablePaneResizer(){
+    const wrap = $("content-wrap"), left = $("left-pane"), right = $("right-pane"), resizer = $("pane-resizer");
+    if (!wrap || !left || !right || !resizer) return;
+    let dragging = false;
+    const setPct = (clientX) => {
+      const rect = wrap.getBoundingClientRect();
+      let pct = ((clientX - rect.left) / rect.width) * 100;
+      pct = Math.max(25, Math.min(75, pct));
+      left.style.flex = `0 0 ${pct}%`;
+      right.style.flex = `1 1 ${100-pct}%`;
+    };
+    resizer.addEventListener("mousedown", (e) => { dragging = true; wrap.classList.add("resizable"); resizer.classList.add("dragging"); e.preventDefault(); });
+    window.addEventListener("mousemove", (e) => { if (dragging) setPct(e.clientX); });
+    window.addEventListener("mouseup", () => { if (dragging){ dragging = false; wrap.classList.remove("resizable"); resizer.classList.remove("dragging"); } });
+    resizer.addEventListener("touchstart", (e) => { dragging = true; wrap.classList.add("resizable"); resizer.classList.add("dragging"); e.preventDefault(); }, {passive:false});
+    window.addEventListener("touchmove", (e) => { if (dragging && e.touches[0]) setPct(e.touches[0].clientX); }, {passive:false});
+    window.addEventListener("touchend", () => { if (dragging){ dragging = false; wrap.classList.remove("resizable"); resizer.classList.remove("dragging"); } });
+  }
+
+  // ================= WRITING RENDER =================
+  function wordCount(text){ const t=(text||"").trim(); return t? t.split(/\s+/).length : 0; }
+  function renderWritingTask1(){
+    return `
+      ${partBanner("Writing Task 1","")}
+      <div class="task-title">WRITING TASK 1</div>
+      <div class="task-text">You should spend 20 minutes on this task</div>
+      <div class="task-text"><b>The maps below describe a university campus at present and after expansion planned for the future.</b></div>
+      <div class="task-text"><b>Summarise the information by selecting and reporting the main features, and make comparisons where relevant.</b></div>
+      <div class="task-text">Write at least 150 words</div>
+      <div class="task-img-wrap"><img src="${TASK1_IMG}" alt="University campus at present and after expansion planned for the future"></div>
+    `;
+  }
+  function renderWritingTask2(){
+    return `
+      ${partBanner("Writing Task 2","")}
+      <div class="task-title">WRITING TASK 2</div>
+      <div class="task-text">You should spend 40 minutes on this task</div>
+      <div class="task-text"><b>These days people send text messages more frequently than they talk on the phone.</b></div>
+      <div class="task-text"><b>Do the advantages of texting outweigh the disadvantages?</b></div>
+      <div class="task-text">Write at least 250 words</div>
+    `;
+  }
+  function renderWritingAnswerPane(taskNum){
+    const minWords = taskNum===1?150:250;
+    const val = state.wAnswers[taskNum] || "";
+    return `
+      <div class="answer-label">Your answer — Task ${taskNum}</div>
+      <textarea class="answer-box" id="answer-box-${taskNum}" placeholder="Type your response here...">${val}</textarea>
+      <div class="word-count-row"><span>Recommended minimum: <b>${minWords} words</b></span><span>Word count: <span class="wc-num" id="wc-${taskNum}">0</span></span></div>
+    `;
+  }
+  function renderWritingStage(task){
+    state.wCurrentTask = task;
+    $("content-wrap").innerHTML = `<div class="left-pane" id="left-pane"></div><div class="pane-resizer" id="pane-resizer" title="Drag to resize"></div><div class="right-pane" id="right-pane"></div>`;
+    $("left-pane").innerHTML = task===1 ? renderWritingTask1() : renderWritingTask2();
+    $("right-pane").innerHTML = (state.reviewMode?`<div class="review-saved-note">Your saved Writing response is shown below.</div>`:"") + renderWritingAnswerPane(task);
+    enablePaneResizer();
+    if(state.reviewMode){
+      const box=$("answer-box-"+task); box.disabled=true; updateWordCount(task);
+    }else attachWritingListeners(task);
+    $("left-pane").scrollTop = 0; $("right-pane").scrollTop = 0;
+    $("nav-arrows").classList.remove("show");
+    renderBottomBarWriting();
+  }
+  function attachWritingListeners(task){
+    const box = $("answer-box-" + task);
+    updateWordCount(task);
+    box.addEventListener("input", (e) => { state.wAnswers[task] = e.target.value; updateWordCount(task); renderBottomBarWriting(); });
+    $("left-pane").addEventListener("mouseup", handleTextSelection);
+  }
+  function updateWordCount(task){
+    const box = $("answer-box-" + task);
+    const wc = wordCount(box.value);
+    const el = $("wc-" + task);
+    el.textContent = wc;
+    const minWords = task===1?150:250;
+    el.classList.remove("ok","low"); el.classList.add(wc>=minWords?"ok":"low");
+  }
+
+  // ================= NOTE / HIGHLIGHT (shared) =================
+  let activeSelectionMenu = null;
+  function removeSelectionMenu(){ if (activeSelectionMenu){ activeSelectionMenu.remove(); activeSelectionMenu = null; } }
+  function handleTextSelection(e){
+    removeSelectionMenu();
+    const clickedMark = e && e.target && e.target.closest ? e.target.closest("mark.hl") : null;
+    if (clickedMark) {
+      const rect = clickedMark.getBoundingClientRect();
+      const menu = document.createElement("div");
+      menu.className = "selection-menu";
+      menu.style.left = (rect.left + window.scrollX) + "px";
+      menu.style.top = (rect.bottom + window.scrollY + 4) + "px";
+      menu.innerHTML = `<button data-action="clear-highlight">✕<span>Clear</span></button>`;
+      document.body.appendChild(menu);
+      activeSelectionMenu = menu;
+      menu.querySelector('[data-action="clear-highlight"]').addEventListener("click", () => {
+        const parent = clickedMark.parentNode;
+        while (clickedMark.firstChild) parent.insertBefore(clickedMark.firstChild, clickedMark);
+        parent.removeChild(clickedMark);
+        parent.normalize();
+        removeSelectionMenu();
+        window.getSelection()?.removeAllRanges();
+      });
+      return;
+    }
+    const sel = window.getSelection();
+    if (!sel || sel.isCollapsed || sel.toString().trim().length === 0) return;
+    if (!$("content-wrap").contains(sel.anchorNode)) return;
+    const range = sel.getRangeAt(0);
+    const rect = range.getBoundingClientRect();
+    const menu = document.createElement("div");
+    menu.className = "selection-menu";
+    menu.style.left = (rect.left + window.scrollX) + "px";
+    menu.style.top = (rect.bottom + window.scrollY + 4) + "px";
+    menu.innerHTML = `<button data-action="note">📝<span>Note</span></button><button data-action="highlight">🖊<span>Highlight</span></button>`;
+    document.body.appendChild(menu);
+    activeSelectionMenu = menu;
+    const selectedText = sel.toString();
+    menu.querySelector('[data-action="highlight"]').addEventListener("click", () => {
+      try { const mark = document.createElement("mark"); mark.className = "hl"; range.surroundContents(mark); } catch(err){}
+      removeSelectionMenu();
+    });
+    menu.querySelector('[data-action="note"]').addEventListener("click", () => {
+      state.notes.push(selectedText); renderNotesPanel(); show($("notes-panel")); removeSelectionMenu();
+    });
+  }
+  document.addEventListener("mousedown", (e) => { if (activeSelectionMenu && !activeSelectionMenu.contains(e.target)) removeSelectionMenu(); });
+  function renderNotesPanel(){
+    const list = $("notes-list");
+    if (state.notes.length === 0){ list.innerHTML = `<div class="notes-panel-empty">Your private notes will show here<br><br>Select text to highlight or create a note.</div>`; return; }
+    list.innerHTML = state.notes.map(n => `<div class="note-entry"><div class="quoted">"${n}"</div></div>`).join("");
+  }
+  renderNotesPanel();
+  $("notes-toggle-btn").addEventListener("click", () => { $("notes-panel").classList.toggle("open"); });
+
+
+  // ================= IN-PAGE REVIEW =================
+  function feedbackHtml(section,q){
+    const answersObj=section==="listening"?state.lAnswers:state.rAnswers;
+    const key=section==="listening"?listeningAnswerKey:readingAnswerKey;
+    const ok=isAnswerCorrect(answersObj,key,section,q);
+    const correct=displayCorrectAnswer(key,section,q);
+    return ok
+      ? `<span class="review-feedback correct">✓ Correct</span>`
+      : `<span class="review-feedback wrong">✕ <span class="review-correct-answer">Correct answer: ${correct}</span></span>`;
+  }
+  function applyReviewFeedback(section,rootId,range){
+    const root=$(rootId); if(!root)return;
+    root.querySelectorAll("input,select,textarea").forEach(el=>{el.disabled=true;if(el.matches("input.blank")&&!el.value)el.placeholder="No answer";});
+    const [start,end]=range;
+    for(let q=start;q<=end;q++){
+      const answersObj=section==="listening"?state.lAnswers:state.rAnswers;
+      const key=section==="listening"?listeningAnswerKey:readingAnswerKey;
+      const ok=isAnswerCorrect(answersObj,key,section,q);
+      let anchor=root.querySelector(`[data-q="${q}"]`);
+      if(anchor){
+        anchor.classList.add(ok?"review-correct-control":"review-wrong-control");
+        anchor.insertAdjacentHTML("afterend",feedbackHtml(section,q));
+        continue;
+      }
+      const radio=root.querySelector(`input[name="q${q}"]`);
+      if(radio){
+        const block=radio.closest(".mc-question")||radio.parentElement;
+        block.insertAdjacentHTML("beforeend",`<div>${feedbackHtml(section,q)}</div>`);
+        continue;
+      }
+      const multi=[...root.querySelectorAll("[data-multi-block]")].find(el=>parseQuestionRange(el.dataset.multiBlock).includes(q));
+      if(multi) multi.insertAdjacentHTML("beforeend",`<div class="review-multi-feedback">Q${q}: ${feedbackHtml(section,q)}</div>`);
+    }
+  }
+  function reviewTabsHtml(active){
+    return `<div class="review-stage-tabs">
+      <button class="review-tab ${active==="listening"?"active":""}" data-review-stage="listening">Listening</button>
+      <button class="review-tab ${active==="reading"?"active":""}" data-review-stage="reading">Reading</button>
+      <button class="review-tab ${active==="writing"?"active":""}" data-review-stage="writing">Writing</button>
+    </div>`;
+  }
+  function bindReviewTabs(){
+    document.querySelectorAll("#bottombar [data-review-stage]").forEach(btn=>btn.addEventListener("click",()=>openReviewStage(btn.dataset.reviewStage)));
+    const back=$("review-report-btn"); if(back)back.addEventListener("click",returnToReport);
+  }
+  function openReviewStage(stage){
+    state.reviewMode=true; state.stage=stage; state.blurAutoSubmitEnabled=false; state.autoHandled=false;
+    clearInterval(state.rTimerInterval); clearInterval(state.wTimerInterval);
+    try{audioEl.pause();}catch(e){}
+    hide($("audio-gate-overlay")); document.body.classList.add("review-mode");
+    refreshTopbarForStage();
+    if(stage==="listening")renderListeningStage(1);
+    else if(stage==="reading")renderReadingStage(1);
+    else renderWritingStage(1);
+  }
+  function returnToReport(){
+    state.reviewMode=false; document.body.classList.remove("review-mode");
+    hide($("screen-test")); buildFinalReport(); show($("screen-results"));
+  }
+  // ================= BOTTOM BARS =================
+  function renderBottomBarListening(){
+    if(state.reviewMode){
+      let html=reviewTabsHtml("listening")+`<div class="part-nav-group">`;
+      for(let p=1;p<=4;p++)html+=`<button class="review-part-btn ${p===state.lCurrentPart?"active":""}" data-partjump="${p}">Part ${p}</button>`;
+      html+=`</div><button class="review-report-btn" id="review-report-btn">Back to Report</button>`;
+      $("bottombar").innerHTML=html;
+      document.querySelectorAll("#bottombar [data-partjump]").forEach(el=>el.addEventListener("click",()=>renderListeningStage(parseInt(el.dataset.partjump))));
+      bindReviewTabs(); return;
+    }
+    let html = "";
+    for (let p=1;p<=4;p++){
+      const [start,end] = listeningRanges[p];
+      if (p === state.lCurrentPart){
+        html += `<div class="part-nav-group"><span class="part-label active-part">Part ${p}</span>`;
+        for (let q=start;q<=end;q++){
+          const answered = state.lAnswers[q] && String(state.lAnswers[q]).trim()!=="";
+          html += `<button class="qnum-btn ${answered?'answered':''}" data-jump="${q}" data-jumppart="${p}">${q}</button>`;
+        }
+        html += `</div>`;
+      } else {
+        let c=0; for (let i=start;i<=end;i++){ if (state.lAnswers[i] && String(state.lAnswers[i]).trim()!=="") c++; }
+        html += `<div class="part-nav-group"><span class="part-label" data-partjump="${p}">Part ${p}</span><span class="part-count">${c} of ${end-start+1}</span></div>`;
+      }
+    }
+    html += `<button class="submit-check" id="submit-check-btn">✔</button>`;
+    $("bottombar").innerHTML = html;
+    document.querySelectorAll("#bottombar [data-partjump]").forEach(el => el.addEventListener("click", () => renderListeningStage(parseInt(el.dataset.partjump))));
+    $("submit-check-btn").addEventListener("click", handleSubmitClick);
+  }
+  function renderBottomBarReading(){
+    if(state.reviewMode){
+      let html=reviewTabsHtml("reading")+`<div class="part-nav-group">`;
+      for(let p=1;p<=3;p++)html+=`<button class="review-part-btn ${p===state.rCurrentPart?"active":""}" data-partjump="${p}">Passage ${p}</button>`;
+      html+=`</div><button class="review-report-btn" id="review-report-btn">Back to Report</button>`;
+      $("bottombar").innerHTML=html;
+      document.querySelectorAll("#bottombar [data-partjump]").forEach(el=>el.addEventListener("click",()=>renderReadingStage(parseInt(el.dataset.partjump))));
+      bindReviewTabs(); return;
+    }
+    let html = "";
+    for (let p=1;p<=3;p++){
+      const [start,end] = readingData[p].range;
+      if (p === state.rCurrentPart){
+        html += `<div class="part-nav-group"><span class="part-label active-part">Passage ${p}</span>`;
+        for (let q=start;q<=end;q++){
+          const answered = state.rAnswers[q] && String(state.rAnswers[q]).trim()!=="";
+          html += `<button class="qnum-btn ${answered?'answered':''}">${q}</button>`;
+        }
+        html += `</div>`;
+      } else {
+        let c=0; for (let i=start;i<=end;i++){ if (state.rAnswers[i] && String(state.rAnswers[i]).trim()!=="") c++; }
+        html += `<div class="part-nav-group"><span class="part-label" data-partjump="${p}">Passage ${p}</span><span class="part-count">${c} of ${end-start+1}</span></div>`;
+      }
+    }
+    html += `<button class="submit-check" id="submit-check-btn">✔</button>`;
+    $("bottombar").innerHTML = html;
+    document.querySelectorAll("#bottombar [data-partjump]").forEach(el => el.addEventListener("click", () => renderReadingStage(parseInt(el.dataset.partjump))));
+    $("submit-check-btn").addEventListener("click", handleSubmitClick);
+  }
+  function renderBottomBarWriting(){
+    if(state.reviewMode){
+      let html=reviewTabsHtml("writing")+`<div class="part-nav-group">`;
+      for(let t=1;t<=2;t++)html+=`<button class="review-part-btn ${t===state.wCurrentTask?"active":""}" data-jump="${t}">Task ${t}</button>`;
+      html+=`</div><button class="review-report-btn" id="review-report-btn">Back to Report</button>`;
+      $("bottombar").innerHTML=html;
+      document.querySelectorAll("#bottombar [data-jump]").forEach(el=>el.addEventListener("click",()=>renderWritingStage(parseInt(el.dataset.jump))));
+      bindReviewTabs(); return;
+    }
+    let html = "";
+    for (let t=1;t<=2;t++){
+      const wc = wordCount(state.wAnswers[t]);
+      html += `<div class="part-nav-group"><span class="part-label ${t===state.wCurrentTask?'active-part':''}" data-jump="${t}">Task ${t}</span><span class="part-count">${wc} words</span></div>`;
+    }
+    html += `<button class="submit-check" id="submit-check-btn">✔</button>`;
+    $("bottombar").innerHTML = html;
+    document.querySelectorAll("#bottombar [data-jump]").forEach(el => el.addEventListener("click", () => renderWritingStage(parseInt(el.dataset.jump))));
+    $("submit-check-btn").addEventListener("click", handleSubmitClick);
+  }
+
+  // ================= TOP BAR STATUS =================
+  function refreshTopbarForStage(){
+    if(state.reviewMode){
+      $("stage-label").textContent = "Review - " + state.stage.charAt(0).toUpperCase()+state.stage.slice(1);
+      $("status-line").textContent = "Answers are locked";
+      $("status-line").classList.remove("low");
+      return;
+    }
+    if (state.stage === "listening"){
+      $("stage-label").textContent = "Listening";
+      $("status-line").textContent = state.audioStarted ? "🔊 Audio is Playing" : "";
+      $("status-line").classList.remove("low");
+    } else if (state.stage === "reading"){
+      $("stage-label").textContent = "Reading";
+      updateReadingTimerDisplay();
+    } else if (state.stage === "writing"){
+      $("stage-label").textContent = "Writing";
+      updateWritingTimerDisplay();
+    }
+  }
+
+  // ================= PASSWORD / ID =================
+  $("pwd-submit").addEventListener("click", () => {
+    const val = $("pwd-input").value.trim();
+    if (val === REQUIRED_PASSWORD){ hide($("screen-password")); show($("screen-id")); $("id-input").focus(); }
+    else { $("pwd-error").textContent = "Incorrect password. Please try again."; }
+  });
+  $("pwd-input").addEventListener("keydown", (e) => { if (e.key==="Enter") $("pwd-submit").click(); });
+
+  $("id-submit").addEventListener("click", () => {
+    const val = $("id-input").value.trim();
+    if (!val){ $("id-error").textContent = "Please enter your Test Taker ID."; return; }
+    state.takerId = val;
+    $("taker-id-display").textContent = val;
+    $("taker-id-display-t").textContent = val;
+    $("results-taker-id").textContent = val;
+    hide($("screen-id")); show($("screen-test"));
+    startListeningStage();
+    enterFullscreen();
+  });
+  $("id-input").addEventListener("keydown", (e) => { if (e.key==="Enter") $("id-submit").click(); });
+
+  function enterFullscreen(){
+    const el = document.documentElement;
+    const req = el.requestFullscreen || el.webkitRequestFullscreen || el.msRequestFullscreen;
+    if (req) { try { req.call(el); } catch(e){} }
+  }
+
+  // ================= STAGE STARTERS =================
+  function startListeningStage(){
+    state.stage = "listening";
+    state.blurAutoSubmitEnabled = true;
+    state.autoHandled = false;
+    refreshTopbarForStage();
+    renderListeningStage(1);
+    startListeningAudio(true);
+  }
+  function startReadingStage(){
+    state.stage = "reading";
+    state.blurAutoSubmitEnabled = false; // reading: no auto-submit on leaving window
+    state.autoHandled = false;
+    refreshTopbarForStage();
+    renderReadingStage(1);
+    startReadingTimer();
+  }
+  function startWritingStage(){
+    state.stage = "writing";
+    state.blurAutoSubmitEnabled = true;
+    state.autoHandled = false;
+    refreshTopbarForStage();
+    renderWritingStage(1);
+    startWritingTimer();
+  }
+
+  // ================= AUDIO GATE (Listening) =================
+  const audioEl = $("test-audio");
+  function startListeningAudio(autoAttempt=false){
+    const btn = $("play-audio-btn");
+    if (btn){ btn.disabled = false; btn.textContent = "▶ Play"; }
+    try { audioEl.currentTime = 0; } catch(e){}
+    const proceed = () => { hide($("audio-gate-overlay")); state.audioStarted = true; refreshTopbarForStage(); };
+    const fallback = () => { if (autoAttempt){ show($("audio-gate-overlay")); } else { proceed(); } };
+    const p = audioEl.play();
+    if (p && p.then) { p.then(proceed).catch(fallback); } else { proceed(); }
+  }
+  $("play-audio-btn").addEventListener("click", (e) => {
+    const btn = e.currentTarget;
+    btn.disabled = true; btn.textContent = "Loading…";
+    startListeningAudio(false);
+  });
+  audioEl.addEventListener("play", () => { if (state.stage==="listening"){ $("status-line").textContent = "🔊 Audio is Playing"; } });
+  audioEl.addEventListener("pause", () => { if (state.stage==="listening" && state.audioStarted && !audioEl.ended){ $("status-line").textContent = "⏸ Audio paused"; } });
+  audioEl.addEventListener("ended", () => { if (state.stage==="listening"){ $("status-line").textContent = "Audio finished"; } });
+
+  // ================= TIMERS (Reading & Writing) =================
+  function startReadingTimer(){
+    clearInterval(state.rTimerInterval);
+    updateReadingTimerDisplay();
+    state.rTimerInterval = setInterval(() => {
+      state.rTimeLeft--; updateReadingTimerDisplay();
+      if (state.rTimeLeft <= 0){ clearInterval(state.rTimerInterval); finishReading(); }
+    }, 1000);
+  }
+  function updateReadingTimerDisplay(){
+    const m = Math.floor(state.rTimeLeft/60), s = state.rTimeLeft%60;
+    $("status-line").textContent = String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");
+    $("status-line").classList.toggle("low", state.rTimeLeft<=300);
+  }
+  function startWritingTimer(){
+    clearInterval(state.wTimerInterval);
+    updateWritingTimerDisplay();
+    state.wTimerInterval = setInterval(() => {
+      state.wTimeLeft--; updateWritingTimerDisplay();
+      if (state.wTimeLeft <= 0){ clearInterval(state.wTimerInterval); finishWriting(); }
+    }, 1000);
+  }
+  function updateWritingTimerDisplay(){
+    const m = Math.floor(state.wTimeLeft/60), s = state.wTimeLeft%60;
+    $("status-line").textContent = String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");
+    $("status-line").classList.toggle("low", state.wTimeLeft<=300);
+  }
+
+  // ================= SUBMIT DISPATCH =================
+  function handleSubmitClick(){
+    if(state.reviewMode){returnToReport();return;}
+    if (state.stage === "listening") finishListening();
+    else if (state.stage === "reading") finishReading();
+    else if (state.stage === "writing") finishWriting();
+  }
+
+  function finishListening(){
+    hide($("screen-test")); show($("screen-transition"));
+    $("transition-title").textContent = "Listening section complete";
+    $("transition-msg").textContent = "Your Listening answers have been saved. Click Next to begin the Reading test.";
+    $("transition-next-btn").onclick = () => { hide($("screen-transition")); show($("screen-test")); startReadingStage(); };
+    $("transition-back-btn").onclick = () => { hide($("screen-transition")); show($("screen-test")); refreshTopbarForStage(); };
+  }
+  function finishReading(){
+    clearInterval(state.rTimerInterval);
+    hide($("screen-test")); show($("screen-transition"));
+    $("transition-title").textContent = "Reading section complete";
+    $("transition-msg").textContent = "Your Reading answers have been saved. Click Next to begin the Writing test.";
+    $("transition-next-btn").onclick = () => { hide($("screen-transition")); show($("screen-test")); startWritingStage(); };
+    $("transition-back-btn").onclick = () => { hide($("screen-transition")); show($("screen-test")); refreshTopbarForStage(); startReadingTimer(); };
+  }
+  function finishWriting(){
+    clearInterval(state.wTimerInterval);
+    hide($("screen-test")); hide($("screen-transition"));
+    buildFinalReport();
+    show($("screen-results"));
+  }
+
+  // ================= AUTO-SUBMIT ON LEAVING WINDOW (Listening & Writing only) =================
+  function autoSubmitIfActive(){
+    if (state.blurAutoSubmitEnabled && !state.autoHandled && !$("screen-test").classList.contains("hidden")){
+      state.autoHandled = true;
+      handleSubmitClick();
+    }
+  }
+  window.addEventListener("blur", autoSubmitIfActive);
+  document.addEventListener("visibilitychange", () => { if (document.hidden) autoSubmitIfActive(); });
+
+  // ================= HAMBURGER MENU =================
+  $("hamburger-btn").addEventListener("click", () => { $("menu-overlay").classList.add("open"); showMenuRoot(); });
+  $("menu-close-btn").addEventListener("click", () => $("menu-overlay").classList.remove("open"));
+  $("menu-back-btn").addEventListener("click", () => showMenuRoot());
+  function showMenuRoot(){
+    $("menu-header-title").textContent = "Options";
+    $("menu-back-btn").classList.remove("show");
+    $("menu-root-view").classList.remove("hidden");
+    $("menu-contrast-view").classList.add("hidden");
+    $("menu-textsize-view").classList.add("hidden");
+  }
+  $("menu-submit-btn").addEventListener("click", () => { $("menu-overlay").classList.remove("open"); handleSubmitClick(); });
+  $("menu-contrast-btn").addEventListener("click", () => {
+    $("menu-header-title").textContent = "Contrast"; $("menu-back-btn").classList.add("show");
+    $("menu-root-view").classList.add("hidden"); $("menu-contrast-view").classList.remove("hidden");
+  });
+  $("menu-textsize-btn").addEventListener("click", () => {
+    $("menu-header-title").textContent = "Text size"; $("menu-back-btn").classList.add("show");
+    $("menu-root-view").classList.add("hidden"); $("menu-textsize-view").classList.remove("hidden");
+  });
+  document.querySelectorAll('[data-contrast]').forEach(row => {
+    row.addEventListener("click", () => {
+      state.contrast = row.dataset.contrast;
+      document.body.classList.remove("contrast-wb","contrast-yb");
+      if (state.contrast==="wb") document.body.classList.add("contrast-wb");
+      if (state.contrast==="yb") document.body.classList.add("contrast-yb");
+      document.querySelectorAll('[data-contrast] .check').forEach(c=>c.textContent="");
+      row.querySelector(".check").textContent="✔";
+    });
+  });
+  document.querySelectorAll('[data-textsize]').forEach(row => {
+    row.addEventListener("click", () => {
+      state.textsize = row.dataset.textsize;
+      $("app").classList.remove("textsize-regular","textsize-large","textsize-extralarge");
+      $("app").classList.add("textsize-"+state.textsize);
+      document.querySelectorAll('[data-textsize] .check').forEach(c=>c.textContent="");
+      row.querySelector(".check").textContent="✔";
+    });
+  });
+  $("app").classList.add("textsize-regular");
+
+  // ================= FINAL REPORT =================
+  function normalize(str){
+    let s = String(str ?? "").trim().toLowerCase().replace(/[£$]/g,"").replace(/\s+/g," ");
+    s = s.replace(/^the\s+/,"");
+    if (/^-?\d+(?:\.\d+)?$/.test(s)) return String(Number(s));
+    return s;
+  }
+  function answerVariants(correct){
+    const values = Array.isArray(correct) ? correct : [correct];
+    return values.map(normalize);
+  }
+  function formatCorrectAnswer(correct){
+    return Array.isArray(correct) ? correct.join(" / ") : String(correct);
+  }
+  const listeningMultiGroups = [];
+  const readingMultiGroups = [];
+  function multiGroupFor(section,q){
+    const groups=section==="listening"?listeningMultiGroups:(section==="reading"?readingMultiGroups:[]);
+    return groups.find(group=>group.includes(q));
+  }
+  function isAnswerCorrect(answersObj,key,section,q){
+    const group=multiGroupFor(section,q);
+    if(group){
+      const user=normalize(answersObj[q]);
+      if(!user)return false;
+      const selected=group.map(n=>normalize(answersObj[n])).filter(Boolean);
+      const duplicate=selected.filter(v=>v===user).length>1;
+      const accepted=group.flatMap(n=>answerVariants(key[n]));
+      return !duplicate&&accepted.includes(user);
+    }
+    const user=normalize(answersObj[q]);
+    return answerVariants(key[q]).includes(user);
+  }
+  function displayCorrectAnswer(key,section,q){
+    const group=multiGroupFor(section,q);
+    if(group)return group.map(n=>formatCorrectAnswer(key[n])).join(" / ")+" (any order)";
+    return formatCorrectAnswer(key[q]);
+  }
+  function estimateBand(correct){
+
+    const table = [[39,9.0],[37,8.5],[35,8.0],[32,7.5],[30,7.0],[26,6.5],[23,6.0],[18,5.5],[16,5.0],[13,4.5],[10,4.0],[7,3.5],[5,3.0]];
+    for (const [minC,band] of table){ if (correct>=minC) return band.toFixed(1); }
+    return "2.5";
+  }
+  function buildReviewRows(answersObj, key, section){
+    let correctCount = 0, rows = "";
+    for (let q=1;q<=40;q++){
+      const userAns = answersObj[q] !== undefined ? answersObj[q] : "";
+      const correctAns = displayCorrectAnswer(key, section, q);
+      const isCorrect = isAnswerCorrect(answersObj, key, section, q);
+      if (isCorrect) correctCount++;
+      rows += `<tr><td>${q}</td><td>${userAns || '<i style="color:#999;">(no answer)</i>'}</td><td>${correctAns}</td><td>${isCorrect?'<span class="ok">✔</span>':'<span class="no">✘</span>'}</td></tr>`;
+    }
+    return { correctCount, rows };
+  }
+  function buildFinalReport(){
+    const lRes = buildReviewRows(state.lAnswers, listeningAnswerKey, "listening");
+    $("l-score-correct").textContent = lRes.correctCount;
+    $("l-score-band").textContent = estimateBand(lRes.correctCount);
+    $("l-review-body").innerHTML = lRes.rows;
+
+    const rRes = buildReviewRows(state.rAnswers, readingAnswerKey, "reading");
+    $("r-score-correct").textContent = rRes.correctCount;
+    $("r-score-band").textContent = estimateBand(rRes.correctCount);
+    $("r-review-body").innerHTML = rRes.rows;
+
+    const w1 = state.wAnswers[1] || "", w2 = state.wAnswers[2] || "";
+    $("w1-answer").textContent = w1.trim() ? w1 : "(no answer written)";
+    $("w2-answer").textContent = w2.trim() ? w2 : "(no answer written)";
+    $("w1-wc").textContent = "Word count: " + wordCount(w1);
+    $("w2-wc").textContent = "Word count: " + wordCount(w2);
+  }
+
+  $("review-test-btn").addEventListener("click", () => {
+    hide($("screen-results")); show($("screen-test"));
+    state.lCurrentPart=1; state.rCurrentPart=1; state.wCurrentTask=1;
+    openReviewStage("listening");
+  });
+
+  // ================= PDF DOWNLOAD (no images, text only) =================
+  $("download-pdf-btn").addEventListener("click", () => {
+    const btn = $("download-pdf-btn");
+    btn.disabled = true; const original = btn.textContent; btn.textContent = "Preparing PDF…";
+    try {
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF({ unit:"pt", format:"a4" });
+      const pageWidth = doc.internal.pageSize.getWidth();
+      const margin = 40; const maxWidth = pageWidth - margin*2;
+      let y = 50;
+      function addWrapped(text, size, bold, gap){
+        doc.setFontSize(size); doc.setFont(undefined, bold?"bold":"normal");
+        const lines = doc.splitTextToSize(String(text), maxWidth);
+        lines.forEach(line => { if (y>780){ doc.addPage(); y=50; } doc.text(line, margin, y); y += size*1.32; });
+        y += (gap||6);
+      }
+      function addTable(title, key, answersObj, correctCount){
+        addWrapped(title + " — " + correctCount + "/40 correct", 13, true, 8);
+        doc.setFontSize(9); doc.setFont(undefined,"normal");
+        for (let q=1;q<=40;q++){
+          const ua = answersObj[q] || "(no answer)";
+          const ca = displayCorrectAnswer(key, title === "LISTENING" ? "listening" : "reading", q);
+          const ok = isAnswerCorrect(answersObj, key, title === "LISTENING" ? "listening" : "reading", q) ? "OK" : "X";
+          const line = `Q${q}: ${ua}  |  correct: ${ca}  [${ok}]`;
+          const wrapped = doc.splitTextToSize(line, maxWidth);
+          wrapped.forEach(l => { if (y>790){ doc.addPage(); y=50; } doc.text(l, margin, y); y += 11; });
+        }
+        y += 14;
+      }
+
+      addWrapped("IELTS Full Mock Test — Report", 18, true, 4);
+      addWrapped("Test taker ID: " + (state.takerId || "-"), 11, false, 16);
+
+      const lRes = buildReviewRows(state.lAnswers, listeningAnswerKey, "listening");
+      addTable("LISTENING", listeningAnswerKey, state.lAnswers, lRes.correctCount);
+
+      const rRes = buildReviewRows(state.rAnswers, readingAnswerKey, "reading");
+      addTable("READING", readingAnswerKey, state.rAnswers, rRes.correctCount);
+
+      doc.addPage(); y = 50;
+      addWrapped("WRITING (not scored — saved as written)", 14, true, 8);
+      addWrapped("Task 1: The charts show employment rates of males and females of different ages and the average age of their youngest child.", 10, false, 4);
+      addWrapped("Candidate's answer:", 10, true, 2);
+      addWrapped(state.wAnswers[1] && state.wAnswers[1].trim() ? state.wAnswers[1] : "(no answer written)", 10, false, 4);
+      addWrapped("Word count: " + wordCount(state.wAnswers[1]), 9, false, 16);
+
+      addWrapped("Task 2: Some people say that printed books are not necessary for the digital era. Others think printed books play an important role. Discuss both views and give your opinion.", 10, false, 4);
+      addWrapped("Candidate's answer:", 10, true, 2);
+      addWrapped(state.wAnswers[2] && state.wAnswers[2].trim() ? state.wAnswers[2] : "(no answer written)", 10, false, 4);
+      addWrapped("Word count: " + wordCount(state.wAnswers[2]), 9, false, 16);
+
+      addWrapped("Full Mock Test — " + TELEGRAM_NAME + " (Telegram): " + TELEGRAM_LINK, 10, true, 4);
+
+      doc.save("IELTS_Full_CDI_Mock_Test_11_" + (state.takerId || "candidate") + ".pdf");
+    } catch (err) {
+      alert("PDF could not be generated in this environment. You can read your results from the report above instead.");
+    } finally {
+      btn.disabled = false; btn.textContent = original;
+    }
+  });
+
+  $("restart-btn").addEventListener("click", () => {
+    state.stage = "listening"; state.takerId = ""; state.notes = [];
+    state.lCurrentPart=1; state.lAnswers={}; state.audioStarted=false;
+    state.rCurrentPart=1; state.rAnswers={}; state.rTimeLeft=60*60; clearInterval(state.rTimerInterval);
+    state.wCurrentTask=1; state.wAnswers={1:"",2:""}; state.wTimeLeft=60*60; clearInterval(state.wTimerInterval);
+    state.blurAutoSubmitEnabled = false; state.autoHandled = false; state.reviewMode=false;
+    document.body.className = ""; $("app").className = ""; $("app").classList.add("textsize-regular");
+    hide($("screen-results")); hide($("screen-transition")); hide($("screen-test"));
+    show($("screen-password"));
+    $("pwd-input").value=""; $("id-input").value="";
+    $("pwd-error").textContent=""; $("id-error").textContent="";
+  });
+
+})();
+</script>
+</body>
+</html>

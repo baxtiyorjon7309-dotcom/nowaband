@@ -1,0 +1,17 @@
+# Large media & local-only directories (too large for GitHub / Render Free)
+audio/
+books/
+ai_repos/
+media_library/videos/
+media_library/course_videos/
+media_library/speaking_videos/
+
+# Temp & session files
+*.part
+*.bytes
+*.session
+*.session-journal
+*.log
+.env
+node_modules/
+__pycache__/

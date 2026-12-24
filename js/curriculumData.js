@@ -30,6 +30,13 @@ export function getFullTest(num) {
 // Official IELTS Academic 40-question raw score -> Band Score tables
 export function rawToBand(raw, section = 'reading') {
   const s = Math.max(0, Math.min(40, Math.round(raw)));
+  if (s === 0) return 0.0;
+  if (s <= 2) return 1.0;
+  if (s === 3) return 2.0;
+  if (s <= 5) return 2.5;
+  if (s <= 7) return 3.0;
+  if (s <= 9) return 3.5;
+  if (s <= 12) return 4.0;
   if (section === 'listening') {
     if (s >= 39) return 9.0;
     if (s >= 37) return 8.5;
@@ -40,8 +47,7 @@ export function rawToBand(raw, section = 'reading') {
     if (s >= 23) return 6.0;
     if (s >= 18) return 5.5;
     if (s >= 16) return 5.0;
-    if (s >= 13) return 4.5;
-    return 4.0;
+    return 4.5;
   }
   if (s >= 39) return 9.0;
   if (s >= 37) return 8.5;
@@ -52,6 +58,5 @@ export function rawToBand(raw, section = 'reading') {
   if (s >= 23) return 6.0;
   if (s >= 19) return 5.5;
   if (s >= 15) return 5.0;
-  if (s >= 13) return 4.5;
-  return 4.0;
+  return 4.5;
 }

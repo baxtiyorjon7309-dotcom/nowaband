@@ -1,0 +1,15 @@
+node_modules/
+audio/
+books/
+ai_repos/
+media_library/videos/
+media_library/course_videos/
+media_library/speaking_videos/
+*.part
+*.bytes
+*.session
+*.session-journal
+*.log
+.env
+__pycache__/
+.git/

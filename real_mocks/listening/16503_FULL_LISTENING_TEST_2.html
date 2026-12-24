@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IELTS Listening Mock Test</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --red: #CC0000;
+  --dark: #111;
+  --mid: #555;
+  --border: #ddd;
+  --bg: #f7f6f2;
+  --white: #fff;
+  --blue: #003399;
+  --green: #1a7a3a;
+  --green-bg: #e6f4ea;
+  --red-bg: #fdecea;
+  --gold: #b8860b;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'IBM Plex Sans', sans-serif; background: var(--bg); color: var(--dark); min-height: 100vh; }
+
+/* TOPBAR */
+.topbar {
+  background: var(--dark);
+  color: #fff;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 24px; height: 54px;
+  position: sticky; top: 0; z-index: 200;
+  border-bottom: 3px solid var(--red);
+}
+.logo { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 800; color: var(--red); letter-spacing: 1px; }
+.logo span { color: #fff; font-size: 13px; font-weight: 400; margin-left: 8px; opacity: .7; }
+.timer-wrap { display: flex; align-items: center; gap: 10px; }
+.timer {
+  background: var(--red); color: #fff;
+  padding: 5px 16px; border-radius: 4px;
+  font-size: 18px; font-weight: 700; font-family: 'Playfair Display', serif;
+  min-width: 72px; text-align: center; letter-spacing: 2px;
+  transition: background .3s;
+}
+.timer.urgent { animation: blink 1s infinite; }
+@keyframes blink { 0%,100%{background:var(--red)} 50%{background:#800} }
+
+/* TELEGRAM BUTTON */
+.tg-btn {
+  display: flex; align-items: center; gap: 7px;
+  background: #229ED9; color: #fff;
+  padding: 7px 16px; border-radius: 22px;
+  font-size: 13px; font-weight: 700;
+  text-decoration: none; letter-spacing: .2px;
+  transition: background .2s, transform .15s;
+  box-shadow: 0 2px 10px rgba(34,158,217,.4);
+  white-space: nowrap;
+}
+.tg-btn:hover { background: #1a8fc0; transform: translateY(-1px); }
+.tg-btn svg { flex-shrink: 0; }
+
+/* HIGHLIGHT SYSTEM */
+.highlighted {
+  background: #FFE033 !important;
+  border-radius: 3px;
+  cursor: pointer;
+  position: relative;
+  padding: 1px 2px;
+  box-shadow: 0 0 0 1px #e6c200;
+  transition: background .15s;
+}
+.highlighted:hover::after {
+  content: '✕ Clear highlight';
+  position: absolute;
+  top: -30px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #333;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 5px;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 9999;
+  box-shadow: 0 2px 8px rgba(0,0,0,.3);
+}
+.highlighted:hover::before {
+  content: '';
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 5px solid transparent;
+  border-top-color: #333;
+  pointer-events: none;
+  z-index: 9999;
+}
+/* Selection highlight button */
+#highlight-tooltip {
+  position: fixed;
+  background: #222;
+  color: #FFE033;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 6px 14px;
+  border-radius: 20px;
+  cursor: pointer;
+  z-index: 9999;
+  display: none;
+  box-shadow: 0 3px 14px rgba(0,0,0,.35);
+  border: 1.5px solid #FFE033;
+  letter-spacing: .3px;
+  user-select: none;
+  transition: opacity .15s;
+}
+#highlight-tooltip:hover { background: #FFE033; color: #222; }
+
+/* SECTION TABS */
+.section-tabs {
+  background: var(--white); border-bottom: 2px solid var(--border);
+  display: flex; padding: 0 20px; gap: 0; overflow-x: auto;
+  position: sticky; top: 54px; z-index: 180;
+}
+.stab {
+  padding: 12px 22px; font-size: 13px; font-weight: 600; color: var(--mid);
+  border-bottom: 3px solid transparent; cursor: pointer; white-space: nowrap;
+  transition: all .2s; display: flex; align-items: center; gap: 6px;
+}
+.stab.active { color: var(--red); border-bottom-color: var(--red); }
+.stab .cnt { background: #eee; color: #999; border-radius: 10px; font-size: 11px; padding: 1px 7px; }
+.stab.active .cnt { background: #fde8eb; color: var(--red); }
+
+/* MAIN */
+.main { max-width: 820px; margin: 0 auto; padding: 24px 16px 100px; }
+
+.part-section { display: none; }
+.part-section.active { display: block; }
+
+.part-hdr {
+  background: var(--dark); color: #fff; padding: 14px 22px;
+  border-radius: 8px 8px 0 0; border-left: 5px solid var(--red);
+}
+.part-hdr h2 { font-family: 'Playfair Display', serif; font-size: 18px; margin-bottom: 2px; }
+.part-hdr p { font-size: 12px; color: #bbb; }
+
+.instructions {
+  background: #fffbe6; border: 1px solid #e6d800; border-top: none;
+  padding: 12px 22px; font-size: 13.5px; line-height: 1.6;
+}
+.instructions strong { font-weight: 700; }
+
+.form-card {
+  background: var(--white); border: 1px solid var(--border);
+  border-top: none; border-radius: 0 0 8px 8px;
+  padding: 24px 28px; margin-bottom: 20px;
+}
+.form-title {
+  font-family: 'Playfair Display', serif; font-size: 19px; font-weight: 700;
+  text-align: center; border-bottom: 2px solid var(--dark);
+  padding-bottom: 10px; margin-bottom: 20px;
+}
+.sec-label {
+  font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: .06em;
+  color: var(--mid); border-bottom: 1px solid #eee; padding-bottom: 4px; margin: 16px 0 10px;
+}
+.frow {
+  display: flex; align-items: center; flex-wrap: wrap;
+  gap: 6px; margin-bottom: 9px; font-size: 14px; line-height: 1.6;
+}
+.frow .lbl { font-style: italic; color: var(--mid); min-width: 110px; }
+.brow {
+  display: flex; align-items: flex-start; flex-wrap: wrap;
+  gap: 6px; margin-bottom: 8px; font-size: 14px;
+}
+.bdot { color: var(--mid); flex-shrink: 0; padding-top: 1px; }
+
+.qnum {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 22px; height: 22px; border-radius: 50%;
+  background: var(--dark); color: #fff;
+  font-size: 11px; font-weight: 700; flex-shrink: 0;
+  transition: background .2s;
+}
+.qnum.done { background: var(--blue); }
+.qnum.ok { background: var(--green); }
+.qnum.bad { background: var(--red); }
+
+.ainput {
+  border: 2px solid var(--border); border-radius: 5px;
+  padding: 5px 10px; font-size: 14px; font-family: 'IBM Plex Sans', sans-serif;
+  width: 150px; background: #fafaf8; outline: none; color: var(--dark);
+  font-weight: 500; transition: border-color .2s, background .2s;
+}
+.ainput:focus { border-color: var(--blue); background: #fff; }
+.ainput.ok { border-color: var(--green); background: var(--green-bg); color: var(--green); }
+.ainput.bad { border-color: var(--red); background: var(--red-bg); color: var(--red); }
+
+/* MCQ */
+.mcq-q { margin-bottom: 18px; }
+.mcq-q .q-text { font-size: 14px; font-weight: 600; display: flex; align-items: flex-start; gap: 8px; margin-bottom: 8px; }
+.mcq-opts {}
+.mcq-opt {
+  display: flex; align-items: flex-start; gap: 10px;
+  border: 2px solid var(--border); border-radius: 7px;
+  padding: 9px 14px; margin-bottom: 6px; cursor: pointer;
+  font-size: 14px; transition: all .15s;
+}
+.mcq-opt:hover { border-color: var(--blue); background: #f0f4ff; }
+.mcq-opt.sel { border-color: var(--blue); background: #f0f4ff; }
+.mcq-opt.ok { border-color: var(--green); background: var(--green-bg); pointer-events: none; }
+.mcq-opt.bad { border-color: var(--red); background: var(--red-bg); pointer-events: none; }
+.opt-ltr {
+  width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 700; flex-shrink: 0; transition: all .15s;
+}
+.mcq-opt.sel .opt-ltr { border-color: var(--blue); background: var(--blue); color: #fff; }
+.mcq-opt.ok .opt-ltr { border-color: var(--green); background: var(--green); color: #fff; }
+.mcq-opt.bad .opt-ltr { border-color: var(--red); background: var(--red); color: #fff; }
+
+/* MAP SECTION */
+.map-container { position: relative; margin: 10px 0 20px; }
+.map-img { width: 100%; border: 2px solid var(--border); border-radius: 8px; display: block; }
+.map-placeholder {
+  background: linear-gradient(135deg, #e8f4ff 0%, #dceeff 100%);
+  border: 2px solid #b0ccee; border-radius: 8px;
+  padding: 28px; text-align: center; color: var(--mid);
+  font-size: 13px;
+}
+.map-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 8px; margin-top: 12px;
+}
+.map-item { display: flex; align-items: center; gap: 8px; font-size: 13px; }
+.map-badge {
+  width: 28px; height: 28px; border-radius: 50%;
+  background: #003399; color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700; font-size: 12px; flex-shrink: 0;
+}
+.map-sel {
+  border: 2px solid var(--border); border-radius: 5px;
+  padding: 4px 8px; font-size: 13px; font-family: 'IBM Plex Sans', sans-serif;
+  background: #fff; outline: none; cursor: pointer; min-width: 120px;
+  transition: border-color .2s;
+}
+.map-sel:focus { border-color: var(--blue); }
+.map-sel.ok { border-color: var(--green); background: var(--green-bg); color: var(--green); }
+.map-sel.bad { border-color: var(--red); background: var(--red-bg); color: var(--red); }
+
+/* MATCH TABLE */
+.match-table { width: 100%; border-collapse: collapse; font-size: 14px; margin: 10px 0; }
+.match-table th { background: var(--dark); color: #fff; padding: 9px 14px; text-align: left; font-size: 13px; }
+.match-table td { padding: 9px 14px; border-bottom: 1px solid var(--border); }
+.match-table tr:nth-child(even) td { background: #fafaf8; }
+
+/* BOTTOM NAV */
+.bottom-nav {
+  position: fixed; bottom: 0; left: 0; right: 0;
+  background: var(--white); border-top: 2px solid var(--border);
+  padding: 10px 20px; display: flex; align-items: center; gap: 10px; z-index: 200;
+}
+.qdots { display: flex; gap: 4px; flex-wrap: wrap; flex: 1; }
+.qdot {
+  width: 24px; height: 24px; border-radius: 50%;
+  background: #eee; border: 2px solid var(--border);
+  font-size: 10px; font-weight: 700; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  color: #888; transition: all .15s;
+}
+.qdot.done { background: var(--blue); border-color: var(--blue); color: #fff; }
+.qdot.ok { background: var(--green); border-color: var(--green); color: #fff; }
+.qdot.bad { background: var(--red); border-color: var(--red); color: #fff; }
+
+.btn-submit {
+  background: var(--red); color: #fff;
+  border: none; padding: 11px 28px; border-radius: 7px;
+  font-size: 15px; font-weight: 700; cursor: pointer;
+  font-family: 'IBM Plex Sans', sans-serif;
+  transition: background .2s; white-space: nowrap;
+  box-shadow: 0 3px 12px rgba(200,0,0,.3);
+}
+.btn-submit:hover { background: #990000; }
+
+/* RESULT MODAL */
+.overlay {
+  position: fixed; inset: 0; background: rgba(0,0,0,.6);
+  z-index: 500; display: flex; align-items: center; justify-content: center;
+  padding: 20px; opacity: 0; pointer-events: none; transition: opacity .3s;
+}
+.overlay.show { opacity: 1; pointer-events: all; }
+.modal {
+  background: var(--white); border-radius: 14px;
+  max-width: 540px; width: 100%; padding: 32px 28px;
+  box-shadow: 0 24px 70px rgba(0,0,0,.3);
+  transform: translateY(24px); transition: transform .3s;
+  max-height: 85vh; overflow-y: auto;
+}
+.overlay.show .modal { transform: translateY(0); }
+.modal-hdr { text-align: center; margin-bottom: 24px; }
+.trophy { font-size: 52px; margin-bottom: 10px; }
+.modal-hdr h2 { font-family: 'Playfair Display', serif; font-size: 26px; margin-bottom: 4px; }
+.modal-hdr p { color: #888; font-size: 13px; }
+.score-strip {
+  background: var(--dark); color: #fff; border-radius: 10px;
+  padding: 20px 24px; display: flex; align-items: center;
+  justify-content: space-between; margin-bottom: 22px;
+}
+.score-main { font-family: 'Playfair Display', serif; font-size: 42px; font-weight: 800; }
+.score-main span { font-size: 18px; font-weight: 400; opacity: .6; }
+.band-wrap { text-align: right; }
+.band-val { font-family: 'Playfair Display', serif; font-size: 38px; font-weight: 800; color: #ffd700; }
+.band-lbl { font-size: 11px; opacity: .6; }
+.ans-sheet h3 { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; margin-bottom: 12px; color: var(--mid); }
+.ans-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+.arow {
+  display: flex; align-items: center; gap: 6px;
+  padding: 5px 10px; border-radius: 6px; font-size: 12.5px;
+}
+.arow.ok { background: var(--green-bg); }
+.arow.bad { background: var(--red-bg); }
+.arow .anum { font-weight: 700; min-width: 22px; }
+.arow .aval { flex: 1; font-weight: 600; }
+.arow .acorrect { font-size: 11px; color: var(--green); }
+.arow .aval.strike { text-decoration: line-through; color: var(--red); }
+.chk { color: var(--green); font-weight: 800; }
+.crs { color: var(--red); font-weight: 800; }
+.modal-btns { display: flex; gap: 10px; justify-content: center; margin-top: 22px; flex-wrap: wrap; }
+.btn-retry { background: var(--dark); color: #fff; border: none; padding: 10px 24px; border-radius: 7px; font-size: 14px; font-weight: 600; cursor: pointer; font-family: 'IBM Plex Sans', sans-serif; }
+.btn-review { background: var(--blue); color: #fff; border: none; padding: 10px 24px; border-radius: 7px; font-size: 14px; font-weight: 600; cursor: pointer; font-family: 'IBM Plex Sans', sans-serif; }
+</style>
+</head>
+<body>
+
+<!-- AUDIO (hidden, invisible autoplay) -->
+<audio id="mainAudio" preload="auto">
+  <source src="https://audio.jukehost.co.uk/Y9Os1cMa9yOOyxjEM0qkK4aGJHgbMmTI" type="audio/mpeg">
+</audio>
+
+<!-- HIGHLIGHT TOOLTIP -->
+<div id="highlight-tooltip">✦ Highlight</div>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div class="logo">IELTS <span>Mock Listening Test</span></div>
+
+  <a href="https://t.me/real_exam_prediction" target="_blank" class="tg-btn">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+    IELTS | BOOSTER
+  </a>
+
+  <div class="timer-wrap">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#aaa" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+    <div class="timer" id="timerEl">40:00</div>
+  </div>
+</div>
+
+<!-- TABS -->
+<div class="section-tabs">
+  <div class="stab active" data-p="1" onclick="goP(1)">Section 1 <span class="cnt" id="tc1">0/10</span></div>
+  <div class="stab" data-p="2" onclick="goP(2)">Section 2 <span class="cnt" id="tc2">0/10</span></div>
+  <div class="stab" data-p="3" onclick="goP(3)">Section 3 <span class="cnt" id="tc3">0/10</span></div>
+  <div class="stab" data-p="4" onclick="goP(4)">Section 4 <span class="cnt" id="tc4">0/10</span></div>
+</div>
+
+<div class="main">
+
+<!-- ========== SECTION 1 ========== -->
+<div class="part-section active" id="part1">
+  <div class="part-hdr">
+    <h2>Section 1</h2>
+    <p>Questions 1–10 — Complete the notes</p>
+  </div>
+  <div class="instructions">
+    Write <strong>ONE WORD ONLY</strong> for each answer.
+  </div>
+  <div class="form-card">
+    <div class="form-title">Watertown Community Centre Programmes</div>
+
+    <div style="background:#f0f4ff;border:1px solid #c0ccee;border-radius:6px;padding:8px 14px;margin-bottom:16px;font-size:13px;">
+      <strong>Example:</strong> Name of staff member → <em>Maria</em>
+    </div>
+
+    <div class="sec-label">Yoga</div>
+    <div class="brow"><span class="bdot">▪</span> 'Modern Yoga' is good for losing <span class="qnum" id="qn1">1</span> <input class="ainput" id="a1" placeholder="one word" oninput="chkDone(1)"></div>
+    <div class="brow"><span class="bdot">▪</span> 'Yoga and More' is beneficial for those with aches in their <span class="qnum" id="qn2">2</span> <input class="ainput" id="a2" placeholder="one word" oninput="chkDone(2)"></div>
+    <div class="brow"><span class="bdot">▪</span> 'Original Yoga' is great for <span class="qnum" id="qn3">3</span> <input class="ainput" id="a3" placeholder="one word" oninput="chkDone(3)"></div>
+    <div class="brow"><span class="bdot">▪</span> Classes last for 55 minutes</div>
+    <div class="brow"><span class="bdot">▪</span> Participants should bring a <span class="qnum" id="qn4">4</span> <input class="ainput" id="a4" placeholder="one word" oninput="chkDone(4)"></div>
+
+    <div class="sec-label">Ballet</div>
+    <div class="brow"><span class="bdot">▪</span> The Wednesday class focuses on difficult routines and <span class="qnum" id="qn5">5</span> <input class="ainput" id="a5" placeholder="one word" oninput="chkDone(5)"></div>
+    <div class="brow"><span class="bdot">▪</span> The Thursday class is preparing for a <span class="qnum" id="qn6">6</span> <input class="ainput" id="a6" placeholder="one word" oninput="chkDone(6)"></div>
+
+    <div class="sec-label">Soccer</div>
+    <div class="brow"><span class="bdot">▪</span> In the Rookies team, the children learn the main skills of soccer</div>
+    <div class="brow"><span class="bdot">▪</span> Parents bring a <span class="qnum" id="qn7">7</span> <input class="ainput" id="a7" placeholder="one word" oninput="chkDone(7)"> to be shared</div>
+
+    <div class="sec-label">Aerobics</div>
+    <div class="brow"><span class="bdot">▪</span> Classes are held 16 times a week</div>
+    <div class="brow"><span class="bdot">▪</span> It's best to go before <span class="qnum" id="qn8">8</span> <input class="ainput" id="a8" placeholder="one word" oninput="chkDone(8)"> instead of later</div>
+    <div class="brow"><span class="bdot">▪</span> High-impact aerobics helps maintain a strong <span class="qnum" id="qn9">9</span> <input class="ainput" id="a9" placeholder="one word" oninput="chkDone(9)"></div>
+
+    <div class="sec-label">Registration Procedures</div>
+    <div class="brow"><span class="bdot">▪</span> Can pay online or at <span class="qnum" id="qn10">10</span> <input class="ainput" id="a10" placeholder="one word" oninput="chkDone(10)"> in the centre</div>
+    <div class="brow"><span class="bdot">▪</span> $360 for 12 weeks</div>
+  </div>
+</div>
+
+<!-- ========== SECTION 2 ========== -->
+<div class="part-section" id="part2">
+  <div class="part-hdr">
+    <h2>Section 2</h2>
+    <p>Questions 11–20</p>
+  </div>
+  <div class="instructions">
+    <strong>Q 11–12:</strong> Choose TWO letters A–E about the lake.<br>
+    <strong>Q 13–14:</strong> Choose TWO letters A–E about the longhouses.<br>
+    <strong>Q 15–20:</strong> Match each event to an activity (A–I).
+  </div>
+  <div class="form-card">
+    <div class="form-title">Royal Nature Park — Visitor Information</div>
+
+    <div class="sec-label">Questions 11–12: The Lake (Choose TWO letters A–E)</div>
+    <div style="background:#f7f6f2;border:1px solid #e0ddd8;border-radius:7px;padding:12px 16px;margin-bottom:12px;font-size:13px;line-height:1.8;">
+      A — Aquatic life feeds on plants floating on the lake &nbsp;|&nbsp; B — Visitors can swim in any part of the lake<br>
+      C — There is little life in the deepest parts of the lake &nbsp;|&nbsp; D — The lake has very low water levels<br>
+      E — There is evidence that corn was grown nearby
+    </div>
+    <div class="frow" style="gap:10px;flex-wrap:wrap;">
+      <span style="font-size:13px;font-weight:600;color:var(--mid);">Q11:</span>
+      <select class="map-sel" id="a11" onchange="chkDone(11)">
+        <option value="">-- select --</option>
+        <option>A</option><option>B</option><option>C</option><option>D</option><option>E</option>
+      </select>
+      <span style="font-size:13px;font-weight:600;color:var(--mid);margin-left:12px;">Q12:</span>
+      <select class="map-sel" id="a12" onchange="chkDone(12)">
+        <option value="">-- select --</option>
+        <option>A</option><option>B</option><option>C</option><option>D</option><option>E</option>
+      </select>
+      <span style="font-size:12px;color:#aaa;">(choose two different letters)</span>
+    </div>
+
+    <div class="sec-label" style="margin-top:22px">Questions 13–14: First Nations Longhouses (Choose TWO letters A–E)</div>
+    <div style="background:#f7f6f2;border:1px solid #e0ddd8;border-radius:7px;padding:12px 16px;margin-bottom:12px;font-size:13px;line-height:1.8;">
+      A — They are built on two levels &nbsp;|&nbsp; B — Several families might live in one house<br>
+      C — Animals were kept inside &nbsp;|&nbsp; D — Children helped to build them<br>
+      E — They were later destroyed by fire
+    </div>
+    <div class="frow" style="gap:10px;flex-wrap:wrap;">
+      <span style="font-size:13px;font-weight:600;color:var(--mid);">Q13:</span>
+      <select class="map-sel" id="a13" onchange="chkDone(13)">
+        <option value="">-- select --</option>
+        <option>A</option><option>B</option><option>C</option><option>D</option><option>E</option>
+      </select>
+      <span style="font-size:13px;font-weight:600;color:var(--mid);margin-left:12px;">Q14:</span>
+      <select class="map-sel" id="a14" onchange="chkDone(14)">
+        <option value="">-- select --</option>
+        <option>A</option><option>B</option><option>C</option><option>D</option><option>E</option>
+      </select>
+      <span style="font-size:12px;color:#aaa;">(choose two different letters)</span>
+    </div>
+
+    <div class="sec-label" style="margin-top:22px">Questions 15–20: Match Events to Activities (A–I)</div>
+    <div style="background:#f7f6f2;border:1px solid #e0ddd8;border-radius:7px;padding:12px 16px;margin-bottom:14px;font-size:13px;line-height:1.9;">
+      <strong>Activities:</strong><br>
+      A — enter a competition &nbsp;|&nbsp; B — pick produce &nbsp;|&nbsp; C — paint pictures of leaves<br>
+      D — take a walk at night &nbsp;|&nbsp; E — follow winter trails &nbsp;|&nbsp; F — find carvings of endangered species<br>
+      G — learn about production of a traditional food &nbsp;|&nbsp; H — participate in an animal show &nbsp;|&nbsp; I — feed the animals
+    </div>
+    <table class="match-table">
+      <thead><tr><th>Q#</th><th>Event</th><th>Activity (A–I)</th></tr></thead>
+      <tbody>
+        <tr><td><span class="qnum" id="qn15">15</span></td><td>Sweet Water Season</td><td>
+          <select class="map-sel" id="a15" onchange="chkDone(15)">
+            <option value="">-- select --</option>
+            <option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option><option>H</option><option>I</option>
+          </select>
+        </td></tr>
+        <tr><td><span class="qnum" id="qn16">16</span></td><td>Season of the Harvest</td><td>
+          <select class="map-sel" id="a16" onchange="chkDone(16)">
+            <option value="">-- select --</option>
+            <option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option><option>H</option><option>I</option>
+          </select>
+        </td></tr>
+        <tr><td><span class="qnum" id="qn17">17</span></td><td>Fall into Nature</td><td>
+          <select class="map-sel" id="a17" onchange="chkDone(17)">
+            <option value="">-- select --</option>
+            <option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option><option>H</option><option>I</option>
+          </select>
+        </td></tr>
+        <tr><td><span class="qnum" id="qn18">18</span></td><td>Moccasin Time</td><td>
+          <select class="map-sel" id="a18" onchange="chkDone(18)">
+            <option value="">-- select --</option>
+            <option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option><option>H</option><option>I</option>
+          </select>
+        </td></tr>
+        <tr><td><span class="qnum" id="qn19">19</span></td><td>Hide and Seek Trail</td><td>
+          <select class="map-sel" id="a19" onchange="chkDone(19)">
+            <option value="">-- select --</option>
+            <option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option><option>H</option><option>I</option>
+          </select>
+        </td></tr>
+        <tr><td><span class="qnum" id="qn20">20</span></td><td>Pine Ridge Way</td><td>
+          <select class="map-sel" id="a20" onchange="chkDone(20)">
+            <option value="">-- select --</option>
+            <option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option><option>H</option><option>I</option>
+          </select>
+        </td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ========== SECTION 3 ========== -->
+<div class="part-section" id="part3">
+  <div class="part-hdr">
+    <h2>Section 3</h2>
+    <p>Questions 21–30</p>
+  </div>
+  <div class="instructions">
+    <strong>Q 21–25:</strong> Varroa mite flow-chart — choose FIVE answers from A–G.<br>
+    <strong>Q 26–30:</strong> Bee problems — match each bee to a problem (A–G).
+  </div>
+  <div class="form-card">
+    <div class="form-title">The Varroa Mite &amp; Bee Problems</div>
+
+    <div class="sec-label">Questions 21–25: Flow-chart (Choose A–G)</div>
+    <div style="background:#f7f6f2;border:1px solid #e0ddd8;border-radius:7px;padding:12px 16px;margin-bottom:14px;font-size:13px;line-height:1.9;">
+      A — the blood &nbsp;|&nbsp; B — a flower &nbsp;|&nbsp; C — the hive &nbsp;|&nbsp; D — the honey<br>
+      E — a honeycomb cell &nbsp;|&nbsp; F — the queen bee &nbsp;|&nbsp; G — a virus
+    </div>
+    <div style="background:#f0f4ff;border:1px solid #b0c0ee;border-radius:10px;padding:18px 20px;font-size:14px;line-height:2.4;">
+      <div class="frow">The mite moves from the bee to <span class="qnum" id="qn21">21</span>
+        <select class="map-sel" id="a21" onchange="chkDone(21)" style="min-width:110px;">
+          <option value="">-- select --</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option>
+        </select>
+      </div>
+      <div style="text-align:center;font-size:20px;color:#aaa;margin:-4px 0;">↓</div>
+      <div class="frow">The mite travels to <span class="qnum" id="qn22">22</span>
+        <select class="map-sel" id="a22" onchange="chkDone(22)" style="min-width:110px;">
+          <option value="">-- select --</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option>
+        </select> on a new host.
+      </div>
+      <div style="text-align:center;font-size:20px;color:#aaa;margin:-4px 0;">↓</div>
+      <div class="frow" style="color:var(--mid);">Inside, the mite enters the honeycomb cell</div>
+      <div style="text-align:center;font-size:20px;color:#aaa;margin:-4px 0;">↓</div>
+      <div class="frow">The mite uses <span class="qnum" id="qn23">23</span>
+        <select class="map-sel" id="a23" onchange="chkDone(23)" style="min-width:110px;">
+          <option value="">-- select --</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option>
+        </select> to hide its smell
+      </div>
+      <div style="text-align:center;font-size:20px;color:#aaa;margin:-4px 0;">↓</div>
+      <div class="frow">The mite feeds on <span class="qnum" id="qn24">24</span>
+        <select class="map-sel" id="a24" onchange="chkDone(24)" style="min-width:110px;">
+          <option value="">-- select --</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option>
+        </select> of the bee larva
+      </div>
+      <div style="text-align:center;font-size:20px;color:#aaa;margin:-4px 0;">↓</div>
+      <div class="frow" style="color:var(--mid);">The mite reproduces and moves on.</div>
+      <div style="text-align:center;font-size:20px;color:#aaa;margin:-4px 0;">↓</div>
+      <div class="frow">The bee is left weakened and with <span class="qnum" id="qn25">25</span>
+        <select class="map-sel" id="a25" onchange="chkDone(25)" style="min-width:110px;">
+          <option value="">-- select --</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="sec-label" style="margin-top:24px">Questions 26–30: Bee Problems (Choose A–G)</div>
+    <div style="background:#f7f6f2;border:1px solid #e0ddd8;border-radius:7px;padding:12px 16px;margin-bottom:14px;font-size:13px;line-height:1.9;">
+      A — could introduce pests &nbsp;|&nbsp; B — needs a warm climate &nbsp;|&nbsp; C — not much is known about it<br>
+      D — numbers are too few to help farmers &nbsp;|&nbsp; E — spreads weeds &nbsp;|&nbsp; F — too aggressive &nbsp;|&nbsp; G — unable to produce honey
+    </div>
+    <table class="match-table">
+      <thead><tr><th>Q#</th><th>Type of Bee</th><th>Problem (A–G)</th></tr></thead>
+      <tbody>
+        <tr><td><span class="qnum" id="qn26">26</span></td><td>European Bumblebee</td><td>
+          <select class="map-sel" id="a26" onchange="chkDone(26)">
+            <option value="">-- select --</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option>
+          </select>
+        </td></tr>
+        <tr><td><span class="qnum" id="qn27">27</span></td><td>Blue Banded Bee</td><td>
+          <select class="map-sel" id="a27" onchange="chkDone(27)">
+            <option value="">-- select --</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option>
+          </select>
+        </td></tr>
+        <tr><td><span class="qnum" id="qn28">28</span></td><td>Africanised Bee</td><td>
+          <select class="map-sel" id="a28" onchange="chkDone(28)">
+            <option value="">-- select --</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option>
+          </select>
+        </td></tr>
+        <tr><td><span class="qnum" id="qn29">29</span></td><td>Australian Stingless Bee</td><td>
+          <select class="map-sel" id="a29" onchange="chkDone(29)">
+            <option value="">-- select --</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option>
+          </select>
+        </td></tr>
+        <tr><td><span class="qnum" id="qn30">30</span></td><td>Canadian Leafcutter Bee</td><td>
+          <select class="map-sel" id="a30" onchange="chkDone(30)">
+            <option value="">-- select --</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option>
+          </select>
+        </td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ========== SECTION 4 ========== -->
+<div class="part-section" id="part4">
+  <div class="part-hdr">
+    <h2>Section 4</h2>
+    <p>Questions 31–40 — Complete the notes</p>
+  </div>
+  <div class="instructions">
+    Write <strong>ONE WORD ONLY</strong> for each answer.
+  </div>
+  <div class="form-card">
+    <div class="form-title">After Action Review Process</div>
+
+    <div class="sec-label">Background</div>
+    <div class="brow"><span class="bdot">▪</span> A way of evaluating during a project in order to make improvements</div>
+    <div class="brow"><span class="bdot">▪</span> Developed by the <span class="qnum" id="qn31">31</span> <input class="ainput" id="a31" placeholder="one word" oninput="chkDone(31)"></div>
+
+    <div class="sec-label">Benefits</div>
+    <div class="brow"><span class="bdot">▪</span> Not just for large projects — can also be used after:</div>
+    <div class="brow" style="padding-left:18px;"><span class="bdot">–</span> a staff meeting</div>
+    <div class="brow" style="padding-left:18px;"><span class="bdot">–</span> a <span class="qnum" id="qn32">32</span> <input class="ainput" id="a32" placeholder="one word" oninput="chkDone(32)"> incident</div>
+    <div class="brow"><span class="bdot">▪</span> Develops better team communication because of the emphasis on <span class="qnum" id="qn33">33</span> <input class="ainput" id="a33" placeholder="one word" oninput="chkDone(33)"></div>
+
+    <div class="sec-label">What is an After Action Review?</div>
+    <div class="brow"><span class="bdot">▪</span> It's a meeting that:</div>
+    <div class="brow" style="padding-left:18px;"><span class="bdot">–</span> concentrates on results and the <span class="qnum" id="qn34">34</span> <input class="ainput" id="a34" placeholder="one word" oninput="chkDone(34)"></div>
+    <div class="brow" style="padding-left:18px;"><span class="bdot">–</span> encourages participation</div>
+    <div class="brow" style="padding-left:18px;"><span class="bdot">–</span> stresses the need to <span class="qnum" id="qn35">35</span> <input class="ainput" id="a35" placeholder="one word" oninput="chkDone(35)"> each other</div>
+
+    <div class="sec-label">Things to Remember</div>
+    <div class="brow"><span class="bdot">▪</span> Use an external facilitator (so stronger team members cannot dominate)</div>
+    <div class="brow"><span class="bdot">▪</span> To encourage participation, get the group's thoughts in <span class="qnum" id="qn36">36</span> <input class="ainput" id="a36" placeholder="one word" oninput="chkDone(36)"></div>
+    <div class="brow"><span class="bdot">▪</span> Remember to use <span class="qnum" id="qn37">37</span> <input class="ainput" id="a37" placeholder="one word" oninput="chkDone(37)"> questions</div>
+    <div class="brow"><span class="bdot">▪</span> Give any recommendations to other team <span class="qnum" id="qn38">38</span> <input class="ainput" id="a38" placeholder="one word" oninput="chkDone(38)"></div>
+    <div class="brow"><span class="bdot">▪</span> Make sure you follow up on ideas and avoid <span class="qnum" id="qn39">39</span> <input class="ainput" id="a39" placeholder="one word" oninput="chkDone(39)"> for employees</div>
+    <div class="brow"><span class="bdot">▪</span> Remember to check the <span class="qnum" id="qn40">40</span> <input class="ainput" id="a40" placeholder="one word" oninput="chkDone(40)"> often</div>
+  </div>
+</div>
+
+</div><!-- /main -->
+
+<!-- BOTTOM NAV -->
+<div class="bottom-nav">
+  <div class="qdots" id="qdotsEl"></div>
+  <button class="btn-submit" onclick="submitTest()">Submit Test</button>
+</div>
+
+<!-- RESULT MODAL -->
+<div class="overlay" id="resultOverlay">
+  <div class="modal">
+    <div class="modal-hdr">
+      <div class="trophy">🏆</div>
+      <h2>Test Complete!</h2>
+      <p>Your IELTS Listening results</p>
+    </div>
+    <div class="score-strip">
+      <div>
+        <div style="font-size:11px;opacity:.6;margin-bottom:4px;text-transform:uppercase;letter-spacing:.06em">Total Score</div>
+        <div class="score-main"><span id="mScore">0</span><span> / 40</span></div>
+      </div>
+      <div class="band-wrap">
+        <div style="font-size:11px;opacity:.6;margin-bottom:2px;text-transform:uppercase;letter-spacing:.06em">Band Score</div>
+        <div class="band-val" id="mBand">0.0</div>
+        <div class="band-lbl">Estimated Band</div>
+      </div>
+    </div>
+    <div class="ans-sheet">
+      <h3>Answer Sheet</h3>
+      <div class="ans-grid" id="ansGrid"></div>
+    </div>
+    <div class="modal-btns">
+      <button class="btn-retry" onclick="retryTest()">🔄 Retry</button>
+      <button class="btn-review" onclick="closeModal()">📝 Review</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ===== CORRECT ANSWERS =====
+const ANSWERS = {
+  // Section 1
+  1:'weight', 2:'back', 3:'beginners', 4:'mat',
+  5:'jumps', 6:'competition', 7:'snack', 8:'work',
+  9:'heart', 10:'reception',
+  // Section 2 (Q11,12 = E,C any order; Q13,14 = B,D any order)
+  11:'E', 12:'C',
+  13:'B', 14:'D',
+  15:'G', 16:'B', 17:'H', 18:'D', 19:'F', 20:'E',
+  // Section 3
+  21:'B', 22:'C', 23:'D', 24:'A', 25:'G',
+  26:'E', 27:'C', 28:'F', 29:'B', 30:'D',
+  // Section 4
+  31:'army', 32:'safety', 33:'learning', 34:'reasons', 35:'trust',
+  36:'writing', 37:'open', 38:'leaders', 39:'training', 40:'time'
+};
+
+const answered = new Set();
+let submitted = false;
+
+// ===== INVISIBLE AUDIO AUTOPLAY =====
+const audio = document.getElementById('mainAudio');
+
+function tryPlay() {
+  audio.play().catch(() => {
+    // If blocked, wait for first user interaction then play
+    const unlock = () => {
+      audio.play().catch(()=>{});
+      document.removeEventListener('click', unlock);
+      document.removeEventListener('keydown', unlock);
+      document.removeEventListener('touchstart', unlock);
+    };
+    document.addEventListener('click', unlock);
+    document.addEventListener('keydown', unlock);
+    document.addEventListener('touchstart', unlock);
+  });
+}
+
+audio.addEventListener('canplay', tryPlay);
+window.addEventListener('load', tryPlay);
+
+// ===== HIGHLIGHT SYSTEM =====
+const tooltip = document.getElementById('highlight-tooltip');
+let selRange = null;
+
+document.addEventListener('mouseup', (e) => {
+  // Don't trigger on input/select/button clicks
+  if (e.target.closest('input, select, button, .bottom-nav, .topbar, .section-tabs')) return;
+  if (submitted) return;
+
+  setTimeout(() => {
+    const sel = window.getSelection();
+    if (!sel || sel.isCollapsed || sel.toString().trim() === '') {
+      tooltip.style.display = 'none';
+      selRange = null;
+      return;
+    }
+
+    // Check if selection is already highlighted - if so, don't show tooltip
+    const range = sel.getRangeAt(0);
+    const container = range.commonAncestorContainer;
+    const parentEl = container.nodeType === 3 ? container.parentElement : container;
+    if (parentEl.classList && parentEl.classList.contains('highlighted')) {
+      sel.removeAllRanges();
+      tooltip.style.display = 'none';
+      return;
+    }
+
+    selRange = range.cloneRange();
+    const rect = range.getBoundingClientRect();
+    tooltip.style.display = 'block';
+    tooltip.style.left = (rect.left + rect.width/2 - tooltip.offsetWidth/2 + window.scrollX) + 'px';
+    tooltip.style.top = (rect.top - 40 + window.scrollY) + 'px';
+  }, 10);
+});
+
+tooltip.addEventListener('mousedown', (e) => {
+  e.preventDefault();
+  if (!selRange) return;
+
+  // Wrap selection in highlight span
+  try {
+    const span = document.createElement('span');
+    span.className = 'highlighted';
+    span.title = 'Click to remove highlight';
+    selRange.surroundContents(span);
+
+    // Click on highlighted span → remove highlight
+    span.addEventListener('click', function(ev) {
+      ev.stopPropagation();
+      const parent = this.parentNode;
+      while (this.firstChild) parent.insertBefore(this.firstChild, this);
+      parent.removeChild(this);
+      parent.normalize();
+    });
+  } catch(err) {
+    // Selection crosses element boundaries - highlight each text node
+    const frag = selRange.cloneContents();
+    const nodes = frag.querySelectorAll('*');
+    // Fallback: just wrap what we can
+  }
+
+  window.getSelection().removeAllRanges();
+  tooltip.style.display = 'none';
+  selRange = null;
+});
+
+// Hide tooltip on scroll or click elsewhere
+document.addEventListener('mousedown', (e) => {
+  if (e.target !== tooltip) {
+    tooltip.style.display = 'none';
+    selRange = null;
+  }
+});
+document.addEventListener('scroll', () => { tooltip.style.display = 'none'; }, true);
+
+// ===== Q-DOTS =====
+function renderDots() {
+  const c = document.getElementById('qdotsEl');
+  c.innerHTML = '';
+  for (let i = 1; i <= 40; i++) {
+    const d = document.createElement('div');
+    const isDone = answered.has(i);
+    d.className = 'qdot' + (isDone ? ' done' : '');
+    d.textContent = i;
+    d.id = 'dot'+i;
+    d.onclick = () => jumpTo(i);
+    c.appendChild(d);
+  }
+}
+
+function setDot(n, cls) {
+  const d = document.getElementById('dot'+n);
+  if (d) d.className = 'qdot ' + cls;
+}
+
+function jumpTo(n) {
+  const part = n <= 10 ? 1 : n <= 20 ? 2 : n <= 30 ? 3 : 4;
+  goP(part);
+  setTimeout(() => {
+    const el = document.getElementById('a'+n) || document.getElementById('qn'+n);
+    if (el) el.scrollIntoView({ behavior:'smooth', block:'center' });
+  }, 120);
+}
+
+function chkDone(n) {
+  const el = document.getElementById('a'+n);
+  if (el && el.value.trim()) {
+    answered.add(n);
+    setDot(n, 'done');
+  } else if (!mcqSel[n]) {
+    answered.delete(n);
+    setDot(n, '');
+  }
+  updateTabCounts();
+}
+
+function pickMCQ(n, letter, el) {
+  mcqSel[n] = letter;
+  answered.add(n);
+  const opts = document.querySelectorAll('#mc'+n+' .mcq-opt');
+  opts.forEach((o,i) => {
+    o.classList.remove('sel');
+    if (['A','B','C'][i] === letter) o.classList.add('sel');
+  });
+  setDot(n, 'done');
+  updateTabCounts();
+}
+
+function updateTabCounts() {
+  for (let p=1; p<=4; p++) {
+    const s=(p-1)*10+1, e=p*10;
+    let cnt=0;
+    for (let i=s;i<=e;i++) if (answered.has(i)) cnt++;
+    document.getElementById('tc'+p).textContent = cnt+'/10';
+  }
+}
+
+// ===== PART SWITCH =====
+function goP(p) {
+  document.querySelectorAll('.part-section').forEach(s => s.classList.remove('active'));
+  document.getElementById('part'+p).classList.add('active');
+  document.querySelectorAll('.stab').forEach(t => t.classList.remove('active'));
+  document.querySelector('[data-p="'+p+'"]').classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ===== SUBMIT =====
+// Q11+12 correct = E,C (any order); Q13+14 correct = B,D (any order)
+const PAIR_CORRECT = {
+  11: ['E','C'], 12: ['E','C'],
+  13: ['B','D'], 14: ['B','D']
+};
+
+function submitTest() {
+  submitted = true;
+  audio.pause();
+
+  let score = 0;
+  const grid = document.getElementById('ansGrid');
+  grid.innerHTML = '';
+
+  for (let n = 1; n <= 40; n++) {
+    const el = document.getElementById('a'+n);
+    let userAns = el ? el.value.trim() : '';
+    let isOK = false;
+
+    // Q11-14: any-order pair check
+    if (n >= 11 && n <= 14) {
+      const pairCorrect = PAIR_CORRECT[n];
+      isOK = pairCorrect.includes(userAns);
+    } else {
+      const correct = ANSWERS[n];
+      isOK = userAns.toLowerCase() === correct.toLowerCase();
+    }
+
+    if (isOK) score++;
+
+    if (el) {
+      el.classList.remove('ok','bad');
+      el.classList.add(isOK ? 'ok' : 'bad');
+      if (el.tagName === 'INPUT') el.readOnly = true;
+      if (el.tagName === 'SELECT') el.disabled = true;
+    }
+
+    const qnEl = document.getElementById('qn'+n);
+    if (qnEl) qnEl.className = 'qnum ' + (isOK ? 'ok' : 'bad');
+    setDot(n, isOK ? 'ok' : 'bad');
+
+    const correctLabel = (n>=11&&n<=14) ? PAIR_CORRECT[n].join(' or ') : ANSWERS[n];
+    const row = document.createElement('div');
+    row.className = 'arow ' + (isOK ? 'ok' : 'bad');
+    row.innerHTML = `
+      <span class="${isOK?'chk':'crs'}">${isOK?'✓':'✗'}</span>
+      <span class="anum">${n}.</span>
+      <span class="aval ${(!isOK&&userAns)?'strike':''}">${userAns||'—'}</span>
+      ${!isOK?`<span class="acorrect">→ ${correctLabel}</span>`:''}
+    `;
+    grid.appendChild(row);
+  }
+
+  // Band score
+  const bands = [[39,9],[37,8.5],[35,8],[32,7.5],[30,7],[26,6.5],[23,6],[18,5.5],[16,5],[13,4.5],[10,4],[6,3.5],[4,3],[0,2.5]];
+  let band = 2.5;
+  for (const [min, b] of bands) { if (score >= min) { band = b; break; } }
+
+  document.getElementById('mScore').textContent = score;
+  document.getElementById('mBand').textContent = band.toFixed(1);
+  document.getElementById('resultOverlay').classList.add('show');
+}
+
+function retryTest() {
+  closeModal();
+  submitted = false;
+  for (let n=1; n<=40; n++) {
+    const el = document.getElementById('a'+n);
+    if (el) {
+      el.value = '';
+      el.classList.remove('ok','bad');
+      if (el.tagName === 'INPUT') el.readOnly = false;
+      if (el.tagName === 'SELECT') el.disabled = false;
+    }
+    const qnEl = document.getElementById('qn'+n);
+    if (qnEl) qnEl.className = 'qnum';
+  }
+  answered.clear();
+  renderDots();
+  updateTabCounts();
+  audio.currentTime = 0;
+  audio.play().catch(()=>{});
+}
+
+function closeModal() {
+  document.getElementById('resultOverlay').classList.remove('show');
+}
+
+// ===== TIMER =====
+let secs = 40 * 60;
+const timerEl = document.getElementById('timerEl');
+const timerInt = setInterval(() => {
+  secs--;
+  if (secs <= 0) { clearInterval(timerInt); submitTest(); return; }
+  const m = Math.floor(secs/60), s = secs%60;
+  timerEl.textContent = String(m).padStart(2,'0') + ':' + String(s).padStart(2,'0');
+  if (secs <= 300) timerEl.classList.add('urgent');
+}, 1000);
+
+// Init
+renderDots();
+</script>
+</body>
+</html>

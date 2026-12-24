@@ -1,0 +1,1398 @@
+
+
+
+
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IELTS Full CDI Mock Test</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<style>
+  :root{
+    --ielts-red:#d2122e;--border:#c9c9c9;--text:#1a1a1a;--muted:#6b6b6b;
+    --bg-panel:#f0f0f0;--focus-blue:#2b6fd6;--highlight:#ffe066;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;height:100%;font-family:Arial, Helvetica, sans-serif;color:var(--text);background:#fff;}
+  #app{height:100vh;display:flex;flex-direction:column;overflow:hidden;}
+
+  .brand-badge{position:relative;width:60px;height:60px;flex-shrink:0;display:flex;align-items:center;justify-content:center;text-decoration:none;cursor:pointer;}
+  .brand-badge .ring{position:absolute;inset:-4px;border-radius:50%;background:conic-gradient(from 0deg,#d2122e,#ff8a3d,#ffd23f,#2b6fd6,#d2122e);animation:spin 4s linear infinite;}
+  .brand-badge .photo{position:relative;width:52px;height:52px;border-radius:50%;object-fit:cover;border:2px solid #fff;z-index:2;animation:pulse 2.4s ease-in-out infinite;}
+  .brand-badge .photo-placeholder{display:block;background:#152a45;}
+  @keyframes spin{ to{ transform:rotate(360deg); } }
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(210,18,46,0.35);}50%{box-shadow:0 0 0 6px rgba(210,18,46,0);}}
+
+  /* Jasurbek Telegram promo banner */
+  .promo-banner{width:100%;min-height:72px;background:#152a45;color:#fff;display:flex;align-items:center;justify-content:center;gap:18px;padding:8px 18px;flex-shrink:0;box-shadow:0 1px 0 rgba(0,0,0,.18);}
+  .promo-banner .brand-badge{width:50px;height:50px;}
+  .promo-banner .brand-badge .photo{width:44px;height:44px;}
+  .promo-text{font-size:20px;font-weight:800;letter-spacing:.1px;white-space:nowrap;}
+  .promo-link{display:inline-flex;align-items:center;gap:8px;background:#39afe8;color:#fff;text-decoration:none;border:2px solid rgba(255,255,255,.75);border-radius:26px;padding:8px 18px;font-size:17px;font-weight:800;white-space:nowrap;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08);transition:transform .15s ease,filter .15s ease;}
+  .promo-link:hover{transform:translateY(-1px);filter:brightness(1.05);}
+  .promo-telegram-icon{width:24px;height:24px;border-radius:50%;background:#fff;color:#229ed9;display:inline-flex;align-items:center;justify-content:center;font-size:15px;line-height:1;}
+
+  .gate-screen{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;background:#f5f5f5;overflow:auto;}
+  .gate-card{background:#fff;border:1px solid var(--border);border-radius:4px;padding:40px 44px;width:380px;max-width:calc(100% - 32px);box-shadow:0 2px 10px rgba(0,0,0,0.08);text-align:center;margin:auto 16px;}
+  .gate-brand-row{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:8px;}
+  .gate-logo{font-size:28px;font-weight:800;color:var(--ielts-red);letter-spacing:1px;}
+  .gate-sub{font-size:13px;color:var(--muted);margin-bottom:28px;}
+  .gate-card label{display:block;text-align:left;font-size:13px;font-weight:bold;margin-bottom:6px;}
+  .gate-card input[type=text],.gate-card input[type=password]{width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:3px;font-size:15px;margin-bottom:18px;}
+  .gate-card input:focus{outline:2px solid var(--focus-blue);border-color:var(--focus-blue);}
+  .gate-btn{width:100%;padding:11px;background:#111;color:#fff;border:none;border-radius:3px;font-size:15px;cursor:pointer;}
+  .gate-btn:hover{background:#000;}
+  .gate-error{color:var(--ielts-red);font-size:13px;margin:-10px 0 14px;min-height:16px;text-align:left;}
+  .gate-footer{margin-top:18px;font-size:11px;color:#999;}
+  .gate-footer a{color:var(--focus-blue);text-decoration:none;}
+
+  .topbar{display:flex;align-items:center;justify-content:space-between;padding:8px 20px;border-bottom:1px solid var(--border);flex-shrink:0;background:#fff;min-height:62px;}
+  .topbar-left{display:flex;align-items:center;gap:14px;}
+  .ielts-logo{font-size:20px;font-weight:800;color:var(--ielts-red);letter-spacing:0.5px;}
+  .taker-id-block{font-size:12px;line-height:1.3;}
+  .taker-id-block .label{font-weight:bold;font-size:12px;}
+  .stage-label{font-size:11px;color:var(--ielts-red);font-weight:bold;text-transform:uppercase;letter-spacing:0.5px;}
+  .status-line{color:#333;font-size:12px;display:flex;align-items:center;gap:4px;font-weight:bold;}
+  .status-line.low{color:var(--ielts-red);}
+  .topbar-right{display:flex;align-items:center;gap:18px;font-size:18px;color:#222;}
+  .topbar-right .icon-btn{cursor:pointer;background:none;border:none;font-size:18px;color:#222;padding:4px;display:flex;align-items:center;}
+
+  .main-wrap{flex:1;display:flex;overflow:hidden;position:relative;}
+  .content-wrap{display:flex;flex:1;overflow:hidden;}
+
+  /* listening single-pane */
+  .content{flex:1;overflow-y:auto;padding:20px 24px 90px;}
+  /* reading/writing two-pane */
+  .left-pane{flex:1 1 45%;overflow-y:auto;padding:22px 26px;border-right:1px solid var(--border);font-size:14px;line-height:1.75;}
+  .right-pane{flex:1 1 55%;overflow-y:auto;padding:22px 26px 90px;}
+
+  .passage-title{font-size:17px;font-weight:800;margin-bottom:4px;}
+  .passage-sub{font-size:12px;color:var(--muted);margin-bottom:18px;}
+  .passage-para{margin-bottom:14px;display:flex;gap:10px;}
+  .para-letter{font-weight:bold;color:var(--ielts-red);flex-shrink:0;width:18px;}
+  .para-text{flex:1;}
+
+  .part-banner{background:var(--bg-panel);border:1px solid #ddd;border-radius:2px;padding:12px 16px;margin-bottom:18px;}
+  .part-banner b{font-size:14px;}
+  .part-banner div.instr{font-size:13px;margin-top:2px;}
+  .q-instructions{font-size:13px;margin-bottom:10px;}
+  .q-title{font-weight:bold;font-size:13px;}
+  .section-title{font-weight:bold;margin:18px 0 10px;font-size:14px;}
+
+  .notes-block{font-size:14px;line-height:2.1;}
+  .notes-row{margin:2px 0;}
+
+  input.blank{border:1px solid var(--focus-blue);border-radius:2px;padding:5px 8px;font-size:14px;width:140px;text-align:center;font-family:inherit;}
+  input.blank:focus{outline:none;border-color:var(--focus-blue);box-shadow:0 0 0 1px var(--focus-blue);}
+  select.blank-select,.tfng-row select{border:1px solid var(--focus-blue);border-radius:2px;padding:5px 6px;font-size:13px;font-family:inherit;background:#fafcff;width:150px;}
+
+  .mc-question{margin-bottom:20px;}
+  .mc-question .qnum{display:inline-block;border:1px solid #333;padding:1px 7px;font-size:12px;font-weight:bold;margin-right:6px;}
+  .mc-opts label{display:block;font-size:13px;margin:6px 0 0 22px;cursor:pointer;}
+  .mc-opts input{margin-right:8px;}
+  .multi-select-hint{font-size:12px;color:var(--muted);margin:0 0 8px 22px;}
+
+  .tfng-row{display:flex;align-items:center;gap:12px;margin-bottom:14px;font-size:13px;}
+  .tfng-row .qtext{flex:1;}
+  .help-select-row{display:flex;align-items:center;gap:10px;margin-bottom:12px;font-size:13px;}
+  .help-select-row .qnum{border:1px solid #333;padding:1px 7px;font-size:12px;font-weight:bold;}
+
+  .drag-pool{display:flex;flex-direction:column;gap:8px;width:230px;}
+  .drag-pool.wide{width:280px;}
+  .drag-item{border:1px solid #333;padding:8px 12px;font-size:13px;background:#fff;border-radius:2px;cursor:grab;user-select:none;}
+  .drag-item.big{padding:14px 16px;font-size:14px;font-weight:500;line-height:1.4;}
+  .drag-item.used{opacity:0.35;cursor:not-allowed;}
+  .drop-slot{border:1px dashed var(--focus-blue);min-width:60px;display:inline-flex;align-items:center;justify-content:center;padding:5px 8px;font-size:13px;min-height:16px;background:#fafcff;}
+  .drop-slot.big{min-width:260px;min-height:44px;padding:10px 14px;font-size:14px;}
+  .drop-slot.filled{border-style:solid;background:#eef4ff;}
+  .people-list{display:flex;flex-direction:column;gap:16px;}
+  .people-row{display:flex;align-items:center;gap:10px;}
+  .people-row .pname{width:220px;font-size:13px;}
+  .people-row.big-row{align-items:flex-start;}
+  .people-row.big-row .pname{padding-top:10px;}
+  .map-ref-wrap{margin-top:14px;text-align:left;}
+  .map-ref-wrap img{max-width:760px;width:100%;border:1px solid #999;border-radius:2px;}
+  .map-caption{font-size:11px;color:#777;margin-top:4px;}
+
+
+
+  /* drag-and-drop matching */
+  .drag-layout{display:flex;gap:22px;align-items:flex-start;flex-wrap:wrap;margin:14px 0 24px;}
+  .drag-question-list{flex:1;min-width:340px;display:flex;flex-direction:column;gap:12px;}
+  .drag-row{display:flex;align-items:flex-start;gap:10px;}
+  .drag-row .drag-prompt{flex:1;font-size:13px;line-height:1.55;padding-top:8px;}
+  .drag-pool{position:sticky;top:0;}
+  .drag-pool-title{font-size:12px;font-weight:bold;color:var(--ielts-red);margin-bottom:6px;}
+  .drag-item{cursor:grab;transition:opacity .15s,transform .15s,background .15s;}
+  .drag-item:active{cursor:grabbing;}
+  .drag-item.used{opacity:.35;cursor:grab;}
+  .drag-item.selected{outline:2px solid var(--focus-blue);background:#eef4ff;opacity:1;}
+  .drop-slot.match-slot{width:100%;min-height:42px;justify-content:space-between;text-align:left;gap:8px;}
+  .drop-slot.match-slot.compact{min-width:90px;width:120px;min-height:36px;}
+  .drop-slot.drag-over{background:#e7efff;border-style:solid;}
+  .drop-answer{flex:1;line-height:1.35;}
+  .clear-drop{border:none;background:transparent;color:var(--ielts-red);font-size:18px;line-height:1;cursor:pointer;padding:0 2px;}
+  .drag-help{font-size:11px;color:var(--muted);margin-top:-8px;margin-bottom:10px;}
+
+  /* draggable middle divider */
+  .pane-resizer{width:8px;flex:0 0 8px;cursor:col-resize;background:linear-gradient(90deg,#f7f7f7,#d9d9d9,#f7f7f7);border-left:1px solid #cfcfcf;border-right:1px solid #cfcfcf;position:relative;z-index:3;}
+  .pane-resizer:hover,.pane-resizer.dragging{background:#c8d8ff;}
+  .pane-resizer::after{content:"";position:absolute;top:50%;left:50%;width:2px;height:34px;transform:translate(-50%,-50%);border-left:2px dotted #777;}
+  .content-wrap.resizable{user-select:none;}
+
+  /* audio gate */
+  .audio-gate-overlay{position:absolute;inset:0;background:rgba(120,120,120,0.55);display:none;flex-direction:column;align-items:center;justify-content:center;z-index:30;color:#fff;text-align:center;}
+  .audio-gate-overlay.show{display:flex;}
+  .headphone-icon{font-size:70px;margin-bottom:10px;}
+  .audio-gate-overlay p{max-width:600px;font-size:14px;margin:6px 0 4px;}
+  .play-btn{margin-top:16px;background:#111;color:#fff;border:none;padding:10px 24px;font-size:15px;border-radius:3px;cursor:pointer;display:flex;align-items:center;gap:8px;}
+  .play-btn:hover{background:#000;}
+  .play-btn:disabled{background:#555;cursor:wait;}
+
+  /* nav arrows (listening only) */
+  .nav-arrows{position:absolute;right:20px;bottom:70px;display:none;gap:4px;}
+  .nav-arrows.show{display:flex;}
+  .nav-arrows button{width:44px;height:36px;background:#111;color:#fff;border:none;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;}
+  .nav-arrows button:disabled{background:#ccc;cursor:not-allowed;color:#888;}
+  .nav-arrows button:hover:not(:disabled){background:#000;}
+
+  /* writing task */
+  .task-title{font-size:16px;font-weight:800;margin-bottom:10px;}
+  .task-text{font-size:14px;margin-bottom:16px;}
+  .task-img-wrap{margin-top:14px;text-align:left;}
+  .task-img-wrap img{max-width:100%;border:1px solid #999;border-radius:2px;}
+  .task-img-caption{font-size:11px;color:#777;margin-top:6px;}
+  .answer-label{font-weight:bold;font-size:13px;margin-bottom:8px;}
+  textarea.answer-box{flex:1;min-height:340px;width:100%;border:1px solid var(--border);border-radius:3px;padding:14px 16px;font-size:14px;line-height:1.6;font-family:inherit;resize:vertical;}
+  textarea.answer-box:focus{outline:none;border-color:var(--focus-blue);box-shadow:0 0 0 1px var(--focus-blue);}
+  .word-count-row{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:12px;color:var(--muted);}
+  .word-count-row .wc-num{font-weight:bold;color:#333;}
+  .word-count-row .wc-num.ok{color:#1a8a3d;}
+  .word-count-row .wc-num.low{color:var(--ielts-red);}
+
+  .selection-menu{position:absolute;background:#fff;border:1px solid #999;box-shadow:0 2px 8px rgba(0,0,0,0.2);display:flex;z-index:50;border-radius:2px;}
+  .selection-menu button{border:none;background:none;padding:8px 12px;font-size:11px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;}
+  .selection-menu button:hover{background:#f0f0f0;}
+  .selection-menu button + button{border-left:1px solid #ddd;}
+  mark.hl{background:var(--highlight);}
+
+  .notes-panel{width:260px;border-left:1px solid var(--border);background:#f0f0f0;padding:16px;flex-shrink:0;display:none;overflow-y:auto;}
+  .notes-panel.open{display:block;}
+  .notes-panel-title{font-weight:bold;font-size:13px;margin-bottom:14px;color:var(--ielts-red);}
+  .notes-panel-empty{color:#555;font-size:13px;text-align:center;margin-top:40px;line-height:1.6;}
+  .note-entry{background:#fff;border:1px solid #ccc;border-radius:3px;padding:8px 10px;margin-bottom:10px;font-size:12px;}
+  .note-entry .quoted{font-style:italic;color:#333;margin-bottom:4px;}
+
+  .bottombar{border-top:1px solid var(--border);display:flex;align-items:center;padding:0 20px;height:52px;flex-shrink:0;background:#fff;font-size:13px;justify-content:space-between;overflow-x:auto;}
+  .part-nav-group{display:flex;align-items:center;gap:6px;flex-shrink:0;}
+  .part-nav-group .part-label{font-weight:bold;color:#333;white-space:nowrap;cursor:pointer;padding:4px 10px;border-radius:3px;}
+  .part-nav-group .part-label.active-part{color:#fff;background:var(--ielts-red);}
+  .qnum-btn{width:22px;height:22px;display:flex;align-items:center;justify-content:center;font-size:12px;border:1px solid transparent;color:#333;cursor:pointer;background:none;border-radius:2px;}
+  .qnum-btn.answered{color:var(--focus-blue);}
+  .part-count{color:#999;font-size:12px;white-space:nowrap;}
+  .submit-check{width:36px;height:36px;background:#f0f0f0;border:none;display:flex;align-items:center;justify-content:center;font-size:16px;cursor:pointer;color:#333;flex-shrink:0;}
+  .submit-check:hover{background:#e2e2e2;}
+
+  .menu-overlay{position:absolute;inset:0;background:#fff;z-index:40;display:none;flex-direction:column;}
+  .menu-overlay.open{display:flex;}
+  .menu-header{display:grid;grid-template-columns:96px 1fr 40px;align-items:center;padding:14px 16px;border-bottom:1px solid #eee;font-size:15px;font-weight:600;}
+  .menu-header .back-btn{grid-column:1;justify-self:start;background:none;border:none;cursor:pointer;font-size:14px;color:#111;display:none;align-items:center;gap:2px;padding:4px 0;white-space:nowrap;}
+  .menu-header .back-btn.show{display:flex;}
+  .menu-header .title-text{grid-column:2;text-align:center;font-size:15px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .menu-header .close-btn{grid-column:3;justify-self:end;background:none;border:none;cursor:pointer;font-size:18px;}
+  .menu-body{padding:20px;max-width:440px;margin:0 auto;width:100%;}
+  .menu-item{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border:1px solid #ddd;cursor:pointer;font-size:14px;}
+  .menu-item + .menu-item{border-top:none;}
+  .menu-item.danger{background:var(--ielts-red);color:#fff;border-color:var(--ielts-red);font-weight:600;}
+  .menu-item .chev{font-size:15px;}
+  .option-row{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border:1px solid #ddd;font-size:13px;cursor:pointer;}
+  .option-row + .option-row{border-top:none;}
+  .option-row .check{width:16px;color:#111;display:inline-block;}
+  .swatch{width:60px;height:22px;border:1px solid #999;display:flex;align-items:center;justify-content:center;gap:2px;}
+  .swatch .bar{width:3px;height:12px;}
+  .sw-bw .bar{background:#333;}
+  .sw-bw{background:#eee;}
+  .sw-wb{background:#111;}
+  .sw-wb .bar{background:#eee;}
+  .sw-yb{background:#111;}
+  .sw-yb .bar{background:#e8c400;}
+
+  /* Text size — applies to passage/question/task/answer content, including textareas */
+  .textsize-regular .content,.textsize-regular .left-pane,.textsize-regular .right-pane,.textsize-regular textarea.answer-box{font-size:13px;}
+  .textsize-large .content,.textsize-large .left-pane,.textsize-large .right-pane,.textsize-large textarea.answer-box{font-size:17px;}
+  .textsize-extralarge .content,.textsize-extralarge .left-pane,.textsize-extralarge .right-pane,.textsize-extralarge textarea.answer-box{font-size:21px;}
+
+  .final-action-btn{background:#fff;color:#111;border:1px solid #111;padding:7px 16px;border-radius:3px;font-size:12px;cursor:pointer;display:flex;align-items:center;gap:6px;white-space:nowrap;}
+  .final-action-btn:hover{background:#f2f2f2;}
+  .final-action-btn.primary{background:#111;color:#fff;}
+  .final-action-btn.primary:hover{background:#000;}
+  .transition-body{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-top:10px;gap:10px;}
+  .transition-body h2{font-size:18px;color:var(--ielts-red);margin:0;}
+  .transition-body p{font-size:13px;color:#333;margin:0;}
+
+  .results-wrap{padding:30px 40px;overflow-y:auto;height:100%;}
+  .results-wrap h1{color:var(--ielts-red);font-size:24px;margin-bottom:4px;}
+  .results-sub{color:#666;font-size:13px;margin-bottom:24px;}
+  .report-section{border:1px solid #ddd;border-radius:4px;padding:20px 24px;margin-bottom:22px;}
+  .report-section h2{font-size:16px;margin:0 0 14px;color:var(--ielts-red);}
+  .score-summary{display:flex;gap:24px;margin-bottom:18px;flex-wrap:wrap;}
+  .score-box{border:1px solid #ddd;border-radius:4px;padding:14px 22px;text-align:center;min-width:110px;}
+  .score-box .num{font-size:26px;font-weight:800;color:var(--ielts-red);}
+  .score-box .lbl{font-size:11px;color:#666;margin-top:4px;}
+  table.review-table{width:100%;border-collapse:collapse;font-size:12.5px;}
+  table.review-table th, table.review-table td{border:1px solid #ddd;padding:6px 8px;text-align:left;}
+  table.review-table th{background:var(--bg-panel);}
+  .ok{color:#1a8a3d;font-weight:bold;}
+  .no{color:var(--ielts-red);font-weight:bold;}
+  .report-answer{white-space:pre-wrap;font-size:13.5px;line-height:1.7;background:#fafafa;border:1px solid #eee;border-radius:3px;padding:14px 16px;margin-top:6px;}
+  .report-wc{font-size:11px;color:#888;margin-top:6px;}
+  .restart-btn,.download-btn{margin-top:10px;background:#111;color:#fff;border:none;padding:10px 22px;border-radius:3px;cursor:pointer;font-size:14px;margin-right:12px;}
+  .download-btn{background:var(--ielts-red);}
+  .brand-footer{margin-top:10px;padding-top:18px;border-top:1px solid #eee;display:flex;align-items:center;gap:12px;font-size:12px;color:#666;}
+  .brand-footer a{color:var(--focus-blue);text-decoration:none;font-weight:bold;}
+
+  body.contrast-wb .content-wrap,body.contrast-wb .main-wrap,body.contrast-wb .topbar,body.contrast-wb .bottombar,body.contrast-wb .content,body.contrast-wb .left-pane,body.contrast-wb .right-pane{background:#000 !important;color:#fff !important;}
+  body.contrast-wb .part-banner{background:#1a1a1a;border-color:#444;}
+  body.contrast-wb input.blank,body.contrast-wb select,body.contrast-wb .drop-slot,body.contrast-wb .drag-item,body.contrast-wb textarea.answer-box{background:#111;color:#fff;border-color:#666;}
+  body.contrast-wb .left-pane{border-color:#444;}
+
+  body.contrast-yb .content-wrap,body.contrast-yb .main-wrap,body.contrast-yb .topbar,body.contrast-yb .bottombar,body.contrast-yb .content,body.contrast-yb .left-pane,body.contrast-yb .right-pane{background:#000 !important;color:#f2d70a !important;}
+  body.contrast-yb .part-banner{background:#1a1a1a;border-color:#555;}
+  body.contrast-yb input.blank,body.contrast-yb select,body.contrast-yb .drop-slot,body.contrast-yb .drag-item,body.contrast-yb textarea.answer-box{background:#111;color:#f2d70a;border-color:#f2d70a;}
+  body.contrast-yb .left-pane{border-color:#555;}
+
+
+  .speaking-btn{display:inline-block;margin-top:10px;margin-right:12px;background:#1677ff;color:#fff;text-decoration:none;border:none;padding:10px 22px;border-radius:3px;cursor:pointer;font-size:14px;font-weight:800;}
+  .speaking-btn:hover{background:#0d5fd1;}
+  .review-btn{margin-top:10px;background:#1a8a3d;color:#fff;border:none;padding:10px 22px;border-radius:3px;cursor:pointer;font-size:14px;margin-right:12px;font-weight:700;}
+  .review-btn:hover{filter:brightness(.95);}
+  .review-mode .blank:disabled,.review-mode select:disabled,.review-mode input:disabled,.review-mode textarea:disabled{opacity:1;color:inherit;-webkit-text-fill-color:inherit;cursor:default;}
+  .review-feedback{display:inline-flex;align-items:center;gap:6px;margin-left:8px;padding:3px 7px;border-radius:3px;font-size:12px;font-weight:700;vertical-align:middle;}
+  .review-feedback.correct{background:#e9f8ee;color:#137333;border:1px solid #9bd7ad;}
+  .review-feedback.wrong{background:#fff0f0;color:#b00020;border:1px solid #ef9a9a;}
+  .review-correct-answer{font-weight:600;color:#137333;}
+  .review-wrong-control{border-color:#d2122e !important;box-shadow:0 0 0 1px #d2122e !important;}
+  .review-correct-control{border-color:#1a8a3d !important;box-shadow:0 0 0 1px #1a8a3d !important;}
+  .review-multi-feedback{margin:7px 0 0 22px;}
+  .transcript-panel{flex:0 0 35%;max-width:540px;overflow-y:auto;border-left:1px solid var(--border);background:#fafafa;padding:18px 20px 80px;}
+  .transcript-title{position:sticky;top:-18px;background:#fafafa;padding:4px 0 10px;font-size:14px;font-weight:800;color:var(--ielts-red);border-bottom:1px solid #ddd;margin-bottom:12px;}
+  .transcript-text{white-space:pre-wrap;font-size:12.5px;line-height:1.65;color:#333;}
+  .review-stage-tabs{display:flex;gap:6px;align-items:center;flex-shrink:0;}
+  .review-tab,.review-part-btn,.review-report-btn{border:1px solid #bbb;background:#fff;padding:6px 10px;border-radius:3px;font-size:12px;cursor:pointer;white-space:nowrap;}
+  .review-tab.active,.review-part-btn.active{background:var(--ielts-red);border-color:var(--ielts-red);color:#fff;font-weight:700;}
+  .review-report-btn{background:#111;color:#fff;border-color:#111;font-weight:700;margin-left:auto;}
+  .review-saved-note{background:#eef4ff;border:1px solid #aac3ef;border-radius:3px;padding:9px 12px;margin-bottom:10px;font-size:12px;font-weight:700;color:#214f93;}
+  @media(max-width:900px){.transcript-panel{max-width:none;flex:0 0 auto;max-height:42vh;border-left:none;border-top:1px solid var(--border);}.review-stage-tabs{gap:3px}.review-tab,.review-part-btn,.review-report-btn{padding:5px 7px;font-size:11px;}}
+
+  .hidden{display:none !important;}
+
+  @media (max-width:900px){
+    .promo-banner{min-height:60px;gap:8px;padding:7px 10px;flex-wrap:wrap;}
+    .promo-banner .brand-badge{width:40px;height:40px;}
+    .promo-banner .brand-badge .photo{width:34px;height:34px;}
+    .promo-text{font-size:14px;white-space:normal;text-align:center;}
+    .promo-link{font-size:13px;padding:6px 11px;}
+    .promo-telegram-icon{width:20px;height:20px;font-size:12px;}
+    .content-wrap{flex-direction:column;}
+    .left-pane{border-right:none;border-bottom:1px solid var(--border);max-height:42vh;}
+    .notes-panel{position:absolute;right:0;top:0;bottom:0;z-index:45;}
+  }
+</style>
+</head>
+<body>
+<div id="app">
+
+  <!-- PASSWORD -->
+  <div class="gate-screen" id="screen-password">
+    <div class="promo-banner">
+      <div class="promo-text">For the authentic tests, join</div>
+      <a class="promo-link" href="https://t.me/+1meJNfCKsg85ODQ6" target="_blank" rel="noopener" aria-label="Open @jasurbekisaev on Telegram">
+        <span class="promo-telegram-icon">➤</span><span>@jasurbekisaev</span>
+      </a>
+    </div>
+    <div class="gate-card">
+      <div class="gate-brand-row">
+        <div class="gate-logo">IELTS</div>
+      </div>
+      <div class="gate-sub">Full Mock Test</div>
+      <label for="pwd-input">Enter Password</label>
+      <input type="password" id="pwd-input" placeholder="Password" autocomplete="off">
+      <div class="gate-error" id="pwd-error"></div>
+      <button class="gate-btn" id="pwd-submit">Continue</button>
+      <div class="gate-footer">Full Mock Test — <a href="https://t.me/+1meJNfCKsg85ODQ6" target="_blank" rel="noopener">Jasurbek's blog</a></div>
+    </div>
+  </div>
+
+  <!-- ID -->
+  <div class="gate-screen hidden" id="screen-id">
+    <div class="promo-banner">
+      <div class="promo-text">For the authentic tests, join</div>
+      <a class="promo-link" href="https://t.me/+1meJNfCKsg85ODQ6" target="_blank" rel="noopener" aria-label="Open @jasurbekisaev on Telegram">
+        <span class="promo-telegram-icon">➤</span><span>@jasurbekisaev</span>
+      </a>
+    </div>
+    <div class="gate-card">
+      <div class="gate-brand-row">
+        <div class="gate-logo">IELTS</div>
+      </div>
+      <div class="gate-sub">Enter your Test Taker ID</div>
+      <label for="id-input">Test Taker ID</label>
+      <input type="text" id="id-input" placeholder="e.g. 123456789" autocomplete="off">
+      <div class="gate-error" id="id-error"></div>
+      <button class="gate-btn" id="id-submit">Start Test</button>
+      <div class="gate-footer">Full Mock Test — <a href="https://t.me/+1meJNfCKsg85ODQ6" target="_blank" rel="noopener">Jasurbek's blog</a></div>
+    </div>
+  </div>
+
+  <!-- TEST SHELL (shared by Listening / Reading / Writing) -->
+  <div class="hidden" id="screen-test" style="height:100%;display:flex;flex-direction:column;">
+    <div class="promo-banner">
+      <div class="promo-text">For the authentic tests, join</div>
+      <a class="promo-link" href="https://t.me/+1meJNfCKsg85ODQ6" target="_blank" rel="noopener" aria-label="Open @jasurbekisaev on Telegram">
+        <span class="promo-telegram-icon">➤</span><span>@jasurbekisaev</span>
+      </a>
+    </div>
+    <div class="topbar">
+      <div class="topbar-left">
+        <div class="ielts-logo">IELTS</div>
+        <div class="taker-id-block">
+          <div class="stage-label" id="stage-label">Listening</div>
+          <div><span class="label">Test taker ID:</span> <span id="taker-id-display" style="color:#333;"></span></div>
+          <div class="status-line" id="status-line">—</div>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <span title="Connection">📶</span>
+        <span title="Notifications">🔔</span>
+        <button class="icon-btn" id="hamburger-btn" title="Menu">☰</button>
+        <button class="icon-btn" id="notes-toggle-btn" title="Notes">✏️</button>
+      </div>
+    </div>
+
+    <div class="main-wrap">
+      <div class="content-wrap" id="content-wrap"><!-- populated by JS per stage --></div>
+
+      <div class="notes-panel" id="notes-panel">
+        <div class="notes-panel-title">Notes</div>
+        <div id="notes-list"></div>
+      </div>
+
+      <div class="audio-gate-overlay" id="audio-gate-overlay">
+        <div class="headphone-icon">🎧</div>
+        <p>You will be listening to an audio clip during this test. You will not be permitted to pause or rewind the audio while answering the questions.</p>
+        <p><b>To continue, click Play.</b></p>
+        <button class="play-btn" id="play-audio-btn">▶ Play</button>
+      </div>
+
+      <div class="menu-overlay" id="menu-overlay">
+        <div class="menu-header">
+          <button class="back-btn" id="menu-back-btn">‹ Options</button>
+          <span id="menu-header-title" class="title-text">Options</span>
+          <button class="close-btn" id="menu-close-btn">✕</button>
+        </div>
+        <div class="menu-body">
+          <div id="menu-root-view">
+            <div class="menu-item danger" id="menu-submit-btn" style="margin-bottom:16px;"><span>🚀 Go to submission page</span><span class="chev">›</span></div>
+            <div class="menu-item" id="menu-contrast-btn"><span>◐ Contrast</span><span class="chev">›</span></div>
+            <div class="menu-item" id="menu-textsize-btn"><span>🔍 Text size</span><span class="chev">›</span></div>
+          </div>
+          <div id="menu-contrast-view" class="hidden">
+            <div class="option-row" data-contrast="bw"><span><span class="check">✔</span> Black on white</span><span class="swatch sw-bw"><span class="bar"></span><span class="bar"></span><span class="bar"></span></span></div>
+            <div class="option-row" data-contrast="wb"><span><span class="check"></span> White on black</span><span class="swatch sw-wb"><span class="bar"></span><span class="bar"></span><span class="bar"></span></span></div>
+            <div class="option-row" data-contrast="yb"><span><span class="check"></span> Yellow on black</span><span class="swatch sw-yb"><span class="bar"></span><span class="bar"></span><span class="bar"></span></span></div>
+          </div>
+          <div id="menu-textsize-view" class="hidden">
+            <div class="option-row" data-textsize="regular"><span><span class="check">✔</span> Regular</span></div>
+            <div class="option-row" data-textsize="large"><span><span class="check"></span> Large</span></div>
+            <div class="option-row" data-textsize="extralarge"><span><span class="check"></span> Extra large</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="nav-arrows" id="nav-arrows">
+        <button id="prev-btn">←</button>
+        <button id="next-btn">→</button>
+      </div>
+    </div>
+
+    <div class="bottombar" id="bottombar"></div>
+  </div>
+
+  <!-- TRANSITION (reused between Listening→Reading and Reading→Writing) -->
+  <div class="hidden" id="screen-transition" style="height:100%;display:flex;flex-direction:column;position:relative;">
+    <div class="promo-banner">
+      <div class="promo-text">For the authentic tests, join</div>
+      <a class="promo-link" href="https://t.me/+1meJNfCKsg85ODQ6" target="_blank" rel="noopener" aria-label="Open @jasurbekisaev on Telegram">
+        <span class="promo-telegram-icon">➤</span><span>@jasurbekisaev</span>
+      </a>
+    </div>
+    <div class="topbar">
+      <div class="topbar-left">
+        <div class="ielts-logo">IELTS</div>
+        <div class="taker-id-block">
+          <div><span class="label">Test taker ID:</span> <span id="taker-id-display-t" style="color:#333;"></span></div>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <button class="final-action-btn" id="transition-back-btn">← Back</button>
+        <button class="final-action-btn primary" id="transition-next-btn">Next ✈</button>
+      </div>
+    </div>
+    <div class="transition-body">
+      <h2 id="transition-title">Section complete</h2>
+      <p id="transition-msg">Click Next to continue.</p>
+    </div>
+    <div class="bottombar"></div>
+  </div>
+
+  <!-- RESULTS / FINAL REPORT -->
+  <div class="hidden results-wrap" id="screen-results">
+    <h1>IELTS Full CDI Mock Test — Report</h1>
+    <div class="results-sub">Test taker ID: <span id="results-taker-id"></span></div>
+
+    <div class="report-section">
+      <h2>Listening — Checked</h2>
+      <div class="score-summary">
+        <div class="score-box"><div class="num" id="l-score-correct">0</div><div class="lbl">Correct</div></div>
+        <div class="score-box"><div class="num">40</div><div class="lbl">Total</div></div>
+        <div class="score-box"><div class="num" id="l-score-band">0.0</div><div class="lbl">Est. Band</div></div>
+      </div>
+      <table class="review-table"><thead><tr><th style="width:50px;">Q#</th><th>Your Answer</th><th>Correct Answer</th><th style="width:60px;">Result</th></tr></thead><tbody id="l-review-body"></tbody></table>
+    </div>
+
+    <div class="report-section">
+      <h2>Reading — Checked</h2>
+      <div class="score-summary">
+        <div class="score-box"><div class="num" id="r-score-correct">0</div><div class="lbl">Correct</div></div>
+        <div class="score-box"><div class="num">40</div><div class="lbl">Total</div></div>
+        <div class="score-box"><div class="num" id="r-score-band">0.0</div><div class="lbl">Est. Band</div></div>
+      </div>
+      <table class="review-table"><thead><tr><th style="width:50px;">Q#</th><th>Your Answer</th><th>Correct Answer</th><th style="width:60px;">Result</th></tr></thead><tbody id="r-review-body"></tbody></table>
+    </div>
+
+    <div class="report-section">
+      <h2>Writing — Saved (not scored)</h2>
+      <b style="font-size:13px;">Task 1</b>
+      <div class="report-answer" id="w1-answer"></div>
+      <div class="report-wc" id="w1-wc"></div>
+      <b style="font-size:13px;display:block;margin-top:16px;">Task 2</b>
+      <div class="report-answer" id="w2-answer"></div>
+      <div class="report-wc" id="w2-wc"></div>
+    </div>
+
+    <a class="speaking-btn" href="https://fullspeakingjasurbekisaev.netlify.app/" target="_blank" rel="noopener">FULL SPEAKING</a>
+    <button class="review-btn" id="review-test-btn">🔎 Review Test</button>
+    <button class="download-btn" id="download-pdf-btn">⬇ Download Full Report as PDF</button>
+    <button class="restart-btn" id="restart-btn">Restart Test</button>
+
+    <div class="brand-footer">
+      <span>📢</span><span>Full Mock Test — <a href="https://t.me/+1meJNfCKsg85ODQ6" target="_blank" rel="noopener">Jasurbek's blog (Telegram)</a></span>
+    </div>
+  </div>
+
+</div>
+
+<audio id="test-audio" preload="auto" src="https://audio.jukehost.co.uk/019fc587-c85c-7367-a1aa-ae7b454b25de"></audio>
+
+<script>
+(() => {
+  const REQUIRED_PASSWORD = "jasurbekisaev";
+  const MAP_IMAGE_SRC = "https://i.ibb.co/cS5Vfy2T/b5f8c35f-b41f-4589-99fe-316457f488e6.png";
+  const TASK1_IMG = "https://i.ibb.co/v4KbhdzT/8c41cc0e-21dd-414c-aed4-ede7d78c6a12.png";
+  const LISTENING_TRANSCRIPTS = {"1":"(0:03) You will hear a man telephoning a sports club to ask about membership and facilities. (0:12) First, you have some time to look at questions 1 to 4. (0:31) You will see that there is an example that has been done for you. (0:36) On this occasion only, the conversation relating to this will be played first.\n(0:44) Good morning. Oh, sorry, it's gone twelve. I'll start again.\n(0:49) Good afternoon, Kingswell Sports Club. How can I help you? (0:54) Oh, good afternoon. I was wondering if you could give me some information about membership and facilities.\n(1:03) The name of the sports club is Kingswell. So, Kingswell has been written in the space. (1:11) Now we shall begin.\nYou should answer the questions as you listen, (1:16) because you will not hear the recording a second time. (1:20) Listen carefully and answer questions 1 to 4. (1:28) Good morning. Oh, sorry, it's gone twelve.\nI'll start again. (1:33) Good afternoon, Kingswell Sports Club. How can I help you? (1:37) Oh, good afternoon.\nI was wondering if you could give me some information about membership and facilities. (1:43) Of course. What would you like to know? (1:46) Do you have tennis courts, for example? (1:49) No, I'm afraid we don't.\nWe're primarily a golf club. (1:53) What about football? I heard you had a team. (1:57) No, I'm sorry.\nPerhaps you're thinking about Fresham Sports Centre. (2:02) Oh, right. I know it.\nI played badminton there. (2:06) Have you? They've got a lot of facilities we don't have, and vice versa. (2:12) We do have a keep fit studio, which is very popular with members.\n(2:17) And then as well as that, there's swimming, of course. (2:19) That's good. I like to swim every day.\n(2:22) We have a range of classes, too. (2:25) Do you have judo classes? I'm keen to learn. (2:28) Well, at the moment, we offer kickboxing.\nWe're planning to add judo and stretch classes soon. (2:35) We're currently running a range of yoga classes, too. (2:39) What about relaxing after exercise? I assume you have a restaurant or something? (2:44) At the moment, we've got a salad bar, which is very popular.\n(2:48) We'll also have a fully licensed restaurant by the end of the year. (2:52) Sounds good. (2:56) Before you hear the rest of the conversation, you have some time to look at questions 5 to 10.\n(3:28) Now listen and answer questions 5 to 10. (3:35) What kind of membership are you interested in? (3:38) Um, not really sure. What are the options? (3:42) Well, there are three different membership schemes.\n(3:45) I see. What's the difference? (3:48) Well, the first one's called Gold, and you can use all the facilities at any time of the day or week. (3:55) You can also join in as many classes as you like for free.\n(3:59) That sounds good. Is it very expensive? (4:03) Well, you pay a £250 joining fee, and then it's £450... (4:09) Oh, no, I'm sorry. It's just gone up by £50.\nSorry about that. (4:15) It's now £500 for the annual subscription fee. (4:19) Right.\nGot that. And what's the next type? (4:23) Well, that's Silver. It's the same as Gold, except you have to pay a small fee of £1 per lesson for any you do, (4:33) and you can only use the centre at certain times.\n(4:36) I see. So when exactly? (4:39) You can only use the facilities between 10am and 4.30pm. (4:44) So I couldn't use the pool at 8 in the morning or evening then? (4:48) That's right. (4:49) Okay.\nAnd the price for that? Is the joining fee the same as for Gold? (4:56) Actually, it's slightly less than the £250. It's £225. (5:02) But the annual fee is only £300.\nDoes that sound more like what you want? (5:08) Well, it's still rather more expensive than I thought. (5:11) I'm a student here in England, and I'm only here for six months. (5:15) Ah, then the Bronze scheme would probably suit you best.\n(5:18) How is that different? (5:21) Well, some of the facilities have restricted use. (5:24) And do I have to pay for classes? (5:26) Yes, it's £3 for each class you join. (5:30) I see.\nAnd what are the hours then? (5:33) Between 10.30 and 3.30 weekdays only, and you pay a £50 joining fee. (5:40) The annual fee is £180. It works out at £15 a month, so that would be quite a lot cheaper.\n(5:49) Oh, that should be alright. I could come in my free period. (5:53) What do I have to do if I want to join? (5:56) Well, we book you in for an assessment with an instructor who will show you how to use all the equipment.\n(6:03) And if you want to organise a trial session and look around the centre, you'll need to speak to David Kinchley. (6:10) Could you spell that, please? (6:12) Yes. David K-Y-N-C-H-L-E-Y.\n(6:23) I'll give you his direct line number. It's 0458 95311. (6:34) Thanks.\n(6:35) Thank you for calling Kingswell Sports Club. (6:42) That is the end of part one. (6:45) You now have one minute to check your answers to part one.","2":"(6:53) Part two. (6:54) You are going to hear a talk by Richard Thomas, who is the head of the chemistry department of a college. (7:01) He is going to give a brief introduction of the college, and you must answer questions according to what you hear.\n(7:08) Now first look at questions 11 to 15. (7:31) Good morning, everybody, and welcome to Royal Hospital College. (7:36) What a beautiful September day you've brought with you.\n(7:39) My name is Richard Thomas. (7:42) I'm the head of the chemistry department, and today it's my pleasure to introduce our wonderful college to you. (7:48) Normally the dean, Professor John Thomas, yes, we share the same surname, likes to do this, (7:55) but unfortunately he has a bad case of flu, so he's doing the sensible thing in staying in bed.\n(8:02) He sends his apologies, but you'll be meeting him soon, so no big problem. (8:08) I'm sure you are all so excited at the thought of studying here that you have read all about the history of our school. (8:15) But for those who haven't, I'll give you a brief summary as we walk around.\n(8:21) The college was originally founded in, anybody know? (8:26) Yes, 1694 by William and Mary of Orange. (8:31) Can you remember your high school history? (8:33) Right. (8:35) William of Orange was a Dutch prince married to King James II's eldest daughter, Mary.\n(8:43) 1694, poor Queen Mary died of smallpox the same year. (8:48) Actually, the school was not a school in those days. (8:52) It was a hospital for retired sailors of the Royal Navy.\n(8:55) And it wasn't here, in the beautiful countryside of East England. (8:59) It was located in what is now East London, on the banks of the River Thames. (9:06) Back in those days it was also in the countryside, but London grew and grew, (9:11) and by the end of the 19th century it was surrounded by houses and smoky factories.\n(9:18) So, after the Second World War, a New Zealand millionaire named Sir Gifford Read (9:24) kindly gave the school £65 million to move to here. (9:29) He was an architect, and he designed much of the beautiful school that you see today. (9:35) It opened in 1933, and if you look to your right, (9:39) there is a statue of Sir Gifford Read facing that other large statue of Queen Victoria.\n(9:46) As the talk is going on, answer the questions 16 to 20. (10:19) Okay, let's jump back to the 1700s. (10:23) In the 1780s, the Royal Hospital was changed into a school (10:28) for the orphans of officers and men of the Royal Navy, (10:32) and they added the word college to the name.\n(10:36) For nearly a hundred years it was co-educational, (10:39) but in 1868 the Board of Governors decided to make it boys only. (10:45) Much more boring, don't you think? (10:47) And it stayed that way right up until 1991, when the school became co-educational again. (10:55) Okay, and here we are at the school church.\n(10:59) Do we have any musicians with us? (11:02) You? Wonderful. (11:03) What do you play? Piano and organ. (11:06) Oh, you'll love it here.\n(11:08) Our church has the largest organ in England, (11:12) and we often have recording companies, the BBC, etc., coming here to record. (11:18) And our staff and students are more than welcome to play it. (11:22) In fact, there's a waiting list.\nIt's very popular. (11:26) In fact, the school is very well known for its choir and orchestra. (11:31) I sing in the choir, and last summer we toured North America.\n(11:35) Great fun. A healthy mind in a healthy body, as the Romans used to say. (11:40) Which brings us to our gym and swimming pool.\n(11:45) Both are open from six in the morning till eleven at night, seven days a week. (11:50) The gym has everything you need for aerobics, weight training, martial arts, basketball, (11:57) gymnastics, and even an indoor running track. (12:00) So there's no excuse for not keeping fit.\n(12:03) And, of course, we have all the usual team sports. (12:07) Soccer, basketball. (12:09) Our women's basketball team won the All England University's championship this year.\n(12:15) Rugby, water polo. (12:17) No American football. (12:20) So you see, we are quite a sporty lot here.\n(12:23) And we also study sometimes. (12:26) Here's the main library. (12:28) I'm afraid we can't go in because it's being redecorated.\n(12:32) It's supposed to open again this Wednesday, but it looks to me that it'll be a bit late. (12:39) And here's the coffee shop. (12:41) Why don't we stop here for a drink, agree? (12:44) Jolly good.\n(12:52) That is the end of Part 2. (12:55) You now have 30 seconds to check your answers to Part 2.","3":"(13:02) Hi Magda, how was your placement? (13:04) It went really well. (13:06) The kids really enjoyed the science I did with them. (13:09) So did mine.\n(13:10) I think they found it very motivating. (13:13) Yes, the programme we had to teach was much better than the old-style science experiments we did at school. (13:20) Yes, though I don't understand why the children should have to build a model of a steam engine.\n(13:25) I tried it with the kids, but I couldn't get it to work. (13:28) Me neither, and it really shows it's hard to get any real results. (13:32) Yes, and it's usually the children's parents rather than the kids themselves who favour that type of experiment.\n(13:40) So what experiments did you do? (13:42) Well, one day a discussion started in class about breakfast cereals, about which one was best. (13:51) One child then said that we should test them in class. (13:54) That's a nice idea.\n(13:55) Yes, and it wasn't expensive. (13:57) We brought four different brands of cereal and had everyone evaluate them for taste, appearance and sogginess in milk. (14:06) And are you going to tell me which one won? (14:08) No, I'll let you do it yourself.\n(14:12) It obviously isn't difficult to set up. (14:15) Another experiment we did, the sports teacher's idea actually, was to spend a morning seeing how high various balls bounced. (14:23) For example, do new tennis balls bounce higher than old ones? (14:29) And do basketballs that are fully inflated bounce better than flatter ones? (14:34) And I guess you got some interesting data? (14:36) We did, and they had to make a chart to plot the results.\n(14:40) It really improved their grasp of charts and graphs and calculation. (14:46) Apparently they'd had problems understanding the point of graphs in the past. (14:51) Did all your experiments work out OK? (14:53) Well, we had one lesson on making paper from grass.\n(14:58) The children made a terrible mess in the classroom. (15:02) Whatever they did didn't work, and it wasn't because it was difficult. (15:06) I think it was because it didn't engage them at all.\n(15:10) It didn't seem to motivate them. (15:13) My tie-dyeing experiment went well. (15:16) They had to get a piece of material and twist it into a rope and then dye it.\n(15:20) The children did end up with blue and green hands for a few days though. (15:25) But don't you need to spend more than one lesson on that? (15:28) Yes, we did it over three classes. (15:30) The children really loved it though, and one suggested we make scarves from the result.\n(15:36) I declined, as my sewing skills aren't up to much. (15:39) I guess the one experiment that everyone loved in my class was making glue from milk. (15:45) I thought it would be a complete failure, but in fact it worked brilliantly.\n(15:51) One reason, I suspect, is that they got feedback straight away. (15:56) Some children get really restless if they have to wait for anything interesting to happen. (16:00) Yes, I think that's always a good idea.\n(16:03) Really helps to make it a success. (16:08) Before you hear the rest of the discussion, (16:11) you have some time to look at questions 27 to 30 on page 7. (16:35) Now listen and answer questions 27 to 30. (16:43) I see you've got a diagram there for one of your experiments.\n(16:47) Yes, it was an idea I got from the internet. (16:50) It was very easy and straightforward to set up. (16:53) The idea is to make a condenser to extract essences from plants.\n(16:58) The large container's made of metal. (17:00) Right, and that holds the hot water. (17:03) That's right, and it has a strainer which sits inside it.\n(17:06) This is where you put the plant matter. (17:10) We used plants like rosemary, as the essence you can extract is quite strong. (17:15) So what's the container right at the top? (17:18) It's made of glass.\nIt's where we put the ice. (17:21) The glass container has a drip tip at the bottom. (17:25) What's that for? (17:26) It's where the essence collects.\n(17:29) Where does the essence go then? (17:31) Into the dish at the bottom. It's made of pottery. (17:33) Sounds good.\nI might try it with my class. (17:40) That is the end of Section 3. (17:43) You now have half a minute to take your answers.","4":"(17:45) Welcome everyone to today's talk on fossils and their preservation here at Green Mountain Fossil Park.\n(17:51) Our goal is to give you an overview of how fossils are formed and classified, (17:57) as well as how you can acquire them as souvenirs. (18:00) Let's start with the three main types of fossils found here. (18:04) The first type is transitional fossils, which are quite rare.\n(18:10) These fossils display characteristics that bridge the evolutionary gap (18:14) between ancestral species and their modern descendants. (18:18) A well-known example would be fossils that show traits of both dinosaurs and birds. (18:25) Next, the second type is actual fossilised remains of ancient organisms, (18:30) which is categoried under preserved ones.\n(18:35) Unlike the first type, preserved fossils maintain much of the original structure, (18:40) making it possible to see distinct features of plants or animals. (18:45) The third category is ichnofossils, (18:48) which can help to trace fossils' size and forms through the actual remains of an organism, (18:53) but instead provide evidence of their activity. (18:56) These include footprints, burrows or tunnels left behind by prehistoric creatures.\n(19:03) Now, let's explore how fossils are formed. (19:07) One way is when an organism gets trapped in volcanic ash, which preserves it in great detail. (19:13) However, a more common process is petrification.\n(19:18) The first step is that after an animal dies, it gets buried in the mud or silt. (19:23) Over time, the mud surrounding the remains dries and hardens, creating a protective layer. (19:30) Eventually, the bones decay and are replaced by minerals in the surrounding soil, (19:36) which leaves behind a stone-like fossilised structure.\n(19:41) This process allows us to uncover fossils millions of years later, (19:45) providing valuable insights into prehistoric life. (19:49) Now, if you'd like to take home a fossil as a souvenir, there are two places you can purchase them. (19:56) You can visit the shop outside the park or explore the fossils available at the park's exhibitions.\n(20:02) As for the prices, don't worry, most fossils can be afforded by customers, (20:08) although larger ones can be quite expensive. (20:11) During your visit, you will come across various tools that will help you learn more about fossils. (20:17) For example, a tape measure is provided next to each fossil so you can record the dimensions of the specimen.\n(20:25) Another one is a notebook and pen, which will allow you to document different types of rocks, (20:31) as geology plays an essential role in fossil studies. (20:36) If you have a camera, feel free to take photos of the fossils. (20:40) This can help you review details later and compare different formations.\n(20:45) Lastly, a compass can help explore soft sediments, which are often key indicators of fossil locations. (20:53) If you have any questions, feel free to ask our staff members. (20:58) Enjoy your visit, and we hope this experience sparks a deeper interest in the fascinating world of fossils."};
+  const TELEGRAM_LINK = "https://t.me/+1meJNfCKsg85ODQ6";
+  const TELEGRAM_NAME = "Jasurbek's blog";
+
+  // ---------------- ANSWER KEYS ----------------
+  const listeningAnswerKey = {"1":["keep-fit","keep fit"],"2":"swimming","3":"yoga","4":"salad","5":"500","6":"1","7":["4.30","4:30","4.30 pm","4:30 pm"],"8":"180","9":"assessment","10":["Kynchley","Kinchley"],"11":"Head","12":"Flu","13":"1694","14":"Factories","15":"Millionaire","16":"C","17":"C","18":"A","19":"C","20":"B","21":"B","22":"G","23":"F","24":"A","25":"H","26":"E","27":"D","28":"F","29":"G","30":"C","31":"preserved","32":"trace","33":"buried","34":"minerals","35":"exhibitions","36":"expensive","37":["tap measure","tape measure"],"38":"rocks","39":"photos","40":"soft sediments"};
+
+  const readingAnswerKey = {"1":"TRUE","2":"TRUE","3":"NOT GIVEN","4":"FALSE","5":"TRUE","6":"FALSE","7":"board","8":"budget","9":"blame","10":"benefit","11":"apprenticeships","12":["colleague","colleagues"],"13":"checkout","14":"D","15":"E","16":"G","17":"C","18":"F","19":"law","20":"science","21":"experimental physics","22":"literature","23":"D","24":"A","25":"C","26":"B","27":"NO","28":["NOT GIVEN","NOT GIVENN"],"29":"YES","30":"NO","31":"NO","32":"NOT GIVEN","33":"B","34":"C","35":"A","36":"B","37":"F","38":"C","39":["G","H"],"40":"A"};
+
+  // ---------------- GLOBAL STATE ----------------
+  const state = {
+    stage:"listening", // listening | reading | writing
+    takerId:"",
+    notes:[],
+    contrast:"bw",
+    textsize:"regular",
+    blurAutoSubmitEnabled:false,
+    autoHandled:false,
+
+    lCurrentPart:1, lAnswers:{}, audioStarted:false,
+    rCurrentPart:1, rAnswers:{}, rTimeLeft:60*60, rTimerInterval:null,
+    wCurrentTask:1, wAnswers:{1:"",2:""}, wTimeLeft:60*60, wTimerInterval:null,
+    reviewMode:false
+  };
+
+  const $ = (id) => document.getElementById(id);
+  const show = (el) => el.classList.remove("hidden");
+  const hide = (el) => el.classList.add("hidden");
+
+  // ================= PASSAGES (Reading) =================
+  const passage1 = {"title":"Motivating employees who work with customers","sub":"You should spend about 20 minutes on Questions 1–13, which are based on Reading Passage 1 below.","paras":[["","<i>Business consultants Lindsay McGregor and Neel Doshi outline their research</i>"],["","We believe why people work determines how well they work. Our research shows that if a person is motivated by positive factors, for example, the excitement of doing something new, curiosity, experimentation, or doing work that matters, then their total motivation and performance increase. But if their motive is from negative factors, for example emotional pressure or economic pressure, then total motivation and performance worsen."],["","In 2016, the leadership team of a national retail company asked us to help improve the performance of their customer-facing employees; that is, employees who work directly with customers, such as receptionists and sales staff. The retail company wanted to simultaneously improve profits, and customer satisfaction. They came to us because of our book describing how these factors would be improved with an approach that increases motivation. So, we ran an experiment in which we completely changed the way four stores worked for one year. And then we analysed the results and compared the performance of these four stores with that of the other 750 stores in the chain."],["","We found that the performance of our experimental stores increased significantly. Productivity increased by 20%, which was much greater than the 9% increase that the control group stores averaged. Customer satisfaction increased by 11% while the control group's decreased by 4%. And sales increased by 8% whereas the control group had only a 2% increase."],["","Before this experiment, the executives of the retail chain were focused on creating emotional and economic pressure to inspire better performance. District managers would hear, ‘You need to get your team to try harder,’ or ‘Other stores are doing better,’ and the district managers would use special rewards or threats to motivate better performance. This is standard in most organisations."],["","Employees who deal directly with customers are among the lowest in total motivation and job satisfaction, so to engage them at the retail company, we put into practice a new approach focused on using positive motivators. This required four major changes."],["","Firstly, to ensure the customer-facing employees could focus on learning, we removed high-pressure motivation tactics, including sales commissions and sales-based promotion criteria. We explained to leaders that great leadership isn't about pressuring people to do their work."],["","Secondly, we focused on increasing experimentation. Experimentation encourages curiosity, allows for novelty, and determines the pace of learning. To encourage experimentation, each store had an ideas board that tracked the challenges the store had along with ideas for solutions. For example, in one store, a challenge was how to get more walk-in customers. Employees could add any ideas they had and were then asked to experiment with any of these ideas. Experiments had to be achievable using only the budget already allocated to each store. Every person was expected to have at least one experiment that they owned at a given time. Each store also had a weekly meeting for teams to review their past performance and experiments with the aim of generating new ideas. It was important not to place blame on particular individuals if an idea didn't work. Instead, the team would seek to understand why this had happened and then try a different strategy."],["","Thirdly, to build a genuine sense of purpose and meaning in their jobs, the employees in the experiment stores were taught how to connect every product, process, and policy to the benefit they had for customers."],["","Lastly, we believed it was important to manage the pace of learning by establishing apprenticeships for all customer-facing staff. In this system, people received high levels of on-the-job coaching by others who were higher in skill. In our experiment, each store was given 30 skills for employees to learn. Everyone was asked to select the skills that they believed would most improve their performance. While leaders would help with this decision, the choice was ultimately up to each individual, with leaders focusing on finding on-the-job moments to learn."],["","Leaders were then asked to identify and share the strongest skill of each individual on their team. This was to make it easier for employees to get guidance with learning skills from their colleagues. Every week, employees would have a brief development discussion with their leader on how they were progressing on learning their skills. As leaders and their employees focused on skill development, performance problems were no longer met with accusations and defensiveness. Instead, if a person was struggling to perform, the immediate focus became learning and teaching."],["","Only a few weeks after this new approach was put into place, the teams' behaviours started to fundamentally shift. For example, one of the most junior members of the store led a successful experiment on how to move customers through the checkout faster, so they could spend longer actually shopping. Another store member conducted an experiment on how to better explain a product's features to a customer."],["","At the end of eight months, performance at the experiment stores had increased significantly, compared with the control stores. The approach is now being used across the entire company."]]};
+  const passage2 = {"title":"The women scientists of Bologna","sub":"You should spend about 20 minutes on Questions 14–26, which are based on Reading Passage 2 below.","paras":[["A","The 18th century was a time of logic and experimentation and many of the sciences had their beginnings at that time. But throughout most of Europe, these studies were reserved exclusively for men. Few options were available to European women with an inclination to study. A university education was off limits to women almost everywhere in Europe, with one notable exception: Italy. In Italian universities, women competed equally with men, and among those liberal Italian universities, one in particular stands apart."],["B","The University of Bologna was founded in 1088 as a law school, and is the oldest university in Europe. During the 18th century, intellectually gifted women from the upper classes, and sometimes even from the less economically advantaged classes, had access to a level of education not available in most Western nations until the 20th century. Most of these women, as the following short biographies demonstrate, flourished in various areas of science."],["C","Among the women professors of the University of Bologna, Laura Bassi (1711–1778) was the pioneer. She was the first woman to earn a PhD, and the university’s first female professor. At the age of 21, Bassi became Professor of Physics. However, the university was not so liberal as to allow her to give lectures there; this remained a right reserved solely for men. Bassi was therefore obliged to conduct her lectures, and her experiments, in her home. She conducted physics tutorials and experiments for her students throughout her academic career, and for over thirty years offered an annual public lecture on experimental physics. She also continued her own studies in literature as well as science, but considered only science as truly valuable, focusing on mechanics, hydraulics and anatomy. But perhaps her most enduring achievement is the legacy she left to the women who followed her. Bassi’s scholarship and life-long achievement in both research and teaching made it easier for other women to obtain university appointments. Most importantly, her successors were accorded full professorial privileges without restrictions based on gender."],["D","In the 18th century, anatomy stood at the vanguard of medical research, and in 1742 Ercole Lelli, a painter and sculptor, became the first person to make a detailed reconstruction of the human skeleton and muscles in wax. These models were used to familiarize students with the human body. Lelli was assisted in his work by Giovanni Manzolini, who later became a professor at the University of Bologna. In turn, Manzolini was assisted by his wife, Anna Morandi (1716–1774), who came to be considered the finest practitioner of artistic anatomy."],["E","Morandi did not set out to become an anatomist. Her early education focused on drawing and sculpting, but she later combined her keen observations and her artistic talent to produce very faithful reproductions of anatomical systems. When her husband fell ill and could no longer teach, Morandi was officially charged with delivering his lectures. After he died in 1760, Morandi was elected to a professorship at the university and, nine years later, was also named the anatomy department’s chief model maker."],["F","Maria Gaetana Agnesi (1718–1799), the daughter of Pietro Agnesi, a professor of mathematics at the University of Bologna, was both a brilliant linguist and a talented mathematician. She mastered French by the time she was five years old, and a number of ancient languages by the age of nine. Later, Agnesi focused her attention on mathematics. She devoted herself to algebra and geometry in her studies, and compiled the book that made her famous – <i>Instituzioni Analitiche</i> (Analytical Institutions), which for the first time provided a synthesis of many different branches of mathematics. The work became well known because its terminology constituted a basis for subsequent scientific works, dictionaries and encyclopedias. The French Academy of Sciences offered the highest praise it could, noting in a letter that “if the regulations permitted it, Mademoiselle Agnesi would be admitted to the Academy.” Agnesi may have been denied admission to the French Academy, but she was admitted into the Academy of Sciences in Bologna. Upon her father’s death in 1752, Agnesi abandoned mathematics and the academy to care for the elderly, the poor and the sick until her death in 1799."],["G","Maria Dalle Donne (1778–1842) was born into an average family in the small village of Roncastaldo on the outskirts of Bologna. A peasant girl from such a modest background would not normally have been encouraged to study, but Dalle Donne was born with a minor physical deformity; this may have led her family to think she would never marry. Under these circumstances, the family might have felt more inclined to educate the girl. In any event, Dalle Donne’s cousin recognized her talents and took charge of her education. He enlisted the help of Luigi Rodati, a physician, who taught her himself and later recruited other professors of physics, surgery and pathology to instruct her. In 1799, Dalle Donne passed her examinations with the highest honors, and became the first female doctor of medicine."],["H","Several years later, Dalle Donne became the Director of one of the Departments of Medicine at the University of Bologna, where she gained a reputation as a stimulating lecturer. She was emphatic about the need to educate young women in areas of medicine, and accepted girls into her program without regard for their ability to pay. Perhaps because of her own modest origins, she assisted talented but financially deprived girls, bringing some measure of democracy to the education of women."]]};
+  const passage3 = {"title":"A Review of Helen Thomson’s Book,<br><i>Unthinkable: An Extraordinary Journey Through the World’s Strangest Brains</i>","sub":"You should spend about 20 minutes on Questions 27–40, which are based on Reading Passage 3 below.","paras":[["","Sometimes the best way to understand how a ‘normal’ brain works is to explore those that are abnormal. Such is the insight in Helen Thomson’s enjoyable new book, <i>Unthinkable: An Extraordinary Journey Through the World’s Strangest Brains</i>. Thomson, a journalist with a particular interest in neuroscience, is dissatisfied with the ‘cold and impersonal’ accounts that make up the bulk of modern case studies. Instead, she reaches out to her research subjects to get a fuller picture of their lives. It should come as no surprise that Thomson is a fan of the late neuroscientist and popular writer Oliver Sacks. Yet her approach differs from his in one respect: instead of interviewing her subjects in a clinical setting, she prefers to meet them in their own homes, favourite restaurants and other haunts of regular life."],["","Thomson brings to the project an eye for detail and the skills of a natural storyteller, which allow us to comprehend more readily some of her subjects, such as the man who thinks he’s a tiger. She also asks the sort of personal questions scientists might avoid. For instance, she queries one subject, who strongly associates people with colours, what colour he associates with Thomson herself. Thomson’s aim in writing the book is to shed light on what each case can tell all of us about our own life experiences, particularly as they are mediated every day by our brains. How do we find our way around, perceive our bodies and record our memories? And her book comes at a significant time. Neuroscience has exploded in the last two decades as imaging technology and a renewed exploration of human cognition have illuminated the inner workings of our minds like never before."],["","Her nine subjects, mostly called only by their first names, all have decidedly unusual conditions. Bob can remember every single day of his life, Graham believed he was dead for three years and Sharon is perpetually lost in her own home. Each person’s story anchors a chapter and Thomson’s conversations with her subjects are summarised alongside background information and accounts of famous experiments. Together they take the reader on an engaging tour of the brain and its functions, from the hippocampus to the temporal lobe."],["","Most of the individuals we meet have adapted to maintain fairly ordinary lives. Sylvia is nearly deaf but is able to vividly distinguish some music. By concentrating on the classical composer Bach, Sylvia has trained herself to identify different notes. Then there is Joel, a physician whose condition means he can literally feel his patients’ pain. While this almost certainly makes him a more understanding doctor, his patients might be surprised that their physician relieves stress at home by watching cheap movies."],["","A great science writer knows what is interesting to the reader, and here Thomson shines. Those familiar with the neuroscience genre will recognise figures like Phineas Gage, the American construction foreman whose remarkable recovery from a brain injury is a frequent case study in such volumes. But Thomson is able to provide a fresh account of even these well-known figures, bringing much-needed context and depth. In the same way, she has a gift for metaphor. At one point she describes the relative importance of different functions of the brain by comparing it to a car. While you absolutely must have an engine to make it run, parts like windshield wipers and air conditioning ensure that the experience is safe and pleasurable."],["","The book certainly makes for educational and informative reading. It turns out we aren’t left- and right-brained, as so often believed by the general public. It’s more a case of being top- and bottom-brained with, roughly speaking, the top part of the brain specializing in taking action and the bottom part doing analysis. This is just one of several passages in the book where widely held but inaccurate notions are put right."],["","One of the most enjoyable features of Thomson’s book is that she addresses the reader directly. For example, she enthusiastically suggests tips to try at home and do-it-yourself diagnostics for your brain. If you have ever walked into a room and forgotten what you planned to do, try quickly looking left and right to help jog your memory. For the more ambitious, she outlines several other, sometimes quite sophisticated, techniques that might be of everyday use."],["","Oddly enough, it is with some of the personal stories—the inspiration for her book—that the author occasionally stumbles. Some of the interviews feel too superficial to be regarded as fully fleshed-out profiles. Perhaps she found the condition more interesting than the person? Or more likely, there wasn’t enough time. Fortunately, even the weaker profiles are surrounded by excellent supporting material, so this is more of a rough patch in the road than a serious detour and soon enough the narrative is flowing again."],["","Perhaps the most moving chapter is the story of Tommy McHugh, whose personality completely changed after he suffered a stroke. He goes from being an emotionless, slightly menacing figure with a criminal record to a sensitive character with a deep appreciation for life. He also has become a compulsive painter, an activity from which he derives great fulfillment. It is transformations and revelations such as these that make the book so rewarding."]]};
+
+  // ================= SHARED HELPERS =================
+  function inputBlank(qnum, answersObj, width){
+    const val = answersObj[qnum] || "";
+    return `<input class="blank" data-q="${qnum}" value="${val}" placeholder="${qnum}" style="${width?('width:'+width+'px;'):''}">`;
+  }
+  function mcQuestion(qnum, text, options, answersObj){
+    const selected = answersObj[qnum];
+    return `<div class="mc-question"><span class="qnum">${qnum}</span> ${text}
+      <div class="mc-opts">${options.map((opt,i)=>{
+        const val = String.fromCharCode(97+i);
+        return `<label><input type="radio" name="q${qnum}" value="${val}" ${selected===val?'checked':''}> ${val.toUpperCase()}) ${opt}</label>`;
+      }).join("")}</div></div>`;
+  }
+
+  // ================= LISTENING RENDER =================
+  function lInputBlank(qnum, width){ return inputBlank(qnum, state.lAnswers, width); }
+  function lMcQuestion(qnum, text, options){
+    const selected = state.lAnswers[qnum];
+    return `<div class="mc-question"><span class="qnum">${qnum}</span> ${text}
+      <div class="mc-opts">${options.map((opt,i)=>{
+        const val = String.fromCharCode(65+i);
+        return `<label><input type="radio" name="q${qnum}" value="${val}" ${selected===val?'checked':''}> ${val}) ${opt}</label>`;
+      }).join("")}</div></div>`;
+  }
+  function parseQuestionRange(group){
+    const parts=String(group).split("-").map(Number);
+    if(parts.length===2 && Number.isFinite(parts[0]) && Number.isFinite(parts[1])){
+      const start=Math.min(parts[0],parts[1]), end=Math.max(parts[0],parts[1]);
+      return Array.from({length:end-start+1},(_,i)=>start+i);
+    }
+    return parts.filter(Number.isFinite);
+  }
+
+  function multiSelectBlock(group, title, options, answersObj){
+    const qnums = parseQuestionRange(group);
+    const selected = new Set(qnums.map(q=>answersObj[q]).filter(Boolean));
+    return `<div class="mc-question" data-multi-block="${group}"><div style="font-weight:600;margin:7px 0 8px;">${title}</div><div class="multi-select-hint">Select ${qnums.length} answer${qnums.length===1?"":"s"}</div>
+      <div class="mc-opts">${options.map((opt,i)=>{
+        const val=String.fromCharCode(65+i);
+        return `<label><input type="checkbox" data-multi-group="${group}" value="${val}" ${selected.has(val)?'checked':''}> ${val}) ${opt}</label>`;
+      }).join("")}</div></div>`;
+  }
+
+  function dragMatchBlock(group, options, rows, answersObj, compact=false){
+    const used = rows.map(r => answersObj[r.q]).filter(Boolean);
+    const optionMap = Object.fromEntries(options.map(o => [o.value,o.label]));
+    return `
+      <div class="drag-help">Drag an answer into a box. On touch devices, tap an answer and then tap a box. Use × to clear an answer.</div>
+      <div class="drag-layout">
+        <div class="drag-question-list">
+          ${rows.map(r=>{
+            const val = answersObj[r.q] || "";
+            const label = optionMap[val] || "";
+            return `<div class="drag-row">
+              <span class="qnum">${r.q}</span>
+              <div class="drag-prompt">${r.text}</div>
+              <div class="drop-slot match-slot ${compact?'compact':''} ${val?'filled':''}" data-drop-group="${group}" data-q="${r.q}">
+                ${val?`<span class="drop-answer"><b>${val}</b>${label && label!==val?` — ${label}`:""}</span><button type="button" class="clear-drop" title="Clear">×</button>`:'<span class="drop-answer">Drop here</span>'}
+              </div>
+            </div>`;
+          }).join("")}
+        </div>
+        <div class="drag-pool wide">
+          <div class="drag-pool-title">Answer choices</div>
+          ${options.map(o=>`<div class="drag-item ${used.includes(o.value)?'used':''}" draggable="true" data-drag-group="${group}" data-value="${o.value}" data-label="${o.label.replace(/"/g,'&quot;')}"><b>${o.value}</b>${o.label && o.label!==o.value?` — ${o.label}`:""}</div>`).join("")}
+        </div>
+      </div>`;
+  }
+
+  function attachDragDrop(container, answersObj, refreshBottom){
+    if (!container) return;
+    let selected = null;
+    const allItems = (group) => [...container.querySelectorAll('.drag-item')].filter(el => el.dataset.dragGroup===group);
+    const allSlots = (group) => [...container.querySelectorAll('.match-slot')].filter(el => el.dataset.dropGroup===group);
+    const optionLabel = (group,value) => { const item=allItems(group).find(el=>el.dataset.value===value); return item?item.dataset.label:value; };
+    const refreshGroup = (group) => {
+      const used = new Set(allSlots(group).map(s => answersObj[s.dataset.q]).filter(Boolean));
+      allItems(group).forEach(item => { item.classList.toggle('used',used.has(item.dataset.value)); item.classList.toggle('selected',!!selected&&selected.group===group&&selected.value===item.dataset.value); });
+      allSlots(group).forEach(slot => { const value=answersObj[slot.dataset.q]||""; slot.classList.toggle('filled',!!value); const label=value?optionLabel(group,value):""; slot.innerHTML=value?`<span class="drop-answer"><b>${value}</b>${label&&label!==value?` — ${label}`:""}</span><button type="button" class="clear-drop" title="Clear">×</button>`:'<span class="drop-answer">Drop here</span>'; });
+    };
+    const assign = (group,q,value) => { allSlots(group).forEach(slot=>{if(slot.dataset.q!==String(q)&&answersObj[slot.dataset.q]===value) delete answersObj[slot.dataset.q];}); answersObj[q]=value; selected=null; refreshGroup(group); refreshBottom(); };
+    container.addEventListener('dragstart',e=>{const item=e.target.closest('.drag-item');if(!item)return;e.dataTransfer.setData('text/plain',JSON.stringify({group:item.dataset.dragGroup,value:item.dataset.value}));e.dataTransfer.effectAllowed='move';});
+    container.addEventListener('dragover',e=>{const slot=e.target.closest('.match-slot');if(!slot)return;e.preventDefault();slot.classList.add('drag-over');});
+    container.addEventListener('dragleave',e=>{const slot=e.target.closest('.match-slot');if(slot)slot.classList.remove('drag-over');});
+    container.addEventListener('drop',e=>{const slot=e.target.closest('.match-slot');if(!slot)return;e.preventDefault();slot.classList.remove('drag-over');try{const data=JSON.parse(e.dataTransfer.getData('text/plain'));if(data.group===slot.dataset.dropGroup)assign(data.group,slot.dataset.q,data.value);}catch(_){}});
+    container.addEventListener('click',e=>{const clear=e.target.closest('.clear-drop');if(clear){const slot=clear.closest('.match-slot');delete answersObj[slot.dataset.q];selected=null;refreshGroup(slot.dataset.dropGroup);refreshBottom();return;}const item=e.target.closest('.drag-item');if(item){selected={group:item.dataset.dragGroup,value:item.dataset.value};refreshGroup(item.dataset.dragGroup);return;}const slot=e.target.closest('.match-slot');if(slot&&selected&&selected.group===slot.dataset.dropGroup)assign(selected.group,slot.dataset.q,selected.value);});
+    container.addEventListener('dblclick',e=>{const slot=e.target.closest('.match-slot');if(!slot)return;delete answersObj[slot.dataset.q];selected=null;refreshGroup(slot.dataset.dropGroup);refreshBottom();});
+  }
+
+  function partBanner(title, range){ return `<div class="part-banner"><b>${title}</b>${range?`<div class="instr">Answer questions ${range}.</div>`:""}</div>`; }
+
+
+  const currentListeningParts = {"1":{"title":"Part 1","range":"1-10","html":"\n<div class=\"instructions\"><b>Questions 1–10</b><br>Complete the notes below.<br>Write <b>ONE WORD ONLY</b> for each answer.</div>\n<div class=\"box notes\">\n<h3 style=\"text-align:center;\">Kingswell Sports Club</h3>\n<h4>Facilities available:</h4>\n<ul>\n<li>golf</li>\n<li>{{input:1:155}} studio</li>\n<li>{{input:2:155}}</li>\n</ul>\n<h4>Classes available:</h4>\n<ul>\n<li>kick-boxing</li>\n<li>{{input:3:155}} classes</li>\n</ul>\n<h4>Additional facility:</h4>\n<ul><li>{{input:4:155}} bar (restaurant opening soon)</li></ul>\n<h4>Membership schemes:</h4>\n<ul>\n<li>Gold member - annual subscription fee: £ {{input:5:130}}</li>\n<li>Silver member - cost of classes: £ {{input:6:130}} can use facilities from 10.00 am to {{input:7:130}}</li>\n<li>Bronze member - annual subscription fee: £ {{input:8:130}}</li>\n</ul>\n<h4>Requirements:</h4>\n<ul>\n<li>need to book an instructor's {{input:9:170}}</li>\n<li>speak to David {{input:10:170}} to book a trial session</li>\n</ul>\n</div>"},"2":{"title":"Part 2","range":"11-20","html":"\n<div class=\"instructions\"><b>Questions 11–15</b><br>Complete the sentences below.<br>Write <b>ONE WORD ONLY</b> for each answer.</div>\n<div class=\"box notes\">\n<h3 style=\"text-align:center;\">Introduction of Royal Hospital College</h3>\n<ul>\n<li>The introductory talk is handled by the department {{input:11:150}} as the dean has the {{input:12:150}}</li>\n<li>The school was first established in {{input:13:150}}</li>\n<li>The school was located near many houses and {{input:14:150}} in the end of 19th century.</li>\n<li>The school was redesigned after receiving a big fund from a foreign {{input:15:150}}</li>\n</ul>\n</div>\n<div class=\"instructions section-gap\"><b>Questions 16–20</b><br>Choose the correct letter, <b>A, B, or C</b>.</div>\n{{mc:16:The school was changed into a school for boys only|in 1700s.|in 1780s.|in 1868s.}}\n{{mc:17:The school was co-educational|after 1991.|from 1868 to 1991.|before 1868 and after 1991.}}\n{{mc:18:The school is very well known for its|singing group.|pianists.|organists.}}\n{{mc:19:The school's sport facilities are open|all the time.|all the time for the fitness center.|from 6 am to 11 pm for gym and swimming pool every day.}}\n{{mc:20:This year, the women's sport team won|the soccer titles among all universities.|all the university-level basketball titles in England.|all the water polo titles in England.}}"},"3":{"title":"Part 3","range":"21-30","html":"\n<div class=\"instructions\"><b>Questions 21–36</b><br>What did each of the following studies find?<br>Choose <b>SIX</b> answers from the box and write the correct letter, <b>A–H</b>, next to Questions 21–26.</div>\n<div class=\"choice-box\"><b>Comments</b><br>A &nbsp; very boring<br>B &nbsp; too difficult<br>C &nbsp; specialised equipment needed<br>D &nbsp; very expensive<br>E &nbsp; immediate results<br>F &nbsp; useful practice for maths<br>G &nbsp; cheap to do<br>H &nbsp; takes longer than usual to do</div>\n<div class=\"section-title\">Subject of Experiments</div>\n{{select:21:Steam engine:A|B|C|D|E|F|G|H}}\n{{select:22:Breakfast cereals:A|B|C|D|E|F|G|H}}\n{{select:23:Bouncing balls:A|B|C|D|E|F|G|H}}\n{{select:24:Making paper:A|B|C|D|E|F|G|H}}\n{{select:25:Tie-dyeing:A|B|C|D|E|F|G|H}}\n{{select:26:Glue from milk:A|B|C|D|E|F|G|H}}\n<div class=\"instructions section-gap\"><b>Questions 27–30</b><br>Label the map below.<br>Write the correct letter, <b>A–G</b>, next to Questions 27–30.</div>\n<div class=\"map-ref-wrap\"><img src=\"https://i.ibb.co/cS5Vfy2T/b5f8c35f-b41f-4589-99fe-316457f488e6.png\" alt=\"Condenser diagram\"></div>\n{{select:27:Metal container:A|B|C|D|E|F|G}}\n{{select:28:Intergral strainer:A|B|C|D|E|F|G}}\n{{select:29:Drip to:A|B|C|D|E|F|G}}\n{{select:30:Pottery container:A|B|C|D|E|F|G}}"},"4":{"title":"Part 4","range":"31-40","html":"\n<div class=\"instructions\"><b>Questions 31–40</b><br>Complete the notes below.<br>Write <b>ONE WORD ONLY</b> for each answer.</div>\n<div class=\"box notes\">\n<h3 style=\"text-align:center;\">The preservation of organisms and fossils</h3>\n<h4>Three types of fossils:</h4>\n<ul>\n<li>Transitional fossils: rare, show evidence of evolutionary change</li>\n<li>{{input:31:150}} fossils: actual fossilised remains</li>\n<li>Ichno-fossils: {{input:32:150}} indirect evidence of animals, e.g. footprints or tunnels</li>\n</ul>\n<h4>How fossils are formed:</h4>\n<ul>\n<li>Organism trapped in volcanic ash: an organism is quickly buried under volcanic ash.</li>\n<li><b>Petrification</b>\n  <ul>\n    <li>Step 1: An animal is {{input:33:150}} in the mud after death.</li>\n    <li>Step 2: The mud dries and hardens over time.</li>\n    <li>Step 3: Soil rich in {{input:34:150}} replace the bones, leaving behind a stone-like fossilized shape.</li>\n  </ul>\n</li>\n</ul>\n<h4>Purchasing fossils:</h4>\n<ul>\n<li>Where to buy: Shop outside the park or from the park's {{input:35:160}}</li>\n<li>Prices: generally affordable, but big fossil is very {{input:36:160}}</li>\n</ul>\n<h4 style=\"text-align:center;\">Functions of different types of tools</h4>\n<table style=\"width:100%;border-collapse:collapse;line-height:1.4;\">\n<tr><th style=\"border:1px solid #777;padding:8px;\">Tools</th><th style=\"border:1px solid #777;padding:8px;\">Function or purpose</th></tr>\n<tr><td style=\"border:1px solid #777;padding:8px;\">A {{input:37:150}}</td><td style=\"border:1px solid #777;padding:8px;\">Record the dimensions of each fossil</td></tr>\n<tr><td style=\"border:1px solid #777;padding:8px;\">A note and pen</td><td style=\"border:1px solid #777;padding:8px;\">Record the types of {{input:38:150}}</td></tr>\n<tr><td style=\"border:1px solid #777;padding:8px;\">A camera</td><td style=\"border:1px solid #777;padding:8px;\">Record the {{input:39:150}} of each fossil</td></tr>\n<tr><td style=\"border:1px solid #777;padding:8px;\">A compass</td><td style=\"border:1px solid #777;padding:8px;\">Detect {{input:40:170}} where the fossils to locate</td></tr>\n</table>\n</div>"}};
+  const currentReadingQuestions = {"1":"\n<div class=\"instructions\"><b>Questions 1–6</b><br>Do the following statements agree with the information given in Reading Passage 1?<br>In boxes 1–6 on your answer sheet, write<br><b>TRUE</b> if the statement agrees with the information<br><b>FALSE</b> if the statement contradicts the information<br><b>NOT GIVEN</b> if there is no information on this</div>\n{{tfng:1:McGregor and Doshi suggest that having meaningful work to do improves achievement at work.}}\n{{tfng:2:The leadership of the retail company had more than one goal when they approached McGregor and Doshi.}}\n{{tfng:3:The experiment at the retail company took place in four different cities.}}\n{{tfng:4:The experiment at the retail company happened in all the company's stores.}}\n{{tfng:5:Before the experiment, district managers were responsible for the performance of customer-facing staff.}}\n{{tfng:6:Before the experiment, the way the retail company motivated its workers was unique in the industry.}}\n<div class=\"instructions section-gap\"><b>Questions 7–13</b><br>Complete the notes below.<br>Choose <b>ONE WORD ONLY</b> from the passage for each answer.<br>Write your answers in boxes 7–13 on your answer sheet.</div>\n<div class=\"box notes\">\n<h3 style=\"text-align:center;\">The four changes implemented in the experiment</h3>\n<h4>Change 1</h4>\n<ul><li>Emphasis was placed on learning at work.</li></ul>\n<h4>Change 2</h4>\n<ul>\n<li>Stores had a {{input:7:170}} on which staff could write ideas.</li>\n<li>Staff experimented with solutions but had a limited {{input:8:170}}</li>\n<li>Staff met weekly to discuss the results and brainstorm ideas.</li>\n<li>Staff avoided putting {{input:9:170}} on anyone for failures.</li>\n</ul>\n<h4>Change 3</h4>\n<ul><li>Employees were shown how things like items for sale and policies could be a {{input:10:170}} to their customers.</li></ul>\n<h4>Change 4</h4>\n<ul>\n<li>{{input:11:180}} were set up to help control the learning process.</li>\n<li>Employees were given the choice of which skills they wanted to develop.</li>\n<li>Employees were encouraged to go to {{input:12:180}} for help as well as their leaders.</li>\n<li>One successful experiment resulted in customers spending less time at the {{input:13:180}}</li>\n</ul>\n</div>","2":"\n<div class=\"instructions\"><b>Questions 14–18</b><br>Reading Passage 2 has six paragraphs, <b>A–H</b>.<br>Which paragraph contains the following information?<br>Write the correct letter, <b>A–H</b>, in boxes 14–18 on your answer sheet.</div>\n{{select:14:a description of a teaching aid used in the 18th century:A|B|C|D|E|F|G|H}}\n{{select:15:reference to a promotion arising from the misfortune of a close family member:A|B|C|D|E|F|G|H}}\n{{select:16:how a handicap may have resulted in a girl being given the opportunity to study:A|B|C|D|E|F|G|H}}\n{{select:17:mention of a restriction placed on where a woman could teach:A|B|C|D|E|F|G|H}}\n{{select:18:reference to an important academic text:A|B|C|D|E|F|G|H}}\n<div class=\"instructions section-gap\"><b>Questions 19–22</b><br>Complete the summary below.<br>Choose <b>NO MORE THAN TWO WORDS</b> from the passage for each answer.<br>Write your answers in boxes 19–22 on your answer sheet.</div>\n<div class=\"box notes\">\n<h3 style=\"text-align:center;\">Women's education in 18th-century Europe</h3>\n<p>During the 18th century, Italy was the only country in Europe to give women the chance to study at university. The most notable of the institutions which opened their doors to women was the <b>University of Bologna</b>. Although it was originally intended to teach the subject of {{input:19:180}}, many of its most famous women students worked in the field of {{input:20:180}}.</p>\n<p>Laura Bassi was the first woman teacher at the <b>University of Bologna</b>, and as well as teaching her students she also at times addressed people outside the university on the subject of {{input:21:190}}. Of all her studies, Bassi gave least importance to the subject of {{input:22:180}}.</p>\n</div>\n<div class=\"instructions section-gap\"><b>Questions 23–26</b><br>Look at the following statements (Questions 23–26) and the list of people below.<br>Match each statement with the correct person, <b>A, B, C, or D</b>.<br>Write the correct letter, <b>A, B, C, or D</b>, in boxes 23–26 on your answer sheet.</div>\n<div class=\"choice-box\"><b>List of</b><br>A &nbsp; Laura Bassi<br>B &nbsp; Anna Morandi<br>C &nbsp; Maria Gaetana Agnesi<br>D &nbsp; Maria Dalle Donne</div>\n{{select:23:She offered tuition to those who could not afford the normal fee.:A|B|C|D}}\n{{select:24:Her example helped others to obtain a right she did not have herself.:A|B|C|D}}\n{{select:25:She devoted a long period of her life to charitable work.:A|B|C|D}}\n{{select:26:She was put in charge of creating teaching materials.:A|B|C|D}}","3":"\n<div class=\"instructions\"><b>Questions 27–32</b><br>Do the following statements agree with the claims of the writer in Reading Passage 3?<br>In boxes 27–32 on your answer sheet, write<br><b>YES</b> if the statement agrees with the claims of the writer<br><b>NO</b> if the statement contradicts the claims of the writer<br><b>NOT GIVEN</b> if it is impossible to say what the writer thinks about this</div>\n{{ynng:27:Helen Thomson has followed the approach used in most modern case studies.}}\n{{ynng:28:Helen Thomson became fascinated with neuroscience after reading Oliver Sacks' popular books.}}\n{{ynng:29:Helen Thomson's writing style helps readers understand the man who believes he is a tiger.}}\n{{ynng:30:Few scientists would ask the same question that Thomson asks about colour.}}\n{{ynng:31:Thomson's aim in writing the book is to provide a technical overview of neuroscience for students.}}\n{{ynng:32:Remarkable technological developments in the last two decades have led to cures for some neurological conditions.}}\n<div class=\"instructions section-gap\"><b>Questions 33–36</b><br>Choose the correct letter, <b>A, B, C, or D</b>.<br>Write the correct letter in boxes 33–36 on your answer sheet.</div>\n{{mc:33:What is the writer doing in the third paragraph?|claiming that Thomson's book is unique|outlining how Thomson's book is organised|explaining why Thomson excluded certain material|identifying who Thomson's most interesting subject is}}\n{{mc:34:The writer refers to a car in the fifth paragraph in order to|highlight one factual error in Thomson's book.|contrast the complexity of humans and machines.|illustrate an impressive feature of Thomson's writing.|exemplify the way some brains develop in unusual ways.}}\n{{mc:35:Which of the following best summarises the writer's argument in the sixth paragraph?|Thomson corrects some common misconceptions about the brain.|No two brains are likely to be exactly the same in every respect.|Thomson recognises that further research into brains is necessary.|Ordinary people cannot be expected to fully understand the brain.}}\n{{mc:36:What impresses the writer about Thomson's book in the seventh paragraph?|her sympathy for people suffering from brain issues|her inclusion of practical advice about certain situations|her ability to describe complex problems in simple language|her humorous approach to describing some serious conditions}}\n<div class=\"instructions section-gap\"><b>Questions 36–40</b><br>Complete each sentence with the correct ending, <b>A–G</b>, below.<br>Write the correct letter, <b>A–G</b>, in boxes 36–40 on your answer sheet.</div>\n<div class=\"choice-box\">A &nbsp; is a research subject who has been described in many different publications.<br><br>B &nbsp; is thought to be the only person who has reacted to treatment in this particular way.<br><br>C &nbsp; can successfully manipulate one sense that usually functions imperfectly.<br><br>D &nbsp; has been critical of the approach taken by Helen Thomson.<br><br>E &nbsp; changed to become a nicer individual with a satisfying hobby.<br><br>F &nbsp; used a research environment that was rejected by Helen Thomson.<br><br>H &nbsp; is a successful professional whose relaxation technique might appear unconventional.<br><br>G &nbsp; is a research subject who has been described in many different publications.</div>\n{{select:37:The late neuroscientist and popular writer Oliver Sacks:A|B|C|D|E|F|G|H}}\n{{select:38:Sylvia shows that she:A|B|C|D|E|F|G|H}}\n{{select:39:The research subject named Joel:A|B|C|D|E|F|G|H}}\n{{select:40:The American construction foreman Phineus Gage:A|B|C|D|E|F|G|H}}"};
+
+  function upperMcQuestion(qnum,text,options,answersObj){
+    const selected=answersObj[qnum]||"";
+    return `<div class="mc-question"><span class="qnum">${qnum}</span> ${text}<div class="mc-opts">${options.map((opt,i)=>{const val=String.fromCharCode(65+i);return `<label><input type="radio" name="q${qnum}" value="${val}" ${selected===val?'checked':''}> ${val}) ${opt}</label>`;}).join("")}</div></div>`;
+  }
+
+  function renderCurrentTemplate(template,section){
+    const answersObj=section==="listening"?state.lAnswers:state.rAnswers;
+    let html=template;
+
+    html=html.replace(/\{\{input:(\d+):(\d+)\}\}/g,(_,q,w)=>inputBlank(Number(q),answersObj,Number(w)));
+    html=html.replace(/\{\{tfng:(\d+):(.*?)\}\}/gs,(_,q,text)=>tfngSelect(Number(q),text));
+    html=html.replace(/\{\{ynng:(\d+):(.*?)\}\}/gs,(_,q,text)=>ynngSelect(Number(q),text));
+    html=html.replace(/\{\{mc:(\d+):(.*?)\}\}/gs,(_,q,body)=>{const parts=body.split("|");return upperMcQuestion(Number(q),parts[0],parts.slice(1),answersObj);});
+    html=html.replace(/\{\{multi:([\d-]+):(.*?)\}\}/gs,(_,group,body)=>multiSelectBlock(group,"",body.split("|"),answersObj));
+    html=html.replace(/\{\{select:(\d+):([^:]+):(.*?)\}\}/gs,(_,q,prompt,body)=>{
+      const opts=body.split("|");
+      const val=answersObj[q]||"";
+      return `<div class="help-select-row"><span class="qnum">${q}</span><span style="flex:1;">${prompt}</span><select class="blank-select" data-q="${q}"><option value="">--</option>${opts.map(o=>`<option value="${o}" ${val===o?'selected':''}>${o}</option>`).join("")}</select></div>`;
+    });
+    html=html.replace(/\{\{short:(\d+):(.*?)\}\}/gs,(_,q,prompt)=>{
+      const blank=inputBlank(Number(q),answersObj,180);
+      if(prompt.includes("______")) return `<div class="help-select-row"><span class="qnum">${q}</span><span style="flex:1;line-height:1.6;">${prompt.replace("______",blank)}</span></div>`;
+      return `<div class="help-select-row"><span class="qnum">${q}</span><span style="flex:1;line-height:1.6;">${prompt}</span>${blank}</div>`;
+    });
+
+    html=html.replace(/class="instructions section-gap"/g,'class="q-instructions" style="margin-top:24px;"');
+    html=html.replace(/class="instructions"/g,'class="q-instructions"');
+    html=html.replace(/class="box notes"/g,'class="notes-block" style="border:1px solid #777;padding:16px 18px;"');
+    html=html.replace(/class="choice-box"/g,'class="notes-block" style="border:1px solid #777;padding:16px 18px;line-height:1.8;"');
+    html=html.replace(/class="flow"/g,'class="notes-block" style="border:1px solid #777;padding:16px 18px;line-height:2.1;"');
+    return html;
+  }
+  function renderListeningPart1(){ return `${partBanner("Part 1","1–10")}${renderCurrentTemplate(currentListeningParts["1"].html,"listening")}`; }
+  function renderListeningPart2(){ return `${partBanner("Part 2","11–20")}${renderCurrentTemplate(currentListeningParts["2"].html,"listening")}`; }
+  function renderListeningPart3(){ return `${partBanner("Part 3","21–30")}${renderCurrentTemplate(currentListeningParts["3"].html,"listening")}`; }
+  function renderListeningPart4(){ return `${partBanner("Part 4","31–40")}${renderCurrentTemplate(currentListeningParts["4"].html,"listening")}`; }
+
+  const listeningRenderers={1:renderListeningPart1,2:renderListeningPart2,3:renderListeningPart3,4:renderListeningPart4};
+  const listeningRanges={1:[1,10],2:[11,20],3:[21,30],4:[31,40]};
+
+  function transcriptHtml(part){
+    const safe = String(LISTENING_TRANSCRIPTS[part] || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+    return `<aside class="transcript-panel"><div class="transcript-title">Transcript - Part ${part}</div><div class="transcript-text">${safe}</div></aside>`;
+  }
+  function renderListeningStage(part){
+    state.lCurrentPart=part;
+    if(state.reviewMode){
+      $("content-wrap").innerHTML=`<div class="content" id="content"></div>${transcriptHtml(part)}`;
+    }else{
+      $("content-wrap").innerHTML=`<div class="content" id="content"></div>`;
+    }
+    $("content").innerHTML=listeningRenderers[part]();
+    if(state.reviewMode){
+      applyReviewFeedback("listening","content",listeningRanges[part]);
+    }else{
+      attachListeningListeners();
+    }
+    $("content").scrollTop=0;
+    $("nav-arrows").classList.add("show");
+    $("prev-btn").disabled=(part===1);
+    $("next-btn").disabled=false;
+    $("prev-btn").onclick=()=>{if(state.lCurrentPart>1)renderListeningStage(state.lCurrentPart-1);};
+    $("next-btn").onclick=()=>{
+      if(state.lCurrentPart<4)renderListeningStage(state.lCurrentPart+1);
+      else if(state.reviewMode)openReviewStage("reading");
+      else handleSubmitClick();
+    };
+    renderBottomBarListening();
+  }
+  function attachListeningListeners(){
+    document.querySelectorAll("#content input.blank").forEach(inp=>inp.addEventListener("input",e=>{state.lAnswers[e.target.dataset.q]=e.target.value;renderBottomBarListening();}));
+    document.querySelectorAll("#content select").forEach(sel=>sel.addEventListener("change",e=>{state.lAnswers[e.target.dataset.q]=e.target.value;renderBottomBarListening();}));
+    document.querySelectorAll("#content input[type=radio]").forEach(r=>r.addEventListener("change",e=>{state.lAnswers[e.target.name.replace("q","")]=e.target.value;renderBottomBarListening();}));
+    document.querySelectorAll("#content input[type=checkbox][data-multi-group]").forEach(box=>{
+      box.addEventListener("change",e=>{
+        const group=e.target.dataset.multiGroup, qnums=parseQuestionRange(group);
+        let checked=[...document.querySelectorAll(`#content input[data-multi-group="${group}"]:checked`)];
+        if(checked.length>qnums.length){e.target.checked=false;checked=[...document.querySelectorAll(`#content input[data-multi-group="${group}"]:checked`)];}
+        const values=checked.map(el=>el.value);qnums.forEach((q,i)=>{if(values[i])state.lAnswers[q]=values[i];else delete state.lAnswers[q];});renderBottomBarListening();
+      });
+    });
+    attachDragDrop($("content"),state.lAnswers,renderBottomBarListening);
+    $("content").addEventListener("mouseup",handleTextSelection);
+  }
+
+  // ================= READING RENDER =================
+  function renderPassage(p){
+    return `<div class="passage-title">${p.title}</div><div class="passage-sub">${p.sub}</div>${p.paras.map(([letter,text])=>`<div class="passage-para"><span class="para-letter">${letter||""}</span><span class="para-text">${text}</span></div>`).join("")}`;
+  }
+  function rInputBlank(qnum,width){return inputBlank(qnum,state.rAnswers,width);}
+  function paraSelect(qnum,letters){const val=state.rAnswers[qnum]||"";return `<select class="blank-select" data-q="${qnum}"><option value="">--</option>${letters.map(l=>`<option value="${l}" ${val===l?'selected':''}>${l}</option>`).join("")}</select>`;}
+  function tfngSelect(qnum,text){const val=state.rAnswers[qnum]||"",opts=["TRUE","FALSE","NOT GIVEN"];return `<div class="tfng-row"><span class="qnum" style="margin-right:0;">${qnum}</span><span class="qtext">${text}</span><select data-q="${qnum}"><option value="">--</option>${opts.map(o=>`<option value="${o}" ${val===o?'selected':''}>${o}</option>`).join("")}</select></div>`;}
+  function ynngSelect(qnum,text){const val=state.rAnswers[qnum]||"",opts=["YES","NO","NOT GIVEN"];return `<div class="tfng-row"><span class="qnum" style="margin-right:0;">${qnum}</span><span class="qtext">${text}</span><select data-q="${qnum}"><option value="">--</option>${opts.map(o=>`<option value="${o}" ${val===o?'selected':''}>${o}</option>`).join("")}</select></div>`;}
+  function rMcQuestion(qnum,text,options){return mcQuestion(qnum,text,options,state.rAnswers);}
+  function choiceSelect(qnum,options){const val=state.rAnswers[qnum]||"";return `<select class="blank-select" data-q="${qnum}"><option value="">--</option>${options.map(o=>`<option value="${o}" ${val===o?'selected':''}>${o}</option>`).join("")}</select>`;}
+  function choiceRow(qnum,text,options){return `<div class="help-select-row"><span class="qnum">${qnum}</span><span style="flex:1;">${text}</span>${choiceSelect(qnum,options)}</div>`;}
+  function labeledChoiceSelect(qnum,options){const val=state.rAnswers[qnum]||"";return `<select class="blank-select" data-q="${qnum}" style="width:280px;"><option value="">-- Select --</option>${options.map(o=>`<option value="${o.value}" ${val===o.value?'selected':''}>${o.value} — ${o.label}</option>`).join("")}</select>`;}
+  function labeledChoiceRow(qnum,text,options){return `<div class="help-select-row" style="align-items:flex-start;"><span class="qnum">${qnum}</span><span style="flex:1;line-height:1.5;padding-top:5px;">${text}</span>${labeledChoiceSelect(qnum,options)}</div>`;}
+
+  function renderReadingQ1(){ return `${partBanner("Reading Passage 1","1–13")}${renderCurrentTemplate(currentReadingQuestions["1"],"reading")}`; }
+  function renderReadingQ2(){ return `${partBanner("Reading Passage 2","14–26")}${renderCurrentTemplate(currentReadingQuestions["2"],"reading")}`; }
+  function renderReadingQ3(){ return `${partBanner("Reading Passage 3","27–40")}${renderCurrentTemplate(currentReadingQuestions["3"],"reading")}`; }
+
+  const readingData={1:{passage:passage1,renderQ:renderReadingQ1,range:[1,13]},2:{passage:passage2,renderQ:renderReadingQ2,range:[14,26]},3:{passage:passage3,renderQ:renderReadingQ3,range:[27,40]}};
+  function renderReadingStage(part){
+    state.rCurrentPart=part;
+    $("content-wrap").innerHTML=`<div class="left-pane" id="left-pane"></div><div class="pane-resizer" id="pane-resizer" title="Drag to resize"></div><div class="right-pane" id="right-pane"></div>`;
+    $("left-pane").innerHTML=renderPassage(readingData[part].passage);
+    $("right-pane").innerHTML=readingData[part].renderQ();
+    enablePaneResizer();
+    if(state.reviewMode) applyReviewFeedback("reading","right-pane",readingData[part].range); else attachReadingListeners();
+    $("left-pane").scrollTop=0;$("right-pane").scrollTop=0;
+    $("nav-arrows").classList.remove("show");renderBottomBarReading();
+  }
+  function attachReadingListeners(){
+    document.querySelectorAll("#right-pane input.blank").forEach(inp=>inp.addEventListener("input",e=>{state.rAnswers[e.target.dataset.q]=e.target.value;renderBottomBarReading();}));
+    document.querySelectorAll("#right-pane select").forEach(sel=>sel.addEventListener("change",e=>{state.rAnswers[e.target.dataset.q]=e.target.value;renderBottomBarReading();}));
+    document.querySelectorAll("#right-pane input[type=radio]").forEach(r=>r.addEventListener("change",e=>{state.rAnswers[e.target.name.replace("q","")]=e.target.value;renderBottomBarReading();}));
+    document.querySelectorAll("#right-pane input[type=checkbox][data-multi-group]").forEach(box=>{
+      box.addEventListener("change",e=>{const group=e.target.dataset.multiGroup,qnums=parseQuestionRange(group);let checked=[...document.querySelectorAll(`#right-pane input[data-multi-group="${group}"]:checked`)];if(checked.length>qnums.length){e.target.checked=false;checked=[...document.querySelectorAll(`#right-pane input[data-multi-group="${group}"]:checked`)];}const values=checked.map(el=>el.value);qnums.forEach((q,i)=>{if(values[i])state.rAnswers[q]=values[i];else delete state.rAnswers[q];});renderBottomBarReading();});
+    });
+    $("right-pane").addEventListener("mouseup",handleTextSelection);$("left-pane").addEventListener("mouseup",handleTextSelection);
+  }
+
+  // ================= PANE RESIZER =================
+  function enablePaneResizer(){
+    const wrap = $("content-wrap"), left = $("left-pane"), right = $("right-pane"), resizer = $("pane-resizer");
+    if (!wrap || !left || !right || !resizer) return;
+    let dragging = false;
+    const setPct = (clientX) => {
+      const rect = wrap.getBoundingClientRect();
+      let pct = ((clientX - rect.left) / rect.width) * 100;
+      pct = Math.max(25, Math.min(75, pct));
+      left.style.flex = `0 0 ${pct}%`;
+      right.style.flex = `1 1 ${100-pct}%`;
+    };
+    resizer.addEventListener("mousedown", (e) => { dragging = true; wrap.classList.add("resizable"); resizer.classList.add("dragging"); e.preventDefault(); });
+    window.addEventListener("mousemove", (e) => { if (dragging) setPct(e.clientX); });
+    window.addEventListener("mouseup", () => { if (dragging){ dragging = false; wrap.classList.remove("resizable"); resizer.classList.remove("dragging"); } });
+    resizer.addEventListener("touchstart", (e) => { dragging = true; wrap.classList.add("resizable"); resizer.classList.add("dragging"); e.preventDefault(); }, {passive:false});
+    window.addEventListener("touchmove", (e) => { if (dragging && e.touches[0]) setPct(e.touches[0].clientX); }, {passive:false});
+    window.addEventListener("touchend", () => { if (dragging){ dragging = false; wrap.classList.remove("resizable"); resizer.classList.remove("dragging"); } });
+  }
+
+  // ================= WRITING RENDER =================
+  function wordCount(text){ const t=(text||"").trim(); return t? t.split(/\s+/).length : 0; }
+  function renderWritingTask1(){
+    return `
+      ${partBanner("Writing Task 1","")}
+      <div class="task-title">WRITING TASK 1</div>
+      <div class="task-text">You should spend 20 minutes on this task</div>
+      <div class="task-text"><b><i>The charts below give information about the purposes of travel for passengers using four different UK airports in 2016.</i></b></div>
+      <div class="task-text"><b><i>Summarise the information by selecting and reporting the main features, and make comparisons where relevant.</i></b></div>
+      <div class="task-text">Write at least 150 words.</div>
+      <div class="task-img-wrap"><img src="${TASK1_IMG}" alt="Purposes of travel for passengers at four UK airports in 2016"></div>
+    `;
+  }
+  function renderWritingTask2(){
+    return `
+      ${partBanner("Writing Task 2","")}
+      <div class="task-title">WRITING TASK 2</div>
+      <div class="task-text">You should spend 40 minutes on this task</div>
+      <div class="task-text"><b><i>The population of the world is growing so the demand for food is rising. Using land to grow vegetables is more efficient and better for the environment than using it for animals to produce meat.</i></b></div>
+      <div class="task-text"><b><i>To what extent do you agree it is better to use farmland to grow vegetables?</i></b></div>
+      <div class="task-text">Give reasons for your answer and include any relevant examples from your own knowledge or experience.</div>
+      <div class="task-text">Write at least 250 words.</div>
+    `;
+  }
+  function renderWritingAnswerPane(taskNum){
+    const minWords = taskNum===1?150:250;
+    const val = state.wAnswers[taskNum] || "";
+    return `
+      <div class="answer-label">Your answer — Task ${taskNum}</div>
+      <textarea class="answer-box" id="answer-box-${taskNum}" placeholder="Type your response here...">${val}</textarea>
+      <div class="word-count-row"><span>Recommended minimum: <b>${minWords} words</b></span><span>Word count: <span class="wc-num" id="wc-${taskNum}">0</span></span></div>
+    `;
+  }
+  function renderWritingStage(task){
+    state.wCurrentTask = task;
+    $("content-wrap").innerHTML = `<div class="left-pane" id="left-pane"></div><div class="pane-resizer" id="pane-resizer" title="Drag to resize"></div><div class="right-pane" id="right-pane"></div>`;
+    $("left-pane").innerHTML = task===1 ? renderWritingTask1() : renderWritingTask2();
+    $("right-pane").innerHTML = (state.reviewMode?`<div class="review-saved-note">Your saved Writing response is shown below.</div>`:"") + renderWritingAnswerPane(task);
+    enablePaneResizer();
+    if(state.reviewMode){
+      const box=$("answer-box-"+task); box.disabled=true; updateWordCount(task);
+    }else attachWritingListeners(task);
+    $("left-pane").scrollTop = 0; $("right-pane").scrollTop = 0;
+    $("nav-arrows").classList.remove("show");
+    renderBottomBarWriting();
+  }
+  function attachWritingListeners(task){
+    const box = $("answer-box-" + task);
+    updateWordCount(task);
+    box.addEventListener("input", (e) => { state.wAnswers[task] = e.target.value; updateWordCount(task); renderBottomBarWriting(); });
+    $("left-pane").addEventListener("mouseup", handleTextSelection);
+  }
+  function updateWordCount(task){
+    const box = $("answer-box-" + task);
+    const wc = wordCount(box.value);
+    const el = $("wc-" + task);
+    el.textContent = wc;
+    const minWords = task===1?150:250;
+    el.classList.remove("ok","low"); el.classList.add(wc>=minWords?"ok":"low");
+  }
+
+  // ================= NOTE / HIGHLIGHT (shared) =================
+  let activeSelectionMenu = null;
+  function removeSelectionMenu(){ if (activeSelectionMenu){ activeSelectionMenu.remove(); activeSelectionMenu = null; } }
+  function handleTextSelection(e){
+    removeSelectionMenu();
+    const clickedMark = e && e.target && e.target.closest ? e.target.closest("mark.hl") : null;
+    if (clickedMark) {
+      const rect = clickedMark.getBoundingClientRect();
+      const menu = document.createElement("div");
+      menu.className = "selection-menu";
+      menu.style.left = (rect.left + window.scrollX) + "px";
+      menu.style.top = (rect.bottom + window.scrollY + 4) + "px";
+      menu.innerHTML = `<button data-action="clear-highlight">✕<span>Clear</span></button>`;
+      document.body.appendChild(menu);
+      activeSelectionMenu = menu;
+      menu.querySelector('[data-action="clear-highlight"]').addEventListener("click", () => {
+        const parent = clickedMark.parentNode;
+        while (clickedMark.firstChild) parent.insertBefore(clickedMark.firstChild, clickedMark);
+        parent.removeChild(clickedMark);
+        parent.normalize();
+        removeSelectionMenu();
+        window.getSelection()?.removeAllRanges();
+      });
+      return;
+    }
+    const sel = window.getSelection();
+    if (!sel || sel.isCollapsed || sel.toString().trim().length === 0) return;
+    if (!$("content-wrap").contains(sel.anchorNode)) return;
+    const range = sel.getRangeAt(0);
+    const rect = range.getBoundingClientRect();
+    const menu = document.createElement("div");
+    menu.className = "selection-menu";
+    menu.style.left = (rect.left + window.scrollX) + "px";
+    menu.style.top = (rect.bottom + window.scrollY + 4) + "px";
+    menu.innerHTML = `<button data-action="note">📝<span>Note</span></button><button data-action="highlight">🖊<span>Highlight</span></button>`;
+    document.body.appendChild(menu);
+    activeSelectionMenu = menu;
+    const selectedText = sel.toString();
+    menu.querySelector('[data-action="highlight"]').addEventListener("click", () => {
+      try { const mark = document.createElement("mark"); mark.className = "hl"; range.surroundContents(mark); } catch(err){}
+      removeSelectionMenu();
+    });
+    menu.querySelector('[data-action="note"]').addEventListener("click", () => {
+      state.notes.push(selectedText); renderNotesPanel(); show($("notes-panel")); removeSelectionMenu();
+    });
+  }
+  document.addEventListener("mousedown", (e) => { if (activeSelectionMenu && !activeSelectionMenu.contains(e.target)) removeSelectionMenu(); });
+  function renderNotesPanel(){
+    const list = $("notes-list");
+    if (state.notes.length === 0){ list.innerHTML = `<div class="notes-panel-empty">Your private notes will show here<br><br>Select text to highlight or create a note.</div>`; return; }
+    list.innerHTML = state.notes.map(n => `<div class="note-entry"><div class="quoted">"${n}"</div></div>`).join("");
+  }
+  renderNotesPanel();
+  $("notes-toggle-btn").addEventListener("click", () => { $("notes-panel").classList.toggle("open"); });
+
+
+  // ================= IN-PAGE REVIEW =================
+  function feedbackHtml(section,q){
+    const answersObj=section==="listening"?state.lAnswers:state.rAnswers;
+    const key=section==="listening"?listeningAnswerKey:readingAnswerKey;
+    const ok=isAnswerCorrect(answersObj,key,section,q);
+    const correct=displayCorrectAnswer(key,section,q);
+    return ok
+      ? `<span class="review-feedback correct">✓ Correct</span>`
+      : `<span class="review-feedback wrong">✕ <span class="review-correct-answer">Correct answer: ${correct}</span></span>`;
+  }
+  function applyReviewFeedback(section,rootId,range){
+    const root=$(rootId); if(!root)return;
+    root.querySelectorAll("input,select,textarea").forEach(el=>{el.disabled=true;if(el.matches("input.blank")&&!el.value)el.placeholder="No answer";});
+    const [start,end]=range;
+    for(let q=start;q<=end;q++){
+      const answersObj=section==="listening"?state.lAnswers:state.rAnswers;
+      const key=section==="listening"?listeningAnswerKey:readingAnswerKey;
+      const ok=isAnswerCorrect(answersObj,key,section,q);
+      let anchor=root.querySelector(`[data-q="${q}"]`);
+      if(anchor){
+        anchor.classList.add(ok?"review-correct-control":"review-wrong-control");
+        anchor.insertAdjacentHTML("afterend",feedbackHtml(section,q));
+        continue;
+      }
+      const radio=root.querySelector(`input[name="q${q}"]`);
+      if(radio){
+        const block=radio.closest(".mc-question")||radio.parentElement;
+        block.insertAdjacentHTML("beforeend",`<div>${feedbackHtml(section,q)}</div>`);
+        continue;
+      }
+      const multi=[...root.querySelectorAll("[data-multi-block]")].find(el=>parseQuestionRange(el.dataset.multiBlock).includes(q));
+      if(multi) multi.insertAdjacentHTML("beforeend",`<div class="review-multi-feedback">Q${q}: ${feedbackHtml(section,q)}</div>`);
+    }
+  }
+  function reviewTabsHtml(active){
+    return `<div class="review-stage-tabs">
+      <button class="review-tab ${active==="listening"?"active":""}" data-review-stage="listening">Listening</button>
+      <button class="review-tab ${active==="reading"?"active":""}" data-review-stage="reading">Reading</button>
+      <button class="review-tab ${active==="writing"?"active":""}" data-review-stage="writing">Writing</button>
+    </div>`;
+  }
+  function bindReviewTabs(){
+    document.querySelectorAll("#bottombar [data-review-stage]").forEach(btn=>btn.addEventListener("click",()=>openReviewStage(btn.dataset.reviewStage)));
+    const back=$("review-report-btn"); if(back)back.addEventListener("click",returnToReport);
+  }
+  function openReviewStage(stage){
+    state.reviewMode=true; state.stage=stage; state.blurAutoSubmitEnabled=false; state.autoHandled=false;
+    clearInterval(state.rTimerInterval); clearInterval(state.wTimerInterval);
+    try{audioEl.pause();}catch(e){}
+    hide($("audio-gate-overlay")); document.body.classList.add("review-mode");
+    refreshTopbarForStage();
+    if(stage==="listening")renderListeningStage(1);
+    else if(stage==="reading")renderReadingStage(1);
+    else renderWritingStage(1);
+  }
+  function returnToReport(){
+    state.reviewMode=false; document.body.classList.remove("review-mode");
+    hide($("screen-test")); buildFinalReport(); show($("screen-results"));
+  }
+  // ================= BOTTOM BARS =================
+  function renderBottomBarListening(){
+    if(state.reviewMode){
+      let html=reviewTabsHtml("listening")+`<div class="part-nav-group">`;
+      for(let p=1;p<=4;p++)html+=`<button class="review-part-btn ${p===state.lCurrentPart?"active":""}" data-partjump="${p}">Part ${p}</button>`;
+      html+=`</div><button class="review-report-btn" id="review-report-btn">Back to Report</button>`;
+      $("bottombar").innerHTML=html;
+      document.querySelectorAll("#bottombar [data-partjump]").forEach(el=>el.addEventListener("click",()=>renderListeningStage(parseInt(el.dataset.partjump))));
+      bindReviewTabs(); return;
+    }
+    let html = "";
+    for (let p=1;p<=4;p++){
+      const [start,end] = listeningRanges[p];
+      if (p === state.lCurrentPart){
+        html += `<div class="part-nav-group"><span class="part-label active-part">Part ${p}</span>`;
+        for (let q=start;q<=end;q++){
+          const answered = state.lAnswers[q] && String(state.lAnswers[q]).trim()!=="";
+          html += `<button class="qnum-btn ${answered?'answered':''}" data-jump="${q}" data-jumppart="${p}">${q}</button>`;
+        }
+        html += `</div>`;
+      } else {
+        let c=0; for (let i=start;i<=end;i++){ if (state.lAnswers[i] && String(state.lAnswers[i]).trim()!=="") c++; }
+        html += `<div class="part-nav-group"><span class="part-label" data-partjump="${p}">Part ${p}</span><span class="part-count">${c} of ${end-start+1}</span></div>`;
+      }
+    }
+    html += `<button class="submit-check" id="submit-check-btn">✔</button>`;
+    $("bottombar").innerHTML = html;
+    document.querySelectorAll("#bottombar [data-partjump]").forEach(el => el.addEventListener("click", () => renderListeningStage(parseInt(el.dataset.partjump))));
+    $("submit-check-btn").addEventListener("click", handleSubmitClick);
+  }
+  function renderBottomBarReading(){
+    if(state.reviewMode){
+      let html=reviewTabsHtml("reading")+`<div class="part-nav-group">`;
+      for(let p=1;p<=3;p++)html+=`<button class="review-part-btn ${p===state.rCurrentPart?"active":""}" data-partjump="${p}">Passage ${p}</button>`;
+      html+=`</div><button class="review-report-btn" id="review-report-btn">Back to Report</button>`;
+      $("bottombar").innerHTML=html;
+      document.querySelectorAll("#bottombar [data-partjump]").forEach(el=>el.addEventListener("click",()=>renderReadingStage(parseInt(el.dataset.partjump))));
+      bindReviewTabs(); return;
+    }
+    let html = "";
+    for (let p=1;p<=3;p++){
+      const [start,end] = readingData[p].range;
+      if (p === state.rCurrentPart){
+        html += `<div class="part-nav-group"><span class="part-label active-part">Passage ${p}</span>`;
+        for (let q=start;q<=end;q++){
+          const answered = state.rAnswers[q] && String(state.rAnswers[q]).trim()!=="";
+          html += `<button class="qnum-btn ${answered?'answered':''}">${q}</button>`;
+        }
+        html += `</div>`;
+      } else {
+        let c=0; for (let i=start;i<=end;i++){ if (state.rAnswers[i] && String(state.rAnswers[i]).trim()!=="") c++; }
+        html += `<div class="part-nav-group"><span class="part-label" data-partjump="${p}">Passage ${p}</span><span class="part-count">${c} of ${end-start+1}</span></div>`;
+      }
+    }
+    html += `<button class="submit-check" id="submit-check-btn">✔</button>`;
+    $("bottombar").innerHTML = html;
+    document.querySelectorAll("#bottombar [data-partjump]").forEach(el => el.addEventListener("click", () => renderReadingStage(parseInt(el.dataset.partjump))));
+    $("submit-check-btn").addEventListener("click", handleSubmitClick);
+  }
+  function renderBottomBarWriting(){
+    if(state.reviewMode){
+      let html=reviewTabsHtml("writing")+`<div class="part-nav-group">`;
+      for(let t=1;t<=2;t++)html+=`<button class="review-part-btn ${t===state.wCurrentTask?"active":""}" data-jump="${t}">Task ${t}</button>`;
+      html+=`</div><button class="review-report-btn" id="review-report-btn">Back to Report</button>`;
+      $("bottombar").innerHTML=html;
+      document.querySelectorAll("#bottombar [data-jump]").forEach(el=>el.addEventListener("click",()=>renderWritingStage(parseInt(el.dataset.jump))));
+      bindReviewTabs(); return;
+    }
+    let html = "";
+    for (let t=1;t<=2;t++){
+      const wc = wordCount(state.wAnswers[t]);
+      html += `<div class="part-nav-group"><span class="part-label ${t===state.wCurrentTask?'active-part':''}" data-jump="${t}">Task ${t}</span><span class="part-count">${wc} words</span></div>`;
+    }
+    html += `<button class="submit-check" id="submit-check-btn">✔</button>`;
+    $("bottombar").innerHTML = html;
+    document.querySelectorAll("#bottombar [data-jump]").forEach(el => el.addEventListener("click", () => renderWritingStage(parseInt(el.dataset.jump))));
+    $("submit-check-btn").addEventListener("click", handleSubmitClick);
+  }
+
+  // ================= TOP BAR STATUS =================
+  function refreshTopbarForStage(){
+    if(state.reviewMode){
+      $("stage-label").textContent = "Review - " + state.stage.charAt(0).toUpperCase()+state.stage.slice(1);
+      $("status-line").textContent = "Answers are locked";
+      $("status-line").classList.remove("low");
+      return;
+    }
+    if (state.stage === "listening"){
+      $("stage-label").textContent = "Listening";
+      $("status-line").textContent = state.audioStarted ? "🔊 Audio is Playing" : "";
+      $("status-line").classList.remove("low");
+    } else if (state.stage === "reading"){
+      $("stage-label").textContent = "Reading";
+      updateReadingTimerDisplay();
+    } else if (state.stage === "writing"){
+      $("stage-label").textContent = "Writing";
+      updateWritingTimerDisplay();
+    }
+  }
+
+  // ================= PASSWORD / ID =================
+  $("pwd-submit").addEventListener("click", () => {
+    const val = $("pwd-input").value.trim();
+    if (val === REQUIRED_PASSWORD){ hide($("screen-password")); show($("screen-id")); $("id-input").focus(); }
+    else { $("pwd-error").textContent = "Incorrect password. Please try again."; }
+  });
+  $("pwd-input").addEventListener("keydown", (e) => { if (e.key==="Enter") $("pwd-submit").click(); });
+
+  $("id-submit").addEventListener("click", () => {
+    const val = $("id-input").value.trim();
+    if (!val){ $("id-error").textContent = "Please enter your Test Taker ID."; return; }
+    state.takerId = val;
+    $("taker-id-display").textContent = val;
+    $("taker-id-display-t").textContent = val;
+    $("results-taker-id").textContent = val;
+    hide($("screen-id")); show($("screen-test"));
+    startListeningStage();
+    enterFullscreen();
+  });
+  $("id-input").addEventListener("keydown", (e) => { if (e.key==="Enter") $("id-submit").click(); });
+
+  function enterFullscreen(){
+    const el = document.documentElement;
+    const req = el.requestFullscreen || el.webkitRequestFullscreen || el.msRequestFullscreen;
+    if (req) { try { req.call(el); } catch(e){} }
+  }
+
+  // ================= STAGE STARTERS =================
+  function startListeningStage(){
+    state.stage = "listening";
+    state.blurAutoSubmitEnabled = true;
+    state.autoHandled = false;
+    refreshTopbarForStage();
+    renderListeningStage(1);
+    startListeningAudio(true);
+  }
+  function startReadingStage(){
+    state.stage = "reading";
+    state.blurAutoSubmitEnabled = false; // reading: no auto-submit on leaving window
+    state.autoHandled = false;
+    refreshTopbarForStage();
+    renderReadingStage(1);
+    startReadingTimer();
+  }
+  function startWritingStage(){
+    state.stage = "writing";
+    state.blurAutoSubmitEnabled = true;
+    state.autoHandled = false;
+    refreshTopbarForStage();
+    renderWritingStage(1);
+    startWritingTimer();
+  }
+
+  // ================= AUDIO GATE (Listening) =================
+  const audioEl = $("test-audio");
+  function startListeningAudio(autoAttempt=false){
+    const btn = $("play-audio-btn");
+    if (btn){ btn.disabled = false; btn.textContent = "▶ Play"; }
+    try { audioEl.currentTime = 0; } catch(e){}
+    const proceed = () => { hide($("audio-gate-overlay")); state.audioStarted = true; refreshTopbarForStage(); };
+    const fallback = () => { if (autoAttempt){ show($("audio-gate-overlay")); } else { proceed(); } };
+    const p = audioEl.play();
+    if (p && p.then) { p.then(proceed).catch(fallback); } else { proceed(); }
+  }
+  $("play-audio-btn").addEventListener("click", (e) => {
+    const btn = e.currentTarget;
+    btn.disabled = true; btn.textContent = "Loading…";
+    startListeningAudio(false);
+  });
+  audioEl.addEventListener("play", () => { if (state.stage==="listening"){ $("status-line").textContent = "🔊 Audio is Playing"; } });
+  audioEl.addEventListener("pause", () => { if (state.stage==="listening" && state.audioStarted && !audioEl.ended){ $("status-line").textContent = "⏸ Audio paused"; } });
+  audioEl.addEventListener("ended", () => { if (state.stage==="listening"){ $("status-line").textContent = "Audio finished"; } });
+
+  // ================= TIMERS (Reading & Writing) =================
+  function startReadingTimer(){
+    clearInterval(state.rTimerInterval);
+    updateReadingTimerDisplay();
+    state.rTimerInterval = setInterval(() => {
+      state.rTimeLeft--; updateReadingTimerDisplay();
+      if (state.rTimeLeft <= 0){ clearInterval(state.rTimerInterval); finishReading(); }
+    }, 1000);
+  }
+  function updateReadingTimerDisplay(){
+    const m = Math.floor(state.rTimeLeft/60), s = state.rTimeLeft%60;
+    $("status-line").textContent = String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");
+    $("status-line").classList.toggle("low", state.rTimeLeft<=300);
+  }
+  function startWritingTimer(){
+    clearInterval(state.wTimerInterval);
+    updateWritingTimerDisplay();
+    state.wTimerInterval = setInterval(() => {
+      state.wTimeLeft--; updateWritingTimerDisplay();
+      if (state.wTimeLeft <= 0){ clearInterval(state.wTimerInterval); finishWriting(); }
+    }, 1000);
+  }
+  function updateWritingTimerDisplay(){
+    const m = Math.floor(state.wTimeLeft/60), s = state.wTimeLeft%60;
+    $("status-line").textContent = String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");
+    $("status-line").classList.toggle("low", state.wTimeLeft<=300);
+  }
+
+  // ================= SUBMIT DISPATCH =================
+  function handleSubmitClick(){
+    if(state.reviewMode){returnToReport();return;}
+    if (state.stage === "listening") finishListening();
+    else if (state.stage === "reading") finishReading();
+    else if (state.stage === "writing") finishWriting();
+  }
+
+  function finishListening(){
+    hide($("screen-test")); show($("screen-transition"));
+    $("transition-title").textContent = "Listening section complete";
+    $("transition-msg").textContent = "Your Listening answers have been saved. Click Next to begin the Reading test.";
+    $("transition-next-btn").onclick = () => { hide($("screen-transition")); show($("screen-test")); startReadingStage(); };
+    $("transition-back-btn").onclick = () => { hide($("screen-transition")); show($("screen-test")); refreshTopbarForStage(); };
+  }
+  function finishReading(){
+    clearInterval(state.rTimerInterval);
+    hide($("screen-test")); show($("screen-transition"));
+    $("transition-title").textContent = "Reading section complete";
+    $("transition-msg").textContent = "Your Reading answers have been saved. Click Next to begin the Writing test.";
+    $("transition-next-btn").onclick = () => { hide($("screen-transition")); show($("screen-test")); startWritingStage(); };
+    $("transition-back-btn").onclick = () => { hide($("screen-transition")); show($("screen-test")); refreshTopbarForStage(); startReadingTimer(); };
+  }
+  function finishWriting(){
+    clearInterval(state.wTimerInterval);
+    hide($("screen-test")); hide($("screen-transition"));
+    buildFinalReport();
+    show($("screen-results"));
+  }
+
+  // ================= AUTO-SUBMIT ON LEAVING WINDOW (Listening & Writing only) =================
+  function autoSubmitIfActive(){
+    if (state.blurAutoSubmitEnabled && !state.autoHandled && !$("screen-test").classList.contains("hidden")){
+      state.autoHandled = true;
+      handleSubmitClick();
+    }
+  }
+  window.addEventListener("blur", autoSubmitIfActive);
+  document.addEventListener("visibilitychange", () => { if (document.hidden) autoSubmitIfActive(); });
+
+  // ================= HAMBURGER MENU =================
+  $("hamburger-btn").addEventListener("click", () => { $("menu-overlay").classList.add("open"); showMenuRoot(); });
+  $("menu-close-btn").addEventListener("click", () => $("menu-overlay").classList.remove("open"));
+  $("menu-back-btn").addEventListener("click", () => showMenuRoot());
+  function showMenuRoot(){
+    $("menu-header-title").textContent = "Options";
+    $("menu-back-btn").classList.remove("show");
+    $("menu-root-view").classList.remove("hidden");
+    $("menu-contrast-view").classList.add("hidden");
+    $("menu-textsize-view").classList.add("hidden");
+  }
+  $("menu-submit-btn").addEventListener("click", () => { $("menu-overlay").classList.remove("open"); handleSubmitClick(); });
+  $("menu-contrast-btn").addEventListener("click", () => {
+    $("menu-header-title").textContent = "Contrast"; $("menu-back-btn").classList.add("show");
+    $("menu-root-view").classList.add("hidden"); $("menu-contrast-view").classList.remove("hidden");
+  });
+  $("menu-textsize-btn").addEventListener("click", () => {
+    $("menu-header-title").textContent = "Text size"; $("menu-back-btn").classList.add("show");
+    $("menu-root-view").classList.add("hidden"); $("menu-textsize-view").classList.remove("hidden");
+  });
+  document.querySelectorAll('[data-contrast]').forEach(row => {
+    row.addEventListener("click", () => {
+      state.contrast = row.dataset.contrast;
+      document.body.classList.remove("contrast-wb","contrast-yb");
+      if (state.contrast==="wb") document.body.classList.add("contrast-wb");
+      if (state.contrast==="yb") document.body.classList.add("contrast-yb");
+      document.querySelectorAll('[data-contrast] .check').forEach(c=>c.textContent="");
+      row.querySelector(".check").textContent="✔";
+    });
+  });
+  document.querySelectorAll('[data-textsize]').forEach(row => {
+    row.addEventListener("click", () => {
+      state.textsize = row.dataset.textsize;
+      $("app").classList.remove("textsize-regular","textsize-large","textsize-extralarge");
+      $("app").classList.add("textsize-"+state.textsize);
+      document.querySelectorAll('[data-textsize] .check').forEach(c=>c.textContent="");
+      row.querySelector(".check").textContent="✔";
+    });
+  });
+  $("app").classList.add("textsize-regular");
+
+  // ================= FINAL REPORT =================
+  function normalize(str){
+    let s = String(str ?? "").trim().toLowerCase().replace(/[£$]/g,"").replace(/\s+/g," ");
+    s = s.replace(/^the\s+/,"");
+    if (/^-?\d+(?:\.\d+)?$/.test(s)) return String(Number(s));
+    return s;
+  }
+  function answerVariants(correct){
+    const values = Array.isArray(correct) ? correct : [correct];
+    return values.map(normalize);
+  }
+  function formatCorrectAnswer(correct){
+    return Array.isArray(correct) ? String(correct[0]) : String(correct);
+  }
+  const listeningMultiGroups = [];
+  const readingMultiGroups = [];
+  function multiGroupFor(section,q){
+    const groups=section==="listening"?listeningMultiGroups:(section==="reading"?readingMultiGroups:[]);
+    return groups.find(group=>group.includes(q));
+  }
+  function isAnswerCorrect(answersObj,key,section,q){
+    const group=multiGroupFor(section,q);
+    if(group){
+      const user=normalize(answersObj[q]);
+      if(!user)return false;
+      const selected=group.map(n=>normalize(answersObj[n])).filter(Boolean);
+      const duplicate=selected.filter(v=>v===user).length>1;
+      const accepted=group.flatMap(n=>answerVariants(key[n]));
+      return !duplicate&&accepted.includes(user);
+    }
+    const user=normalize(answersObj[q]);
+    return answerVariants(key[q]).includes(user);
+  }
+  function displayCorrectAnswer(key,section,q){
+    const group=multiGroupFor(section,q);
+    if(group)return group.map(n=>formatCorrectAnswer(key[n])).join(" / ")+" (any order)";
+    return formatCorrectAnswer(key[q]);
+  }
+  function estimateBand(correct){
+
+    const table = [[39,9.0],[37,8.5],[35,8.0],[32,7.5],[30,7.0],[26,6.5],[23,6.0],[18,5.5],[16,5.0],[13,4.5],[10,4.0],[7,3.5],[5,3.0]];
+    for (const [minC,band] of table){ if (correct>=minC) return band.toFixed(1); }
+    return "2.5";
+  }
+  function buildReviewRows(answersObj, key, section){
+    let correctCount = 0, rows = "";
+    for (let q=1;q<=40;q++){
+      const userAns = answersObj[q] !== undefined ? answersObj[q] : "";
+      const correctAns = displayCorrectAnswer(key, section, q);
+      const isCorrect = isAnswerCorrect(answersObj, key, section, q);
+      if (isCorrect) correctCount++;
+      rows += `<tr><td>${q}</td><td>${userAns || '<i style="color:#999;">(no answer)</i>'}</td><td>${correctAns}</td><td>${isCorrect?'<span class="ok">✔</span>':'<span class="no">✘</span>'}</td></tr>`;
+    }
+    return { correctCount, rows };
+  }
+  function buildFinalReport(){
+    const lRes = buildReviewRows(state.lAnswers, listeningAnswerKey, "listening");
+    $("l-score-correct").textContent = lRes.correctCount;
+    $("l-score-band").textContent = estimateBand(lRes.correctCount);
+    $("l-review-body").innerHTML = lRes.rows;
+
+    const rRes = buildReviewRows(state.rAnswers, readingAnswerKey, "reading");
+    $("r-score-correct").textContent = rRes.correctCount;
+    $("r-score-band").textContent = estimateBand(rRes.correctCount);
+    $("r-review-body").innerHTML = rRes.rows;
+
+    const w1 = state.wAnswers[1] || "", w2 = state.wAnswers[2] || "";
+    $("w1-answer").textContent = w1.trim() ? w1 : "(no answer written)";
+    $("w2-answer").textContent = w2.trim() ? w2 : "(no answer written)";
+    $("w1-wc").textContent = "Word count: " + wordCount(w1);
+    $("w2-wc").textContent = "Word count: " + wordCount(w2);
+  }
+
+  $("review-test-btn").addEventListener("click", () => {
+    hide($("screen-results")); show($("screen-test"));
+    state.lCurrentPart=1; state.rCurrentPart=1; state.wCurrentTask=1;
+    openReviewStage("listening");
+  });
+
+  // ================= PDF DOWNLOAD (no images, text only) =================
+  $("download-pdf-btn").addEventListener("click", () => {
+    const btn = $("download-pdf-btn");
+    btn.disabled = true; const original = btn.textContent; btn.textContent = "Preparing PDF…";
+    try {
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF({ unit:"pt", format:"a4" });
+      const pageWidth = doc.internal.pageSize.getWidth();
+      const margin = 40; const maxWidth = pageWidth - margin*2;
+      let y = 50;
+      function addWrapped(text, size, bold, gap){
+        doc.setFontSize(size); doc.setFont(undefined, bold?"bold":"normal");
+        const lines = doc.splitTextToSize(String(text), maxWidth);
+        lines.forEach(line => { if (y>780){ doc.addPage(); y=50; } doc.text(line, margin, y); y += size*1.32; });
+        y += (gap||6);
+      }
+      function addTable(title, key, answersObj, correctCount){
+        addWrapped(title + " — " + correctCount + "/40 correct", 13, true, 8);
+        doc.setFontSize(9); doc.setFont(undefined,"normal");
+        for (let q=1;q<=40;q++){
+          const ua = answersObj[q] || "(no answer)";
+          const ca = displayCorrectAnswer(key, title === "LISTENING" ? "listening" : "reading", q);
+          const ok = isAnswerCorrect(answersObj, key, title === "LISTENING" ? "listening" : "reading", q) ? "OK" : "X";
+          const line = `Q${q}: ${ua}  |  correct: ${ca}  [${ok}]`;
+          const wrapped = doc.splitTextToSize(line, maxWidth);
+          wrapped.forEach(l => { if (y>790){ doc.addPage(); y=50; } doc.text(l, margin, y); y += 11; });
+        }
+        y += 14;
+      }
+
+      addWrapped("IELTS Full Mock Test — Report", 18, true, 4);
+      addWrapped("Test taker ID: " + (state.takerId || "-"), 11, false, 16);
+
+      const lRes = buildReviewRows(state.lAnswers, listeningAnswerKey, "listening");
+      addTable("LISTENING", listeningAnswerKey, state.lAnswers, lRes.correctCount);
+
+      const rRes = buildReviewRows(state.rAnswers, readingAnswerKey, "reading");
+      addTable("READING", readingAnswerKey, state.rAnswers, rRes.correctCount);
+
+      doc.addPage(); y = 50;
+      addWrapped("WRITING (not scored — saved as written)", 14, true, 8);
+      addWrapped("Task 1: The charts show employment rates of males and females of different ages and the average age of their youngest child.", 10, false, 4);
+      addWrapped("Candidate's answer:", 10, true, 2);
+      addWrapped(state.wAnswers[1] && state.wAnswers[1].trim() ? state.wAnswers[1] : "(no answer written)", 10, false, 4);
+      addWrapped("Word count: " + wordCount(state.wAnswers[1]), 9, false, 16);
+
+      addWrapped("Task 2: Some people say that printed books are not necessary for the digital era. Others think printed books play an important role. Discuss both views and give your opinion.", 10, false, 4);
+      addWrapped("Candidate's answer:", 10, true, 2);
+      addWrapped(state.wAnswers[2] && state.wAnswers[2].trim() ? state.wAnswers[2] : "(no answer written)", 10, false, 4);
+      addWrapped("Word count: " + wordCount(state.wAnswers[2]), 9, false, 16);
+
+      addWrapped("Full Mock Test — " + TELEGRAM_NAME + " (Telegram): " + TELEGRAM_LINK, 10, true, 4);
+
+      doc.save("IELTS_Full_CDI_Mock_Test_11_" + (state.takerId || "candidate") + ".pdf");
+    } catch (err) {
+      alert("PDF could not be generated in this environment. You can read your results from the report above instead.");
+    } finally {
+      btn.disabled = false; btn.textContent = original;
+    }
+  });
+
+  $("restart-btn").addEventListener("click", () => {
+    state.stage = "listening"; state.takerId = ""; state.notes = [];
+    state.lCurrentPart=1; state.lAnswers={}; state.audioStarted=false;
+    state.rCurrentPart=1; state.rAnswers={}; state.rTimeLeft=60*60; clearInterval(state.rTimerInterval);
+    state.wCurrentTask=1; state.wAnswers={1:"",2:""}; state.wTimeLeft=60*60; clearInterval(state.wTimerInterval);
+    state.blurAutoSubmitEnabled = false; state.autoHandled = false; state.reviewMode=false;
+    document.body.className = ""; $("app").className = ""; $("app").classList.add("textsize-regular");
+    hide($("screen-results")); hide($("screen-transition")); hide($("screen-test"));
+    show($("screen-password"));
+    $("pwd-input").value=""; $("id-input").value="";
+    $("pwd-error").textContent=""; $("id-error").textContent="";
+  });
+
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1306 @@
+{
+  "task1": [
+    {
+      "num": 1,
+      "msgId": 1190,
+      "meta": "December 21 • Tashkent",
+      "prompt": "The graph below shows the sales of five types of items in four different seasons at a department store in the US in 2011.",
+      "imageUrl": "/media_library/writing_images/1190.jpg"
+    },
+    {
+      "num": 2,
+      "msgId": 1187,
+      "meta": "December 21 • Tashkent",
+      "prompt": "The chart gives information about the number and purposes of trips made by men and women in one year in a certain European country.",
+      "imageUrl": "/media_library/writing_images/1187.jpg"
+    },
+    {
+      "num": 3,
+      "msgId": 1186,
+      "meta": "December 21 • Tashkent",
+      "prompt": "The graph below shows the production levels of the main kinds of fuel in the UK between 1981 and 2000.",
+      "imageUrl": "/media_library/writing_images/1186.jpg"
+    },
+    {
+      "num": 4,
+      "msgId": 1185,
+      "meta": "December 21 • Tashkent",
+      "prompt": "The bar chart shows the percentage of a drug company's total sales, per region, from 2002 to 2006.",
+      "imageUrl": "/media_library/writing_images/1185.jpg"
+    },
+    {
+      "num": 5,
+      "msgId": 1184,
+      "meta": "December 21 • Jizzakh",
+      "prompt": "The graph below shows the changes of four types of ways to communicate according to different age groups in the UK in 2011.",
+      "imageUrl": "/media_library/writing_images/1184.jpg"
+    },
+    {
+      "num": 6,
+      "msgId": 1183,
+      "meta": "December 20 • Navoi",
+      "prompt": "The line graph below shows the percentage of households in Singapore that owned four different consumer items (computer, car, air conditioning, washing machine) between 1973 and 2008.",
+      "imageUrl": "/media_library/writing_images/1183.jpg"
+    },
+    {
+      "num": 7,
+      "msgId": 1182,
+      "meta": "December 20 • Tashkent",
+      "prompt": "The table below shows the results of a 2008 survey on undergraduate and postgraduate students' satisfaction with three university facilities in the UK.",
+      "imageUrl": "/media_library/writing_images/1182.jpg"
+    },
+    {
+      "num": 8,
+      "msgId": 1181,
+      "meta": "December 20 • Navoi",
+      "prompt": "The chart below show depth of snow (cm) in particular ski resort in Canada in three individual years.",
+      "imageUrl": "/media_library/writing_images/1181.jpg"
+    },
+    {
+      "num": 9,
+      "msgId": 1180,
+      "meta": "December 20 • Navoi",
+      "prompt": "The table below shows the oil production of African countries by barrels per day over four nations.",
+      "imageUrl": "/media_library/writing_images/1180.jpg"
+    },
+    {
+      "num": 10,
+      "msgId": 1177,
+      "meta": "December 20 • Samarkand",
+      "prompt": "The chart below shows the expenditure on three categories among different age groups of residents in the UK in 2004.",
+      "imageUrl": "/media_library/writing_images/1177.jpg"
+    },
+    {
+      "num": 11,
+      "msgId": 1176,
+      "meta": "December 20 • Nukus",
+      "prompt": "The table shows information about students studying at an Australian university in 2009.",
+      "imageUrl": "/media_library/writing_images/1176.jpg"
+    },
+    {
+      "num": 12,
+      "msgId": 1175,
+      "meta": "December 20 • Navoi",
+      "prompt": "The graph below shows the percentage of households with different kinds of technology in the UK from 1997 to 2001.",
+      "imageUrl": "/media_library/writing_images/1175.jpg"
+    },
+    {
+      "num": 13,
+      "msgId": 1174,
+      "meta": "December 20 • Tashkent",
+      "prompt": "The bar chart below shows the main reasons for students choosing to study at a particular university in the UK in 1985 and 2005.",
+      "imageUrl": "/media_library/writing_images/1174.jpg"
+    },
+    {
+      "num": 14,
+      "msgId": 1173,
+      "meta": "December 20 • Nukus",
+      "prompt": "The table below shows the number of students choosing five different subjects to study in the UK in three different years and also shows the percentage change.",
+      "imageUrl": "/media_library/writing_images/1173.jpg"
+    },
+    {
+      "num": 15,
+      "msgId": 1172,
+      "meta": "December 20 • Tashkent",
+      "prompt": "The graph below shows the percentage of workers from five different European countries who were absent for a day or more due to illness from 1991 to 2001.",
+      "imageUrl": "/media_library/writing_images/1172.jpg"
+    },
+    {
+      "num": 16,
+      "msgId": 1171,
+      "meta": "December 20 • Namangan",
+      "prompt": "The charts below show the distribution of employment among agriculture, industry and services in three countries in 1980 and the projected distribution in 2020.",
+      "imageUrl": "/media_library/writing_images/1171.jpg"
+    },
+    {
+      "num": 17,
+      "msgId": 1168,
+      "meta": "December 19 • Samarkand",
+      "prompt": "A survey was conducted to explore the ways to reduce global warming. The table shows the top five suggestions given by consumers and researchers. The suggestions are placed in the order of importance.",
+      "imageUrl": "/media_library/writing_images/1168.jpg"
+    },
+    {
+      "num": 18,
+      "msgId": 1164,
+      "meta": "December 19 • Urgench",
+      "prompt": "([From Predictions](\nThe diagram below illustrates the process of producing drinking water using a solar-powered water pump and water filter.",
+      "imageUrl": "/media_library/writing_images/1164.jpg"
+    },
+    {
+      "num": 19,
+      "msgId": 1163,
+      "meta": "December 19 • Tashkent",
+      "prompt": "The maps below show Huntingdon as it is now, and how it will change in the future.",
+      "imageUrl": "/media_library/writing_images/1163.jpg"
+    },
+    {
+      "num": 20,
+      "msgId": 1161,
+      "meta": "December 18 • Tashkent",
+      "prompt": "([From Predictions](\nThe graph below gives information about the price of bananas in four countries between 1994 and 2004.",
+      "imageUrl": "/media_library/writing_images/1161.jpg"
+    },
+    {
+      "num": 21,
+      "msgId": 1160,
+      "meta": "December 18 • Tashkent",
+      "prompt": "([From Predictions](\nThe diagram below shows a fire exit plan in a college accommodation.",
+      "imageUrl": "/media_library/writing_images/1160.jpg"
+    },
+    {
+      "num": 22,
+      "msgId": 1158,
+      "meta": "December 18 • Tashkent",
+      "prompt": "The graphs show information about visits from France and North America for holiday and business purposes.",
+      "imageUrl": "/media_library/writing_images/1158.jpg"
+    },
+    {
+      "num": 23,
+      "msgId": 1155,
+      "meta": "December 18 • Tashkent",
+      "prompt": "The table below shows the oil production of four African countries in barrels per day from 2000 to 2004.",
+      "imageUrl": "/media_library/writing_images/1155.jpg"
+    },
+    {
+      "num": 24,
+      "msgId": 1154,
+      "meta": "December 18 • Andijan",
+      "prompt": "The maps below show a coal mining site before and after redevelopment.",
+      "imageUrl": "/media_library/writing_images/1154.jpg"
+    },
+    {
+      "num": 25,
+      "msgId": 1151,
+      "meta": "December 17 • Samarkand",
+      "prompt": "The chart and table below show the life expectancy in 2008 and the increase in life expectancy between 1996 and 2008.",
+      "imageUrl": "/media_library/writing_images/1151.jpg"
+    },
+    {
+      "num": 26,
+      "msgId": 1150,
+      "meta": "December 17 • Fergana",
+      "prompt": "The graphs below show four categories of citrus fruits and the top three countries to which these were exported (in thousand tonnes) in 2012.",
+      "imageUrl": "/media_library/writing_images/1150.jpg"
+    },
+    {
+      "num": 27,
+      "msgId": 1147,
+      "meta": "December 17 • Andijan",
+      "prompt": "The following pie charts show the use of social media by men and women in Australia in 2011 and 2014.",
+      "imageUrl": "/media_library/writing_images/1147.jpg"
+    },
+    {
+      "num": 28,
+      "msgId": 1146,
+      "meta": "December 16 • Urgench",
+      "prompt": "([From Predictions](\nThe graph shows the percentage of people in four age groups who visited the cinema once a month or more between 1984 and 2003.",
+      "imageUrl": "/media_library/writing_images/1146.jpg"
+    },
+    {
+      "num": 29,
+      "msgId": 1143,
+      "meta": "December 16 • Tashkent",
+      "prompt": "([From Predictions](\nThe first chart below shows the percentages of women and men in a country involved in some kinds of home tasks (cooking, cleaning, pet caring and repairing the house. The second chart shows the amount of time each gender spent on each task per day.",
+      "imageUrl": "/media_library/writing_images/1143.jpg"
+    },
+    {
+      "num": 30,
+      "msgId": 1141,
+      "meta": "December 16 • Tashkent",
+      "prompt": "The charts below show the percentage of workers in three sectors across four countries in 1980 and 2010.",
+      "imageUrl": "/media_library/writing_images/1141.jpg"
+    },
+    {
+      "num": 31,
+      "msgId": 1140,
+      "meta": "2026-12-16",
+      "prompt": "try to find these both task 1 and 2 topic from this report🗿",
+      "imageUrl": "/media_library/writing_images/1140.jpg"
+    },
+    {
+      "num": 32,
+      "msgId": 1131,
+      "meta": "2026-12-16",
+      "prompt": "Urgent🚨\n✍️If you're taking the real exam between 16.12-22.12, take a look at these Writing topics, just in case✅\n1. The diagram below illustrates the process of producing drinking water using a solar-powered water pump and water filter.\n2. The maps below show the Riverside Park in 2010 and now.\n3. The diagram below illustrates the process of producing soft cheese.\n4. The line graph below shows the consumption and production of sugar in India from 2001 to 2011.\n5. The maps below show the changes in an area after the construction of a hydroelectric power dam.\n6. The graph and table below show the percentage of graduates from a university in Australia who got full-time jobs after graduating, and the average salary of these graduates, from 2004 to 2012.\n7. The bar chart below shows the percentage of a drug company's total sales, per region, from 2002 to 2006.\n8. The maps below show a part of a village in 1910 and the same part of the village in 2010.\n9. The pie charts below illustrate the opinions of undergraduate and postgraduate students about the materials available in a university library.\n10. The first chart below shows the percentages of women and men in a country involved in some kinds of home tasks (cooking, cleaning, pet caring and repairing the house). The second chart shows the amount of time each gender spent on each task per day.\n11. The diagram below illustrates how a simple water filter is constructed and how it functions to produce clean drinking water.\n12. The plans below show how the ground floor of a particular building has changed over time.\n13. The graph below shows the use of renewable energy as a percentage of total energy use by six countries from 1971 to 2011.\n14. The diagrams below show the structure of a solar panel and its use.\n15. The diagram below gives information about the stages of the process of producing olive oil.\n16. The charts below give information about the percentage of men and women who had driving licences in one European country in various years.\n17. Smoked foods are popular worldwide because of their special flavour and their long life. The diagram below shows the structure of a home smokery and how it is used.\n18. The diagram below illustrates the process of growing pineapples and preparing them for consumption or processing into various products.\n📘[Reading Predictions for 15.12 - 21.12](\n🎧[Listening Predictions for 15.12 - 21.12](\n✏[️Writing Predictions for 15.12 - 21.12  ](\n🙃",
+      "imageUrl": "/media_library/writing_images/1131.jpg"
+    },
+    {
+      "num": 33,
+      "msgId": 1129,
+      "meta": "December 15 • Samarkand",
+      "prompt": "The graphs show the changes in the UK steel industry between 1970 and 2000 (million tonnes vs thousand).",
+      "imageUrl": "/media_library/writing_images/1129.jpg"
+    },
+    {
+      "num": 34,
+      "msgId": 1124,
+      "meta": "December 15 • Andijan",
+      "prompt": "The pie charts show the results of a survey in which undergraduates and postgraduates were asked about the range of books and non-printed materials in their school library.",
+      "imageUrl": "/media_library/writing_images/1124.jpg"
+    },
+    {
+      "num": 35,
+      "msgId": 1123,
+      "meta": "December 15 • Andijan",
+      "prompt": "The graph below gives information about the price of bananas in four countries between 1994 and 2004.",
+      "imageUrl": "/media_library/writing_images/1123.jpg"
+    },
+    {
+      "num": 36,
+      "msgId": 1122,
+      "meta": "December 15 • Bishkek",
+      "prompt": "The given graph shows the nitrogen oxide emissions produced by four vehicles.",
+      "imageUrl": "/media_library/writing_images/1122.jpg"
+    },
+    {
+      "num": 37,
+      "msgId": 1119,
+      "meta": "2026-12-15",
+      "prompt": "Do you guys really think I can find the Task 1 just from you saying it was a \"line graph\"?😅\nPlease, tell me whatever you can remember about what the task was about. It would make it much easier for me to find it.",
+      "imageUrl": "/media_library/writing_images/1119.jpg"
+    },
+    {
+      "num": 38,
+      "msgId": 1114,
+      "meta": "December 14 • Andijan",
+      "prompt": "The graph below shows the number of films produced by five countries in three years.",
+      "imageUrl": "/media_library/writing_images/1114.jpg"
+    },
+    {
+      "num": 39,
+      "msgId": 1112,
+      "meta": "December 14 • Tashkent",
+      "prompt": "The maps below show the Riverside Park in 2010 and now.",
+      "imageUrl": "/media_library/writing_images/1112.jpg"
+    },
+    {
+      "num": 40,
+      "msgId": 1111,
+      "meta": "December 14 • Tashkent",
+      "prompt": "The table below describes water usage for three different purposes in six countries in 2003.",
+      "imageUrl": "/media_library/writing_images/1111.jpg"
+    },
+    {
+      "num": 41,
+      "msgId": 1109,
+      "meta": "December 13 • Namangan",
+      "prompt": "The first chart below shows the percentages of women and men in a country involved in some kinds of home tasks (cooking, cleaning, pet caring and repairing the house. The second chart shows the amount of time each gender spent on each task per day.",
+      "imageUrl": "/media_library/writing_images/1109.jpg"
+    },
+    {
+      "num": 42,
+      "msgId": 1108,
+      "meta": "December 13 • Tashkent",
+      "prompt": "The bar chart below shows the percentage of people in Australia who shopped online in different age groups in 2007 and 2009.",
+      "imageUrl": "/media_library/writing_images/1108.jpg"
+    },
+    {
+      "num": 43,
+      "msgId": 1107,
+      "meta": "December 13 • Andijan",
+      "prompt": "The table below gives information on the number of Australian people who visited the seven most popular destinations in 1999 and 2009.",
+      "imageUrl": "/media_library/writing_images/1107.jpg"
+    },
+    {
+      "num": 44,
+      "msgId": 1104,
+      "meta": "December 13 • Tashkent",
+      "prompt": "The charts below show the responses of people to two questions in a 2009 survey about car buying habits in one European country.",
+      "imageUrl": "/media_library/writing_images/1104.jpg"
+    },
+    {
+      "num": 45,
+      "msgId": 1103,
+      "meta": "December 13 • Tashkent",
+      "prompt": "The line graph shows the consumption and production of sugar in India from 2001 to 2011.",
+      "imageUrl": "/media_library/writing_images/1103.jpg"
+    },
+    {
+      "num": 46,
+      "msgId": 1102,
+      "meta": "December 13 • Tashkent",
+      "prompt": "The diagram below illustrates the process of producing soft cheese.",
+      "imageUrl": "/media_library/writing_images/1102.jpg"
+    },
+    {
+      "num": 47,
+      "msgId": 1101,
+      "meta": "December 13 • Almaty",
+      "prompt": "The chart below shows the percentages of Internet users doing different activities in a UK city in 2007 and 2009.",
+      "imageUrl": "/media_library/writing_images/1101.jpg"
+    },
+    {
+      "num": 48,
+      "msgId": 1099,
+      "meta": "December 12 • Tashkent",
+      "prompt": "The graphs show changes in the trends of the urban and rural population and by different age groups from 1950 to 2040.",
+      "imageUrl": "/media_library/writing_images/1099.jpg"
+    },
+    {
+      "num": 49,
+      "msgId": 1098,
+      "meta": "December 12 • Tashkent",
+      "prompt": "The maps below show the changes in area after the construction of a hydroelectric power dam.",
+      "imageUrl": "/media_library/writing_images/1098.jpg"
+    },
+    {
+      "num": 50,
+      "msgId": 1096,
+      "meta": "December 11 • Bukhara",
+      "prompt": "The bar chart shows the percentage of men and women in Great Britain who had driving licences, and another bar chart shows the percentage of men and women who applied for driving licences at the age of 17–20.",
+      "imageUrl": "/media_library/writing_images/1096.jpg"
+    },
+    {
+      "num": 51,
+      "msgId": 1094,
+      "meta": "December 11 • Tashkent",
+      "prompt": "The graph below shows the number of enquiries received by the Tourist Information Office in one city over a six-month period in 2011.",
+      "imageUrl": "/media_library/writing_images/1094.jpg"
+    },
+    {
+      "num": 52,
+      "msgId": 1093,
+      "meta": "December 11 • Tashkent",
+      "prompt": "The charts below show the proportion of holidaymakers using four different types of accommodation in three different years.",
+      "imageUrl": "/media_library/writing_images/1093.jpg"
+    },
+    {
+      "num": 53,
+      "msgId": 1092,
+      "meta": "December 10 • Tashkent",
+      "prompt": "The line graph shows the percentage of households in a European country according to the number of computers they owned between 1997 and 2011.",
+      "imageUrl": "/media_library/writing_images/1092.jpg"
+    },
+    {
+      "num": 54,
+      "msgId": 1091,
+      "meta": "December 10 • Tashkent",
+      "prompt": "The maps below show the plan of a museum in 1998 and after some changes were made to it in 2008.",
+      "imageUrl": "/media_library/writing_images/1091.jpg"
+    },
+    {
+      "num": 55,
+      "msgId": 1090,
+      "meta": "December 10 • Fergana",
+      "prompt": "The charts show the percentage of male and female workers in three employment sectors in two countries in 2007.",
+      "imageUrl": "/media_library/writing_images/1090.jpg"
+    },
+    {
+      "num": 56,
+      "msgId": 1089,
+      "meta": "December 10 • Tashkent",
+      "prompt": "The maps below show the Riverside Park in 2010 and now.",
+      "imageUrl": "/media_library/writing_images/1089.jpg"
+    },
+    {
+      "num": 57,
+      "msgId": 1088,
+      "meta": "December 10 • Urgench",
+      "prompt": "The graphs below show the percentage of graduates that got full-time jobs after graduating from a university in Australia, and the average salary of both these types of graduates, from 2004 to 2012.",
+      "imageUrl": "/media_library/writing_images/1088.jpg"
+    },
+    {
+      "num": 58,
+      "msgId": 1085,
+      "meta": "December 10 • Tashkent",
+      "prompt": "The chart below shows the percentage of the population in the UK who consumed the recommended daily amount of fruit and vegetables in 2002, 2006 and 2010.",
+      "imageUrl": "/media_library/writing_images/1085.jpg"
+    },
+    {
+      "num": 59,
+      "msgId": 1083,
+      "meta": "December 9 • Tashkent",
+      "prompt": "The first graph shows the number of train passengers from 2000 to 2009. The second graph shows the percentage of trains running on time.",
+      "imageUrl": "/media_library/writing_images/1083.jpg"
+    },
+    {
+      "num": 60,
+      "msgId": 1081,
+      "meta": "December 9 • Tashkent",
+      "prompt": "The maps below show a part of a village(Shalton) in 1910 and the same part of the village in 2010.",
+      "imageUrl": "/media_library/writing_images/1081.jpg"
+    },
+    {
+      "num": 61,
+      "msgId": 1080,
+      "meta": "December 9 • Navoi",
+      "prompt": "The plans below show the South Wing of Walton Museum in 2008 and in 2012 after it was redeveloped.",
+      "imageUrl": "/media_library/writing_images/1080.jpg"
+    },
+    {
+      "num": 62,
+      "msgId": 1079,
+      "meta": "December 8 • Namangan",
+      "prompt": "The diagram below illustrates the process of producing soft cheese.",
+      "imageUrl": "/media_library/writing_images/1079.jpg"
+    },
+    {
+      "num": 63,
+      "msgId": 1076,
+      "meta": "December 8 • Almaty",
+      "prompt": "The plans below show a small theatre in 2010 and the same theatre in 2012.",
+      "imageUrl": "/media_library/writing_images/1076.jpg"
+    },
+    {
+      "num": 64,
+      "msgId": 1075,
+      "meta": "December 8 • Almaty",
+      "prompt": "The line graph shows the percentage of different age groups of cinema visitors in a particular country from 1978 to 2008.",
+      "imageUrl": "/media_library/writing_images/1075.jpg"
+    },
+    {
+      "num": 65,
+      "msgId": 1073,
+      "meta": "December 7 • Samarkand",
+      "prompt": "The plans below show the site of an airport now and how it will look after redevelopment next year.",
+      "imageUrl": "/media_library/writing_images/1073.jpg"
+    },
+    {
+      "num": 66,
+      "msgId": 1068,
+      "meta": "December 7 • Tashkent",
+      "prompt": "The diagram illustrates the process of producing drinking water using a solar-powered water pump and water filter.",
+      "imageUrl": "/media_library/writing_images/1068.jpg"
+    },
+    {
+      "num": 67,
+      "msgId": 1067,
+      "meta": "December 7 • Tashkent",
+      "prompt": "The bar charts show the number of working hours per week in the industrial sector in four European countries (France, Denmark, Sweden and the UK) in 2002.",
+      "imageUrl": "/media_library/writing_images/1067.jpg"
+    },
+    {
+      "num": 68,
+      "msgId": 1066,
+      "meta": "December 7 • Termez",
+      "prompt": "The pie charts illustrate the opinions of undergraduate and postgraduate students about the materials available in a university library.",
+      "imageUrl": "/media_library/writing_images/1066.jpg"
+    },
+    {
+      "num": 69,
+      "msgId": 1064,
+      "meta": "December 6 • Tashkent",
+      "prompt": "The graph below gives information about car ownership in Britain from 1971 to 2007.",
+      "imageUrl": "/media_library/writing_images/1064.jpg"
+    },
+    {
+      "num": 70,
+      "msgId": 1063,
+      "meta": "December 6 • Namangan",
+      "prompt": "The plans below show how the ground floor of a particular building has changed over time.",
+      "imageUrl": "/media_library/writing_images/1063.jpg"
+    },
+    {
+      "num": 71,
+      "msgId": 1060,
+      "meta": "December 6 • Namangan",
+      "prompt": "The charts below show the proportion of graduates with different qualifications working in one engineering company in 1980 and 2008.",
+      "imageUrl": "/media_library/writing_images/1060.jpg"
+    },
+    {
+      "num": 72,
+      "msgId": 1059,
+      "meta": "December 6 • Tashkent",
+      "prompt": "The maps below show a part of a village in 1910 and the same part of the village in 2010.",
+      "imageUrl": "/media_library/writing_images/1059.jpg"
+    },
+    {
+      "num": 73,
+      "msgId": 1058,
+      "meta": "December 6 • Tashkent",
+      "prompt": "The table shows the results of a survey in 2004 which asked undergraduate and postgraduate students of a UK university whether they were satisfied with the facilities at the university.",
+      "imageUrl": "/media_library/writing_images/1058.jpg"
+    },
+    {
+      "num": 74,
+      "msgId": 1057,
+      "meta": "December 6 • Samarkand",
+      "prompt": "The chart below shows the amount of energy generated from wind in four countries from 1985 to 2000.",
+      "imageUrl": "/media_library/writing_images/1057.jpg"
+    },
+    {
+      "num": 75,
+      "msgId": 1054,
+      "meta": "December 5 • Samarkand",
+      "prompt": "The graph below shows the percentage of adults according to age and gender who do not do any physical activity in Australia.",
+      "imageUrl": "/media_library/writing_images/1054.jpg"
+    },
+    {
+      "num": 76,
+      "msgId": 1053,
+      "meta": "December 5 • Tashkent",
+      "prompt": "The charts below show the number of people in Europe who were affected by four types of noise by day and by night in cities and rural areas in 2007.",
+      "imageUrl": "/media_library/writing_images/1053.jpg"
+    },
+    {
+      "num": 77,
+      "msgId": 1047,
+      "meta": "December 4 • Namangan",
+      "prompt": "The bar chart compares the average monthly depth of snow in one Canadian ski resort in three selected years.",
+      "imageUrl": "/media_library/writing_images/1047.jpg"
+    },
+    {
+      "num": 78,
+      "msgId": 1046,
+      "meta": "December 4 • Namangan",
+      "prompt": "The table below gives information on different academic and employment statistics for three universities in Canada.The table below gives information on different academic and employment statistics for three universities in Canada.",
+      "imageUrl": "/media_library/writing_images/1046.jpg"
+    },
+    {
+      "num": 79,
+      "msgId": 1044,
+      "meta": "December 3 • Tashkent",
+      "prompt": "The pie charts show the percentage of the world's forests and timber across different regions in 2010.",
+      "imageUrl": "/media_library/writing_images/1044.jpg"
+    },
+    {
+      "num": 80,
+      "msgId": 1043,
+      "meta": "December 3 • Navoi",
+      "prompt": "The graph below shows the average retirement age of males and females in six countries in 2003.",
+      "imageUrl": "/media_library/writing_images/1043.jpg"
+    },
+    {
+      "num": 81,
+      "msgId": 1040,
+      "meta": "2026-12-03",
+      "prompt": "▫️▫️ 3-Dekabr holatiga ko‘ra, IDP IELTS imtihoni uchun mavjud bo‘lgan bo‘sh o‘rinlar.\n🎁Biz bilan roʻyxatdan oʻtsangiz quyidagi bonuslarni olasiz:\n🔢 Mutlaqo bepul xizmat.\nRo‘yxatdan o‘tish jarayonini to‘liq o‘zimiz amalga oshiramiz.\nBu uchun hech qanday haq olinmaydi.\n🔢Bepul Mock.\nO'z hududingizdagi IDP IELTS test markazlarida haqiqiy imtihon atmosferasini his qilib bepul mock imtihonini topshirishingiz mumkin.\nBu oddiy online mock emas, haqiqiy IDP IELTS imtihon markazlarida bepul mock topshirish.\n🔢Imtihon sanasini bepul o‘zgartirish imkoniyati.\nAslida bu xizmat narxi: 700,000 so’m. Bizning rasmiy hamkorligimiz sababli bu xizmat siz uchun bepul bo‘ladi.\n🔢Bizning bepul writing service\nRo‘yxatdan o‘tgan har bir o‘quvchiga Writing Service bepul beriladi. Band 9 samplelar bo'ladi har bir topic uchun.\n🔢Sertifikatingiz yo'qolgan taqdirda bepul ikkinchi nusxasini olish.\n▫️▫️ IELTS'ga registratsiya uchun IDP IELTS rasmiy hamkori –  'ga murojaat qiling.\n🙃",
+      "imageUrl": "/media_library/writing_images/1040.jpg"
+    },
+    {
+      "num": 82,
+      "msgId": 1037,
+      "meta": "December 2 • Tashkent",
+      "prompt": "The table below shows the change in number of people engaged in various physical activities between the years 2001 and 2009 in Australia (in million people).",
+      "imageUrl": "/media_library/writing_images/1037.jpg"
+    },
+    {
+      "num": 83,
+      "msgId": 1032,
+      "meta": "December 1 • Fergana",
+      "prompt": "The pie and bar charts below show the percentage of water consumption and use in Australia in 2004.",
+      "imageUrl": "/media_library/writing_images/1032.jpg"
+    },
+    {
+      "num": 84,
+      "msgId": 1031,
+      "meta": "December 1 • Tashkent",
+      "prompt": "The graph below shows the amount of time taken to produce a vehicle by four US-based car manufacturers in the years 1998 to 2002.",
+      "imageUrl": "/media_library/writing_images/1031.jpg"
+    },
+    {
+      "num": 85,
+      "msgId": 1030,
+      "meta": "December 1 • Tashkent",
+      "prompt": "The table below shows comparison of information in three colleges of a region in Canada.",
+      "imageUrl": "/media_library/writing_images/1030.jpg"
+    },
+    {
+      "num": 86,
+      "msgId": 1028,
+      "meta": "November 30 • Fergana",
+      "prompt": "The first pie chart shows the percentage of water used for six products in 2004. The second chart illustrates the percentage of total income from these products in 2004.",
+      "imageUrl": "/media_library/writing_images/1028.jpg"
+    },
+    {
+      "num": 87,
+      "msgId": 1027,
+      "meta": "November 30 • Tashkent",
+      "prompt": "The pie charts show energy sources in Australia in 2008 and predictions for 2030.",
+      "imageUrl": "/media_library/writing_images/1027.jpg"
+    },
+    {
+      "num": 88,
+      "msgId": 1024,
+      "meta": "November 30 • Nukus",
+      "prompt": "The diagram below shows a fire exit plan in a college accommodation.",
+      "imageUrl": "/media_library/writing_images/1024.jpg"
+    },
+    {
+      "num": 89,
+      "msgId": 1023,
+      "meta": "November 30 • Tashkent",
+      "prompt": "The table below shows the amount of waste production (in millions of tonnes) in six different countries over a twenty-year period.",
+      "imageUrl": "/media_library/writing_images/1023.jpg"
+    },
+    {
+      "num": 90,
+      "msgId": 1020,
+      "meta": "November 30 • Tashkent",
+      "prompt": "The table below shows the percentage of working men and women in different areas of employment in one country in 1986, 1996 and 2006.",
+      "imageUrl": "/media_library/writing_images/1020.jpg"
+    },
+    {
+      "num": 91,
+      "msgId": 1019,
+      "meta": "November 29 • Pavlodar",
+      "prompt": "The charts below show the figure for work hours per week in the industrial sector in four European countries in 2002.",
+      "imageUrl": "/media_library/writing_images/1019.jpg"
+    },
+    {
+      "num": 92,
+      "msgId": 1017,
+      "meta": "November 29 • Karshi",
+      "prompt": "The graph below shows the viewership of different TV programs among three different age groups.",
+      "imageUrl": "/media_library/writing_images/1017.jpg"
+    },
+    {
+      "num": 93,
+      "msgId": 1016,
+      "meta": "November 29 • Tashkent",
+      "prompt": "The charts below show the sales of new cars in Australia in 1994, 2004 and 2014.",
+      "imageUrl": "/media_library/writing_images/1016.jpg"
+    },
+    {
+      "num": 94,
+      "msgId": 1015,
+      "meta": "November 29 • Tashkent",
+      "prompt": "The graph below shows the percentage of people visiting a museum at least once a year between 1980 and 2010.",
+      "imageUrl": "/media_library/writing_images/1015.jpg"
+    },
+    {
+      "num": 95,
+      "msgId": 1014,
+      "meta": "November 28 • Namangan",
+      "prompt": "The diagrams show the structure of a solar panel and its use.",
+      "imageUrl": "/media_library/writing_images/1014.jpg"
+    },
+    {
+      "num": 96,
+      "msgId": 1013,
+      "meta": "November 28 • Tashkent",
+      "prompt": "The table shows the number of employees and factories producing silk in England and Wales between 1851 and 1901.",
+      "imageUrl": "/media_library/writing_images/1013.jpg"
+    },
+    {
+      "num": 97,
+      "msgId": 1012,
+      "meta": "November 28 • Tashkent",
+      "prompt": "The charts below show employment rates of males and females of different ages and the average age of their youngest child in the UK in 2008.",
+      "imageUrl": "/media_library/writing_images/1012.jpg"
+    },
+    {
+      "num": 98,
+      "msgId": 1011,
+      "meta": "November 28 • Namangan",
+      "prompt": "The plans below show a small theatre in 2010 and the same theatre in 2012.",
+      "imageUrl": "/media_library/writing_images/1011.jpg"
+    },
+    {
+      "num": 99,
+      "msgId": 1010,
+      "meta": "November 28 • Samarkand",
+      "prompt": "The diagram below illustrates the process of producing soft cheese.",
+      "imageUrl": "/media_library/writing_images/1010.jpg"
+    },
+    {
+      "num": 100,
+      "msgId": 1009,
+      "meta": "November 28 • Urgench",
+      "prompt": "The graph below shows the percentages of tourists who used different types of transport to travel within a particular nation between 1989 and 2009. Each tourist may have used more than one type of transport.",
+      "imageUrl": "/media_library/writing_images/1009.jpg"
+    }
+  ],
+  "task2": [
+    {
+      "num": 1,
+      "msgId": 885,
+      "meta": "November 9 • Namangan",
+      "prompt": "Nowadays, many peoplem use the internet to get medical advice instead of going to see a doctor, why is this? Do you think is it positive or negative developement?\n✏️"
+    },
+    {
+      "num": 2,
+      "msgId": 884,
+      "meta": "November 9 • Namangan",
+      "prompt": "Nowadays more tasks at home and work are being performed by robots. Is this a negative or positive development?\n✏️"
+    },
+    {
+      "num": 3,
+      "msgId": 883,
+      "meta": "November 9 • Tashkent",
+      "prompt": "Some people think that children should start school at a very early age, but others believe that children should not go to school until they are older.\nDiscuss both views and give your opinion.\n✏️"
+    },
+    {
+      "num": 4,
+      "msgId": 873,
+      "meta": "November 7 • Shymkent",
+      "prompt": "Some people think adults should learn practical skills by themselves, while others believe that learning from a teacher in a classroom is better. Discuss both views and give your own opinion.\n✏️"
+    },
+    {
+      "num": 5,
+      "msgId": 871,
+      "meta": "November 7 • Tashkent",
+      "prompt": "Media coverage of violent crime frightens people and encourages criminals. Some people say it should be banned from newspapers and TV programmes. To what extent do you agree or disagree?\n✏️"
+    },
+    {
+      "num": 6,
+      "msgId": 870,
+      "meta": "November 7 • Fergana",
+      "prompt": "In today's world, people spend a lot of money on appearance because they want to look younger. Why does this happen? Do you think this is a positive or negative development?\n✏️"
+    },
+    {
+      "num": 7,
+      "msgId": 869,
+      "meta": "November 7 • Taraz",
+      "prompt": "Interviews form the basic selecting criteria for most large companies. However, some people think that the interview is not a reliable method of choosing whom to employ. To what extent do you agree or disagree?\n✏️"
+    },
+    {
+      "num": 8,
+      "msgId": 823,
+      "meta": "November 2 • Tashkent",
+      "prompt": "If people go to live in another country, they should follow the local customs and traditions. To what extent do you agree or disagree?\n✏️"
+    },
+    {
+      "num": 9,
+      "msgId": 822,
+      "meta": "November 2 • Namangan",
+      "prompt": "In some cities of the world, cars are replacing bicycles. However, in some other cities, bicycles are replacing cars. What are the reasons for these two developments? In your opinion, which one better?\n✏️"
+    },
+    {
+      "num": 10,
+      "msgId": 820,
+      "meta": "November 1 • Tashkent",
+      "prompt": "Some people think that employers should not care about the way their employees dress, because what matters is the quality of their work. To what extent do you agree or disagree with this statement?\n✏️"
+    },
+    {
+      "num": 11,
+      "msgId": 819,
+      "meta": "November 1 • Tashkent",
+      "prompt": "Some people think adults should learn practical skills by themselves, while others think they should learn with teachers in the classroom. Discuss both views and give your own opinion.\n✏️"
+    },
+    {
+      "num": 12,
+      "msgId": 818,
+      "meta": "Nobember 1 • Nukus",
+      "prompt": "Nowadays, more and more people decide to have children later in their life. What are the reasons? Do the advantages of this outweigh the disadvantages?\n✏️"
+    },
+    {
+      "num": 13,
+      "msgId": 817,
+      "meta": "November 1 • Fergana",
+      "prompt": "It is important for all towns and cities to have large public spaces such as squares and parks. To what extent do you agree or disagree with this statement?\n✏️"
+    },
+    {
+      "num": 14,
+      "msgId": 816,
+      "meta": "October 31 • Tashkent",
+      "prompt": "Some people believe women should play an equal role with men in a country's police force or armed forces, while others think women are not suitable for these jobs. Discuss both views and give your opinion.\n✏️"
+    },
+    {
+      "num": 15,
+      "msgId": 815,
+      "meta": "October 31 • Andijan",
+      "prompt": "Some people think that language should be taught in small classes, while other people think the number of students in a language class does not matter. Discuss both views and give your opinion.\n✏️"
+    },
+    {
+      "num": 16,
+      "msgId": 814,
+      "meta": "October 31 • Bukhara",
+      "prompt": "People living in the 21st century have a better quality of life than people who have lived in previous times. Do you agree or disagree?\n✏️"
+    },
+    {
+      "num": 17,
+      "msgId": 812,
+      "meta": "October 31 • Samarkand",
+      "prompt": "In many countries, more and more people choose to buy imported food rather than food produced locally. Why people buy imported food? What could be done to encourage people to buy local food?\n✏️"
+    },
+    {
+      "num": 18,
+      "msgId": 811,
+      "meta": "October 31 • Tashkent",
+      "prompt": "Nowadays, most countries improve the standard of living through economic development. But some social values are lost as a result. Do you think the advantages of this phenomenon outweigh the disadvantages?\n✏️"
+    },
+    {
+      "num": 19,
+      "msgId": 810,
+      "meta": "October 31 • Tashkent",
+      "prompt": "Some people think that printed books are no longer necessary in this digital era as all writings can be stored electronically. Others think that printed books still play an important role. Discuss both these views and give your own opinion.\n✏️"
+    },
+    {
+      "num": 20,
+      "msgId": 808,
+      "meta": "October 30 • Tashkent",
+      "prompt": "The use of personal cars has increased more than ever before but this use of cars causes many problems.\nWhat are those problems?\nIn order to reduce these problems, should we discourage people to use cars?\n✏️"
+    },
+    {
+      "num": 21,
+      "msgId": 807,
+      "meta": "October 30 • Fergana",
+      "prompt": "Some people believe that students in schools learn better when they study in groups. Other people say that students learn better when they study on their own.\nDiscuss both views and give your own opinion.\n✏️"
+    },
+    {
+      "num": 22,
+      "msgId": 806,
+      "meta": "October 29 • Tashkent",
+      "prompt": "Should the government support artists, such as musicians, writers, and painters? Is it economically beneficial or is it just a waste of money? Why or why not?\n✏️"
+    },
+    {
+      "num": 23,
+      "msgId": 803,
+      "meta": "October 29 • Tashkent",
+      "prompt": "Many customs and traditional ways of behavior are no longer relevant to modern life and not worth keeping.\nDo you agree or disagree?\n✏️"
+    },
+    {
+      "num": 24,
+      "msgId": 801,
+      "meta": "October 28 • Tashkent",
+      "prompt": "Many companies sponsor sports as a way of advertising themselves. Some people think this is good for the world of sport, while others think it is negative. Discuss both views and give your own opinion.\n✏️"
+    },
+    {
+      "num": 25,
+      "msgId": 800,
+      "meta": "October 28 • Termez",
+      "prompt": "Money should be spent on creating new public buildings such as museums or town halls rather than renovating the existing ones.\nTo what extent do you agree or disagree?\n✏️"
+    },
+    {
+      "num": 26,
+      "msgId": 799,
+      "meta": "October 28 • Samarkand",
+      "prompt": "The best way to understand other cultures is to work for a multinational organisation.\nTo what extent do you agree or disagree?\n✏️"
+    },
+    {
+      "num": 27,
+      "msgId": 796,
+      "meta": "October 27 • Samarkand",
+      "prompt": "Some students take a year off between school and university, to work or to travel. Do the advantages of this outweigh the disadvantages?\n✏️"
+    },
+    {
+      "num": 28,
+      "msgId": 795,
+      "meta": "October 27 • Jizzakh",
+      "prompt": "Some people think a job not only provides income but also a social life. Others think it is better to develop social life with people you do not work with. Discuss both views and give your opinion.\n🙃\n✏️\n✅"
+    },
+    {
+      "num": 29,
+      "msgId": 793,
+      "meta": "October 27 • Nukus",
+      "prompt": "To what extent do the disadvantages outweigh the advantages?\n🙃\n✏️\n✅"
+    },
+    {
+      "num": 30,
+      "msgId": 791,
+      "meta": "October 26 • Tashkent",
+      "prompt": "Students should pay the full cost of their own study because university education benefits individual rather than society. To what extent do you agree or disagree?\n🙃\n✏️\n✅"
+    },
+    {
+      "num": 31,
+      "msgId": 780,
+      "meta": "October 25 • Nukus",
+      "prompt": "Some people think that instead of preventing climate change, we need to find a way to live with it.\nTo what extent do you agree or disagree with this opinion?\n🙃\n✏️\n✅"
+    },
+    {
+      "num": 32,
+      "msgId": 774,
+      "meta": "October 24 • Samarkand",
+      "prompt": "Some people believe that young people who commit serious crimes should be punished in the same way as adults.\nTo what extent do you agree or disagree?\n🙃\n✏️\n✅"
+    },
+    {
+      "num": 33,
+      "msgId": 767,
+      "meta": "October 21 • Astana",
+      "prompt": "It is observed that in many countries, not enough students are choosing to study science as a subject.\nWhat are the causes?\nAnd what will be the effects on society?\n🙃\n✏️\n✅"
+    },
+    {
+      "num": 34,
+      "msgId": 760,
+      "meta": "October 18 • Nukus",
+      "prompt": "Some people say that too much attention and too many resources are given to the protection of wild animals and birds. To what extent do you agree or disagree with this opinion ?\n🙃\n✏️\n✅"
+    },
+    {
+      "num": 35,
+      "msgId": 759,
+      "meta": "October 18 • Nukus",
+      "prompt": "Major cities have become too big and overcrowded.\nWhy is this the case?\nWhat are some possible solutions to this?\n🙃\n✏️\n✅"
+    },
+    {
+      "num": 36,
+      "msgId": 758,
+      "meta": "October 18 • Tashkent",
+      "prompt": "Some people believe that young people should choose the jobs that they want, but other people think they should be more realistic and think more about their future. Discuss both views and give your opinion.\n🙃\n✏️\n✅"
+    },
+    {
+      "num": 37,
+      "msgId": 755,
+      "meta": "October 16 • Namangan",
+      "prompt": "In many countries, the quality of life in large cities is becoming worse. What do you think are the causes of this problem? What measures could be taken to solve it?\n🙃\n✏️\n✅"
+    },
+    {
+      "num": 38,
+      "msgId": 745,
+      "meta": "October 13 • Tashkent",
+      "prompt": "During holidays or weekends, young people spend less time on outdoor activities in the natural environment, such as hiking and mountain climbing.\nWhy does this happen?\nWhat can be done to encourage them to go out?\n🙃\n✏️\n✅"
+    },
+    {
+      "num": 39,
+      "msgId": 742,
+      "meta": "October 12 • Tashkent",
+      "prompt": "More and more tasks we do at home and at work these days are done by robots Is this a positive or negative development?\n🙃\n✏️\n✅"
+    },
+    {
+      "num": 40,
+      "msgId": 741,
+      "meta": "October 11 • Tashkent",
+      "prompt": "Many people no longer read newspapers or watch TV news programmes. Instead they get news about the world from the Internet. Is this a positive or negative development?\n🙃\n✏️\n✅"
+    },
+    {
+      "num": 41,
+      "msgId": 740,
+      "meta": "October 11 • Tashkent",
+      "prompt": "Some people think that older school children should learn a wide range of subjects to acquire more knowledge, while other people believe they should learn a small number of subjects in detail. Discuss both views and give your opinions.\n🙃\n✏️\n✅"
+    },
+    {
+      "num": 42,
+      "msgId": 739,
+      "meta": "October 11 • Tashkent",
+      "prompt": "The typical teaching situation of a teacher and students in the class will not exist by the year 2050. To what extent do you agree or disagree?\n🙃\n✏️\n✅"
+    },
+    {
+      "num": 43,
+      "msgId": 737,
+      "meta": "October 11 • Tashkent",
+      "prompt": "Today more and more people are using mobile phones and computers. Thus, people are losing the ability to communicate face to face. To what extent do you agree or disagree?\n🙃\n✏️\n✅"
+    },
+    {
+      "num": 44,
+      "msgId": 736,
+      "meta": "October 10 • Nukus",
+      "prompt": "Some people say it is more important to plant trees in the open spaces in towns and cities than to build more housing.\nTo what extent do you agree or disagree?\n🙃\n✏️\n✅"
+    },
+    {
+      "num": 45,
+      "msgId": 735,
+      "meta": "October 10 • Tashkent",
+      "prompt": "An increasing number of people are choosing to have cosmetic surgery in order to improve their appearance.\nWhy do people have operations to change the way they look?\nDo you think this is a positive or negative development?\n🙃\n✏️\n✅"
+    },
+    {
+      "num": 46,
+      "msgId": 734,
+      "meta": "October 9 • Tashkent",
+      "prompt": "The government should pay the course fees for everyone who wants to study at university.To what extent do you agree or disagree?\n🙃\n✏️\n✅"
+    },
+    {
+      "num": 47,
+      "msgId": 733,
+      "meta": "October 9 • Andijan",
+      "prompt": "In many countries today, major cities have become too big and overcrowded. Why is this? What measures could be taken to reduce this problem?\n🙃\n✏️\n✅"
+    },
+    {
+      "num": 48,
+      "msgId": 731,
+      "meta": "October 9 • Andijan",
+      "prompt": "In some countries, the numbers of children aged 15 and younger are increasing dramatically.\nWhat are the current and future effects of an ever-increasing population?\n🙃\n✏️\n✅"
+    },
+    {
+      "num": 49,
+      "msgId": 730,
+      "meta": "October 9 • Karaganda",
+      "prompt": "In some countries young people are not only richer, but also safer and healthier than ever before. However, they are often less happy. What do you think are the reasons for this and what can be done to help?\n🙃\n✏️\n✅"
+    },
+    {
+      "num": 50,
+      "msgId": 729,
+      "meta": "October 8 • Tashkent",
+      "prompt": "The demand for food is increasing worldwide. What are the causes of this ? What measures could the international community take to meet this demand?\n🙃\n✏️\n✅"
+    },
+    {
+      "num": 51,
+      "msgId": 728,
+      "meta": "October 8 • Tashkent",
+      "prompt": "Large companies use sport events to promote their\nproducts. Some people think this has a negative\nimpact on sports. To what extent do you agree or\ndisagree?\n🙃\n✏️\n✅"
+    },
+    {
+      "num": 52,
+      "msgId": 724,
+      "meta": "October 7 • Bukhara",
+      "prompt": "Some experts believe that, for road safety, cyclists should pass a test before being allowed to use public roads. To what extent do you agree or disagree?\n🙃\n✏️\n✅"
+    },
+    {
+      "num": 53,
+      "msgId": 723,
+      "meta": "October 7 • Astana",
+      "prompt": "Some people say that young adults should be required to do unpaid work in their communities. Do the drawbacks outweigh the benefits for the community and young adults?\n🙃\n✏️\n✅"
+    },
+    {
+      "num": 54,
+      "msgId": 722,
+      "meta": "October 7 • Urgench",
+      "prompt": "Recent research suggests that the majority of criminals who are sent to prison commit crimes after they are released. Why is this the case? What can be done to solve this problem?\n🙃\n✏️\n✅"
+    },
+    {
+      "num": 55,
+      "msgId": 721,
+      "meta": "October 6 • Namangan",
+      "prompt": "In many countries people can buy a wide range of household goods (for example, TV, microwave ovens and rice cookers). Is it a positive or negative development?\n🙃\n✏️\n✅"
+    },
+    {
+      "num": 56,
+      "msgId": 720,
+      "meta": "October 6 • Tashkent",
+      "prompt": "Today more people put their private information (address, telephone and plastic card numbers) online to do their daily activities (banking, shopping, socializing). Is it a positive or negative development?\n🙃\n✏️\n✅"
+    },
+    {
+      "num": 57,
+      "msgId": 719,
+      "meta": "October 6 • Urgench",
+      "prompt": "In many countries today, people in cities either live alone or in small family units, rather than in large, extended family groups. Is this a positive or negative trend?\n🙃\n✏️\n✅"
+    },
+    {
+      "num": 58,
+      "msgId": 718,
+      "meta": "October 6 • Namangan",
+      "prompt": "Group or team activities can teach more important skills for life than those activities which are done alone. To what extent, do you agree or disagree?\n🙃\n✏️\n✅"
+    },
+    {
+      "num": 59,
+      "msgId": 716,
+      "meta": "October 5 • Samarkand",
+      "prompt": "Nowadays, major cities have become too big and overcrowded.\nWhy is this happening?\nWhat measures can be taken to solve this problem?\n🙃\n✏️\n✅"
+    },
+    {
+      "num": 60,
+      "msgId": 715,
+      "meta": "October 4 • Tashkent",
+      "prompt": "With the growing number of population in cities, many people are living in small homes that don't have outdoor spaces. Is this a positive or negative development?\n🙃\n✏️\n✅"
+    },
+    {
+      "num": 61,
+      "msgId": 713,
+      "meta": "October 2 • Andijan",
+      "prompt": "Nowadays, not enough students choose science subjects in university in many countries. Why is this? What are the effects on society?\n🙃\n✏️\n✅"
+    },
+    {
+      "num": 62,
+      "msgId": 711,
+      "meta": "September 30 • Tashkent",
+      "prompt": "Many students find it harder to study when they are at university or college than when they were at school.\nWhy is this?\nWhat can be done to solve the problem?\n🙃\n✏️\n✅"
+    },
+    {
+      "num": 63,
+      "msgId": 710,
+      "meta": "September 29 • Bukhara",
+      "prompt": "Young people are often influenced in their behaviours by others in the same age group. Some argue that peer pressure is important while others feel it has distinct disadvantages.\n🙃\n✏️\n✅"
+    },
+    {
+      "num": 64,
+      "msgId": 705,
+      "meta": "September 28 • Bukhara",
+      "prompt": "Some people believe that it is the responsibility of individuals to take care of their own health and diet. Others, however, believe that governments should make sure that their citizens have a healthy diet.\nDiscuss both views and give your own opinion.\n🙃\n✏️\n✅"
+    },
+    {
+      "num": 65,
+      "msgId": 704,
+      "meta": "September 28 • Namangan",
+      "prompt": "The responsibility for preventing and reducing global environmental damage lies with politicians and there is little that individuals can do about the problem. To what extent do you agree or disagree?\n🙃\n✏️\n✅"
+    },
+    {
+      "num": 66,
+      "msgId": 702,
+      "meta": "September 27 • Namangan",
+      "prompt": "Nowadays, cities throughout the world are becoming more and more similar. What are the reasons？Do the advantages outweigh the disadvantages？\n🙃\n✏️\n✅"
+    },
+    {
+      "num": 67,
+      "msgId": 698,
+      "meta": "September 27 • Tashkent",
+      "prompt": "In many countries, the number of animals and plants is declining.\nWhy do you think this is happening?\nHow can this issue be solved?\n🙃\n✏️\n✅"
+    },
+    {
+      "num": 68,
+      "msgId": 697,
+      "meta": "September 27 • Urgench",
+      "prompt": "Nowadays people waste a lot of food that was bought from shops and restaurants.\nWhy do you think people waste food?\nWhat can be done to reduce the amount of food they throw away?\n🙃\n✏️\n✅"
+    },
+    {
+      "num": 69,
+      "msgId": 696,
+      "meta": "September 26 • Tashkent",
+      "prompt": "Parents should encourage children to spend less time studying and more time doing physical activities.\nTo what extent do you agree or disagree?\n🙃\n✏️\n✅"
+    },
+    {
+      "num": 70,
+      "msgId": 695,
+      "meta": "September 25 • Termez",
+      "prompt": "Newspapers have influence on people’s ideas and opinions. What are the reasons? Is it negative or positive development?\n🙃\n✏️\n✅"
+    },
+    {
+      "num": 71,
+      "msgId": 694,
+      "meta": "September 26 • Samarkand",
+      "prompt": "In the past, people used to go to museums to learn facts about culture and history. Nowadays people can find all this freely on the Internet so the museums are no longer important. To what extent do you agree or disagree?\n🙃\n✏️\n✅"
+    },
+    {
+      "num": 72,
+      "msgId": 690,
+      "meta": "September 26 • Termez",
+      "prompt": "The international community must act immediately to ensure all nations reduce the consumption of fossil fuel (gas and oil). To what extent do you agree or disagree.\n🙃\n✏️\n✅"
+    },
+    {
+      "num": 73,
+      "msgId": 688,
+      "meta": "September 25 • Urgench",
+      "prompt": "Doctors, nurses and teachers make a great contribution to society and should be paid more than entertainment and sports celebrities.\nDo you agree or disagree?\n🙃\n✏️\n✅"
+    },
+    {
+      "num": 74,
+      "msgId": 686,
+      "meta": "September 25 • Tashkent",
+      "prompt": "Scientists say that junk food is harmful to people's health. Some people think that the answer is this problem is to educate people. Others think education will not work. Discuss both views and give your opinion.\n🙃\n✏️\n✅"
+    },
+    {
+      "num": 75,
+      "msgId": 683,
+      "meta": "September 24 • Tashkent",
+      "prompt": "Some people believe that a lot of scientific research done today is a waste of time and money. To what extent do you agree or disagree?\n🙃\n✏️\n✅"
+    },
+    {
+      "num": 76,
+      "msgId": 635,
+      "meta": "September 13 • Namangan",
+      "prompt": "Organized tours to remote places and communities are increasingly popular. Is this a positive or negative development for the local people and the environment?\n🙃\n✏️\n✅"
+    },
+    {
+      "num": 77,
+      "msgId": 633,
+      "meta": "September 13 • Tashkent",
+      "prompt": "Some people think that it is easier for adults to learn practical skills (e.g computer skills) by themselves. Others think that it is always better to learn with a teacher in the classroom.\nDiscuss both these views and give your own opinion.\n🙃\n✏️\n✅"
+    },
+    {
+      "num": 78,
+      "msgId": 631,
+      "meta": "September 12 • Andijan",
+      "prompt": "Many people think cheap air travel should be encouraged because it gives ordinary people the freedom to travel further. However, others think this leads to environmental problems, so air travel should be more expensive in order to discourage people from having it. Discuss both sides and give your own opinion.\n🙃\n✏️\n✅"
+    },
+    {
+      "num": 79,
+      "msgId": 630,
+      "meta": "September 12 • Samarkand",
+      "prompt": "Some countries spend a lot of money preparing competitors in major sports competitions such as the Olympic Games and football World Cup. It is better to spend this money on encouraging children to take up sports at a young age.\nDo you agree or disagree?\n🙃\n✏️\n✅"
+    },
+    {
+      "num": 80,
+      "msgId": 629,
+      "meta": "September 11 • Namangan",
+      "prompt": "Many factors motivate people in the workplace. Some people think money is the most important. Do you agree or disagree?\n🙃\n✏️\n✅"
+    },
+    {
+      "num": 81,
+      "msgId": 628,
+      "meta": "September 11 • Tashkent",
+      "prompt": "Ambition is a positive quality for people to have in society today. How important is it for people who want to succeed in life? Is it a positive or negative characteristic?\n🙃\n✏️\n✅"
+    },
+    {
+      "num": 82,
+      "msgId": 625,
+      "meta": "September 10 • Urganch",
+      "prompt": "Nowadays many countries have introduced a law to limit the work hours that an employer can ask an employee.\nWhy do you think this law has been introduced?\nIs it a positive or negative development?\n🙃\n✏️\n✅"
+    },
+    {
+      "num": 83,
+      "msgId": 624,
+      "meta": "September 10 • Tashkent",
+      "prompt": "Nowadays, people can access information online easily, so public libraries are no longer necessary. To what extent do you agree or disagree?\n🙃\n✏️\n✅"
+    },
+    {
+      "num": 84,
+      "msgId": 622,
+      "meta": "September 10 • Namangan",
+      "prompt": "University students always focus on one specialist subject, but some people think universities should encourage their students to study a range of subjects in addition to their own subject. To what extent do you agree or disagree?\n🙃\n✏️\n✅"
+    },
+    {
+      "num": 85,
+      "msgId": 620,
+      "meta": "September 9 • Urgench",
+      "prompt": "In some parts of the world, it is becoming popular to research the history of one's own family. Why might people want to do this? Is it a positive or negative development?\n🙃\n✏️\n✅"
+    },
+    {
+      "num": 86,
+      "msgId": 619,
+      "meta": "September 9 • Tashkent",
+      "prompt": "Some students choose to work or travel after leaving school and before going to university. Many people, however, say that working experience is more useful in adult life than travel. To what extent do you agree or disagree?\n🙃\n✏️\n✅"
+    },
+    {
+      "num": 87,
+      "msgId": 618,
+      "meta": "September 9 • Fergana",
+      "prompt": "Some people think that it is more important to plant trees in open spaced in towns and cities rather than building more housing in those spaces.\nAgree or disagreee?\n🙃\n✏️\n✅"
+    },
+    {
+      "num": 88,
+      "msgId": 617,
+      "meta": "September 8 • Urgench",
+      "prompt": "Nowadays plastic money replacements such as credit and debit cards are extremely popular, even more than banknotes and coins. Discuss the advantages and disadvantages of this.\n🙃\n✏️\n✅"
+    },
+    {
+      "num": 89,
+      "msgId": 616,
+      "meta": "September 8 • Urgench",
+      "prompt": "Natural resources such as oil, forests and fresh water are being consumed at an alarming rate. What problems does this cause? How can we solve these problems?\n🙃\n✏️\n✅"
+    },
+    {
+      "num": 90,
+      "msgId": 611,
+      "meta": "September 7 • Tashkent",
+      "prompt": "In many countries, children and teenagers are committing more crimes. Why is this happening? How should they be punished?\n🙃\n✏️\n✅"
+    },
+    {
+      "num": 91,
+      "msgId": 610,
+      "meta": "September 7 • Bukhara",
+      "prompt": "Some people think young people should be free to choose his or her job ,but other people think they should be realistic and think more about their future.Discuss both views and give your opinion.\n🙃\n✏️\n✅"
+    },
+    {
+      "num": 92,
+      "msgId": 608,
+      "meta": "September 7 • Nukus",
+      "prompt": "Solving environmental / ecological problems should be the responsibility of an international organisation rather than each national government.\nDo you agree or disagree?\n🙃\n✏️\n✅"
+    },
+    {
+      "num": 93,
+      "msgId": 605,
+      "meta": "September 5 • Tashkent",
+      "prompt": "It is better to learn the way People lived in the past through films and video records than written document. To what extent do you agree or disagree\n🙃\n✏️\n✅"
+    },
+    {
+      "num": 94,
+      "msgId": 603,
+      "meta": "September 4 • Andijan",
+      "prompt": "Some people only find advertisements amusing or annoying, and they believe consumers are not influenced by advertisements when they shop. To what extent do you agree or disagree?\n🙃\n✏️\n✅"
+    },
+    {
+      "num": 95,
+      "msgId": 601,
+      "meta": "September 3 • Tashkent",
+      "prompt": "Intelligence is the most important quality for a leader. Do you agree or disagree?\n🙃\n✏️\n✅"
+    },
+    {
+      "num": 96,
+      "msgId": 600,
+      "meta": "September 3 • Namangan",
+      "prompt": "Some people think that people should be given the right to use fresh water as they like. Others believe governments should tightly control the use of freshwater. Discuss both views and give your own opinion.\n🙃\n✏️\n✅"
+    },
+    {
+      "num": 97,
+      "msgId": 599,
+      "meta": "September 3 • Namangan",
+      "prompt": "Many people in the workforce change their jobs and move to new places. What are the reasons for this? Do the advantages of this trend outweigh the disadvantages?\n🙃\n✏️\n✅"
+    },
+    {
+      "num": 98,
+      "msgId": 598,
+      "meta": "September 3 • Tashkent",
+      "prompt": "These days, many children have difficulty paying attention and concentrating in their classes at school. What are the reasons for this? How can it be dealt with?\n🙃\n✏️\n✅"
+    },
+    {
+      "num": 99,
+      "msgId": 594,
+      "meta": "September 2 • Urgench",
+      "prompt": "Some people believe that reports of violent crime should be banned from the media. To what extent do you agree or disagree?\n🙃\n✏️\n✅"
+    },
+    {
+      "num": 100,
+      "msgId": 591,
+      "meta": "September 1 • Urganch",
+      "prompt": "The population of many cities is growing rapidly. What are the effects on people living in these cities? What can be done to maintain the quality of life of these people?\n🙃\n✏️\n✅"
+    }
+  ]
+}
