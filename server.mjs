@@ -1680,6 +1680,7 @@ const server = http.createServer((req, res) => {
   });
 });
 
-server.listen(PORT, '127.0.0.1', () => {
-  console.log(`BandLume.Ai IELTS 20-Day Marathon running at http://localhost:${PORT}`);
+const HOST = process.env.HOST || '0.0.0.0';
+server.listen(PORT, HOST, () => {
+  console.log(`BandLume.Ai IELTS 20-Day Marathon running at http://${HOST}:${PORT}`);
 });
