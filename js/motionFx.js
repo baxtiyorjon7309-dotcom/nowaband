@@ -102,21 +102,26 @@ export function initMotionInteractions() {
   const hoverSelector = '.page-wrap .card, .page-wrap button[data-action="pick-podcast"], .page-wrap button[data-action="pick-article"], .page-wrap button[data-action="open-course-video"], .page-wrap button[data-action="pick-listen"], .page-wrap button[data-action="pick-read"]';
   const pressSelector = '.btn-lime, .btn-primary, .btn-ghost, .sb-item, button[data-action="pick-podcast"], button[data-action="pick-article"], button[data-action="open-course-video"], button[data-action="pick-listen"], button[data-action="pick-read"]';
 
-  document.addEventListener('pointerover', (e) => {
-    const target = e.target.closest(hoverSelector);
-    if (!target || (e.relatedTarget && target.contains(e.relatedTarget))) return;
-    try {
-      animate(target, { y: -4, scale: 1.015 }, SPRING_SNAPPY);
-    } catch {}
-  }, { passive: true });
+  const canHover = typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(hover: hover)').matches;
+  if (canHover) {
+    document.addEventListener('pointerover', (e) => {
+      if (e.pointerType && e.pointerType !== 'mouse') return;
+      const target = e.target.closest(hoverSelector);
+      if (!target || (e.relatedTarget && target.contains(e.relatedTarget))) return;
+      try {
+        animate(target, { y: -4, scale: 1.015 }, SPRING_SNAPPY);
+      } catch {}
+    }, { passive: true });
 
-  document.addEventListener('pointerout', (e) => {
-    const target = e.target.closest(hoverSelector);
-    if (!target || (e.relatedTarget && target.contains(e.relatedTarget))) return;
-    try {
-      animate(target, { y: 0, scale: 1 }, SPRING_SOFT);
-    } catch {}
-  }, { passive: true });
+    document.addEventListener('pointerout', (e) => {
+      if (e.pointerType && e.pointerType !== 'mouse') return;
+      const target = e.target.closest(hoverSelector);
+      if (!target || (e.relatedTarget && target.contains(e.relatedTarget))) return;
+      try {
+        animate(target, { y: 0, scale: 1 }, SPRING_SOFT);
+      } catch {}
+    }, { passive: true });
+  }
 
   document.addEventListener('pointerdown', (e) => {
     const target = e.target.closest(pressSelector);

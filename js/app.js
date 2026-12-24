@@ -3789,13 +3789,10 @@ document.addEventListener('click', async (e) => {
     duel.flashIdx += 1; duel.flipped = false; render();
   } else if (action === 'pick-podcast') {
     const num = Number(btn.getAttribute('data-num')) || 1;
-    if (activePodcastNum === num) {
-      podcastOverlay = { open: true, num, mode: 'video', chunks: [], chunkIdx: 0, loadingSubs: false, typedCount: 0, wrongFlash: false };
-      render();
-      return;
-    }
     activePodcastNum = num;
+    podcastOverlay = { open: true, num, mode: 'video', chunks: [], chunkIdx: 0, loadingSubs: false, typedCount: 0, wrongFlash: false };
     render();
+    return;
   } else if (action === 'exit-podcast-overlay') {
     podcastOverlay.open = false;
     stopScriptMonitor();
@@ -3839,13 +3836,10 @@ document.addEventListener('click', async (e) => {
     const num = Number(btn.getAttribute('data-num')) || 1;
     const oldPop = document.getElementById('article-translate-pop');
     if (oldPop) oldPop.remove();
-    if (activeArticleNum === num) {
-      articleOverlay = { open: true, num, mode: 'read', text: '', result: null, retellSec: 45, retellRunning: false };
-      render();
-      return;
-    }
     activeArticleNum = num;
+    articleOverlay = { open: true, num, mode: 'read', text: '', result: null, retellSec: 45, retellRunning: false };
     render();
+    return;
   } else if (action === 'exit-article-overlay') {
     articleOverlay.open = false;
     articleOverlay.retellRunning = false;

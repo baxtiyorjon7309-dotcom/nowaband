@@ -853,22 +853,16 @@ html.theme-dark .novacore-glass {
   transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease;
   will-change: transform, opacity;
 }
-.page-wrap .card:hover {
-  box-shadow: var(--shadow-glass);
-}
-.page-wrap button[data-action="pick-podcast"],
-.page-wrap button[data-action="pick-article"],
-.page-wrap button[data-action="open-course-video"],
-.page-wrap button[data-action="pick-listen"],
-.page-wrap button[data-action="pick-read"] {
-  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, border-color 0.2s ease;
-  will-change: transform;
-}
-.page-wrap button[data-action="pick-podcast"]:hover,
-.page-wrap button[data-action="pick-article"]:hover,
-.page-wrap button[data-action="open-course-video"]:hover,
-.page-wrap button[data-action="pick-listen"]:hover,
-.page-wrap button[data-action="pick-read"]:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 22px rgba(79, 107, 255, 0.14);
+@media (hover: hover) {
+  .page-wrap .card:hover {
+    box-shadow: var(--shadow-glass);
+  }
+  .page-wrap button[data-action="pick-podcast"]:hover,
+  .page-wrap button[data-action="pick-article"]:hover,
+  .page-wrap button[data-action="open-course-video"]:hover,
+  .page-wrap button[data-action="pick-listen"]:hover,
+  .page-wrap button[data-action="pick-read"]:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px rgba(79, 107, 255, 0.14);
+  }
 }
