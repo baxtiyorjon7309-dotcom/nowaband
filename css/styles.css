@@ -649,13 +649,14 @@ html.theme-dark .novacore-glass {
 }
 
 @media (max-width: 820px) {
-  body {
+  html, body {
     overflow-x: hidden;
+    max-width: 100%;
   }
   .app-shell {
     flex-direction: column;
-    gap: 12px;
-    padding: 10px 10px 40px;
+    gap: 10px;
+    padding: 8px 8px 36px;
   }
   .apple-sidebar,
   .apple-sidebar.collapsed {
@@ -667,6 +668,8 @@ html.theme-dark .novacore-glass {
     flex-wrap: wrap;
     align-items: center;
     gap: 6px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
   }
   .apple-sidebar .sidebar-toggle-btn[data-action="toggle-sidebar"] {
     display: none;
@@ -677,10 +680,12 @@ html.theme-dark .novacore-glass {
   .apple-sidebar .sidebar-item,
   .apple-sidebar .sidebar-glow-pill {
     width: auto;
+    flex-shrink: 0;
     padding: 7px 11px;
     font-size: 12px;
     border-radius: 10px;
     margin-top: 0;
+    white-space: nowrap;
   }
   .apple-sidebar .sidebar-item.active::before {
     display: none;
@@ -691,17 +696,28 @@ html.theme-dark .novacore-glass {
   }
   .app-main {
     width: 100%;
+    min-width: 0;
+  }
+  .page-wrap {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
   }
   .novacore-hero {
-    padding: 18px 16px !important;
-    border-radius: 18px !important;
+    padding: 16px 14px !important;
+    border-radius: 16px !important;
+  }
+  .novacore-hero h1 {
+    font-size: 22px !important;
+    line-height: 1.25 !important;
   }
   .card-pad {
     padding: 14px !important;
   }
-  .grid-2, .grid-4, .grid-5 { grid-template-columns: 1fr; }
-  .col-4, .col-5, .col-6, .col-7, .col-8 { grid-column: span 12 / span 12; }
-  .container-apple { padding: 0 12px; }
+  .grid-2, .grid-3, .grid-4, .grid-5 { grid-template-columns: 1fr; }
+  .grid-12 { grid-template-columns: 1fr; gap: 12px; }
+  .col-4, .col-5, .col-6, .col-7, .col-8 { grid-column: span 1 / span 1; }
+  .container-apple { padding: 0 10px; }
   .pdf-stage-wrap {
     padding: 8px;
   }
@@ -728,6 +744,22 @@ html.theme-dark .novacore-glass {
   }
   .dict-words-row {
     gap: 7px;
+  }
+  .video-stage-wrap video,
+  .video-player-stage video {
+    max-height: 46vh !important;
+  }
+  .jarvis-stage {
+    padding: 18px 14px;
+    border-radius: 18px;
+  }
+  .jarvis-orb-wrap {
+    width: 160px;
+    height: 160px;
+  }
+  .jarvis-orb-shell {
+    width: 144px;
+    height: 144px;
   }
 }
 
