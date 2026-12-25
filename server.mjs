@@ -34,6 +34,42 @@ const CHAT_FILE = path.join(DATA_DIR, 'chat.json');
 const PYTHON_BIN = 'C:\\Users\\ibrok\\AppData\\Local\\Programs\\Python\\Python312\\python.exe';
 const MEDIA_RELEASE_BASE = process.env.MEDIA_RELEASE_BASE || 'https://github.com/baxtiyorjon7309-dotcom/nowaband/releases/download/media-v1';
 const HAS_LOCAL_PYTHON = fs.existsSync(PYTHON_BIN);
+
+function proxyRemoteMedia(req, res, targetUrl, contentType, redirectsLeft = 5) {
+  let u;
+  try { u = new URL(targetUrl); } catch {
+    res.writeHead(500);
+    res.end('Invalid media URL');
+    return;
+  }
+  const headers = {};
+  if (req.headers.range) headers.Range = req.headers.range;
+  const mod = u.protocol === 'http:' ? http : https;
+  const upReq = mod.get(u, { headers }, (upRes) => {
+    if ([301, 302, 303, 307, 308].includes(upRes.statusCode) && upRes.headers.location && redirectsLeft > 0) {
+      upRes.resume();
+      const nextUrl = new URL(upRes.headers.location, u).toString();
+      proxyRemoteMedia(req, res, nextUrl, contentType, redirectsLeft - 1);
+      return;
+    }
+    const outHeaders = {
+      'Content-Type': contentType,
+      'Accept-Ranges': upRes.headers['accept-ranges'] || 'bytes',
+      'Cache-Control': 'public, max-age=86400'
+    };
+    if (upRes.headers['content-length']) outHeaders['Content-Length'] = upRes.headers['content-length'];
+    if (upRes.headers['content-range']) outHeaders['Content-Range'] = upRes.headers['content-range'];
+    res.writeHead(upRes.statusCode || 200, outHeaders);
+    upRes.pipe(res);
+  });
+  upReq.on('error', (err) => {
+    if (!res.headersSent) {
+      res.writeHead(502, { 'Content-Type': 'text/plain' });
+      res.end('Media proxy error: ' + (err?.message || err));
+    }
+  });
+  req.on('close', () => { try { upReq.destroy(); } catch {} });
+}
 const MARK_LVIII_DIR = path.join(__dirname, 'ai_repos', 'mark_lviii', 'Mark-LVIII-main');
 const MARK_LVIII_CONFIG_DIR = path.join(MARK_LVIII_DIR, 'config');
 const MARK_LVIII_KEY_FILE = path.join(MARK_LVIII_CONFIG_DIR, 'api_keys.json');
@@ -1330,8 +1366,7 @@ const server = http.createServer((req, res) => {
     }
     const videoPath = path.join(COURSE_VIDEOS_DIR, `${msgId}.mp4`);
     if (!fs.existsSync(videoPath) && !HAS_LOCAL_PYTHON) {
-      res.writeHead(302, { Location: `${MEDIA_RELEASE_BASE}/cv_${msgId}.mp4` });
-      res.end();
+      proxyRemoteMedia(req, res, `${MEDIA_RELEASE_BASE}/cv_${msgId}.mp4`, 'video/mp4');
       return;
     }
     const ensureCourseVideo = () => {
@@ -1461,8 +1496,7 @@ const server = http.createServer((req, res) => {
     }
     const videoPath = path.join(VIDEOS_DIR, `${msgId}.mp4`);
     if (!fs.existsSync(videoPath) && !HAS_LOCAL_PYTHON) {
-      res.writeHead(302, { Location: `${MEDIA_RELEASE_BASE}/ted_${msgId}.mp4` });
-      res.end();
+      proxyRemoteMedia(req, res, `${MEDIA_RELEASE_BASE}/ted_${msgId}.mp4`, 'video/mp4');
       return;
     }
     const ensureVideo = () => {
@@ -1654,8 +1688,7 @@ const server = http.createServer((req, res) => {
   fs.stat(filePath, (err, stat) => {
     if (err || !stat.isFile()) {
       if (pathname.startsWith('/audio/') && !HAS_LOCAL_PYTHON) {
-        res.writeHead(302, { Location: `${MEDIA_RELEASE_BASE}/aud_${encodeURIComponent(path.basename(filePath))}` });
-        res.end();
+        proxyRemoteMedia(req, res, `${MEDIA_RELEASE_BASE}/aud_${encodeURIComponent(path.basename(filePath))}`, 'audio/mpeg');
         return;
       }
       const indexFallback = path.join(__dirname, 'index.html');
