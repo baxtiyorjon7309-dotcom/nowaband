@@ -2004,7 +2004,7 @@ function renderPodcastOverlay() {
             <span>NOVABAND</span>
           </div>
           ${!active.cached ? `<div id="pod-loading-pill" style="position:absolute;top:14px;left:14px;z-index:20;padding:6px 12px;border-radius:99px;background:rgba(15,23,42,0.85);color:#d8fa4c;font-size:12px;font-weight:700;border:1px solid rgba(216,250,76,0.35);">⏳ Video tayyorlanmoqda (0 MB)...</div>` : ''}
-          <video id="ted-video-player" controls playsinline ${!isScript && active.cached ? 'autoplay' : ''} preload="auto" crossorigin="anonymous"
+          <video id="ted-video-player" controls playsinline ${!isScript && active.cached ? 'autoplay' : ''} preload="auto"
             oncanplay="var p=document.getElementById('pod-loading-pill');if(p)p.remove();"
             onloadeddata="var p=document.getElementById('pod-loading-pill');if(p)p.remove();"
             ${active.cached ? `src="/api/ted-video?msgId=${active.msgId}"` : `data-pending-msgid="${active.msgId}"`}
@@ -2590,7 +2590,7 @@ function renderCourseOverlay() {
             <span>NOVABAND</span>
           </div>
           ${!item.cached ? `<div id="course-loading-pill" style="position:absolute;top:14px;left:14px;z-index:20;padding:7px 14px;border-radius:99px;background:rgba(15,23,42,0.9);color:#d8fa4c;font-size:12.5px;font-weight:700;border:1px solid rgba(216,250,76,0.4);">⏳ Video tayyorlanmoqda${item.sizeMb ? ` (0 / ${item.sizeMb} MB)` : ''}...</div>` : ''}
-          <video id="course-video-player" controls playsinline autoplay preload="auto" crossorigin="anonymous"
+          <video id="course-video-player" controls playsinline autoplay preload="auto"
             oncanplay="var p=document.getElementById('course-loading-pill');if(p)p.remove();"
             onloadeddata="var p=document.getElementById('course-loading-pill');if(p)p.remove();"
             ${item.cached ? `src="${vidBase}?msgId=${item.msgId}"` : `data-pending-msgid="${item.msgId}" data-vid-base="${vidBase}" data-size-mb="${item.sizeMb || ''}"`}
