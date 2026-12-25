@@ -333,7 +333,7 @@ async function refreshCourseLibrary() {
         listeningVideos: json.listeningVideos || [],
         readingVideos: json.readingVideos || []
       };
-      if (['writingCourse', 'listening', 'reading'].includes(state.view)) render();
+      if (['listening', 'reading'].includes(state.view)) render();
     }
   } catch {}
 }
@@ -550,7 +550,6 @@ function renderSidebar() {
     { id: 'home', label: tr.nav.home, icon: ICONS.grid },
     { id: 'listening', label: `${tr.nav.listening} (100)`, icon: ICONS.headphones },
     { id: 'reading', label: `${tr.nav.reading} (100)`, icon: ICONS.book },
-    { id: 'writingCourse', label: 'Writing Course (32)', icon: penIcon },
     { id: 'writingPractice', label: uz ? 'Writing Mashq (200)' : 'Writing Practice (200)', icon: penIcon },
     { id: 'podcasts', label: 'Podcasts (100)', icon: videoIcon },
     { id: 'articles', label: 'Articles (100)', icon: articleIcon },
@@ -2940,7 +2939,7 @@ function render() {
   else if (state.view === 'tests') bodyHtml = renderListeningSectionView();
   else if (state.view === 'listening') bodyHtml = renderListeningSectionView();
   else if (state.view === 'reading') bodyHtml = renderReadingSectionView();
-  else if (state.view === 'writingCourse') bodyHtml = renderWritingCourseView();
+  else if (state.view === 'writingCourse') { state.view = 'home'; bodyHtml = renderHomeView(); }
   else if (state.view === 'writingPractice') {
     if (!tushganWriting.loaded) refreshTushganWriting();
     bodyHtml = renderWritingPracticeView();
