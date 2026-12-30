@@ -56,19 +56,46 @@ def main():
     audio_np = decode_wav_np(video_path, wav_tmp)
 
     model = WhisperModel("tiny.en", device="cpu", compute_type="int8")
-    segments, _ = model.transcribe(audio_np, beam_size=1, vad_filter=True)
+    segments, _ = model.transcribe(audio_np, beam_size=1, vad_filter=True, word_timestamps=True)
 
     lines = ["WEBVTT", ""]
     idx = 1
     for seg in segments:
-        txt = (seg.text or "").strip()
-        if not txt:
-            continue
-        lines.append(str(idx))
-        lines.append(f"{fmt_ts(seg.start)} --> {fmt_ts(seg.end)}")
-        lines.append(txt)
-        lines.append("")
-        idx += 1
+        words = getattr(seg, "words", None) or []
+        if words:
+            buf = []
+            for w in words:
+                wt = (w.word or "").strip()
+                if not wt:
+                    continue
+                buf.append((w.start, w.end, wt))
+                ends_punct = wt[-1] in ".?!,;:"
+                if len(buf) >= 6 or (ends_punct and len(buf) >= 3):
+                    s_t = buf[0][0]
+                    e_t = max(buf[-1][1] + 0.25, s_t + 0.7)
+                    lines.append(str(idx))
+                    lines.append(f"{fmt_ts(s_t)} --> {fmt_ts(e_t)}")
+                    lines.append(" ".join(x[2] for x in buf))
+                    lines.append("")
+                    idx += 1
+                    buf = []
+            if buf:
+                s_t = buf[0][0]
+                e_t = max(buf[-1][1] + 0.25, s_t + 0.7)
+                lines.append(str(idx))
+                lines.append(f"{fmt_ts(s_t)} --> {fmt_ts(e_t)}")
+                lines.append(" ".join(x[2] for x in buf))
+                lines.append("")
+                idx += 1
+        else:
+            txt = (seg.text or "").strip()
+            if not txt:
+                continue
+            lines.append(str(idx))
+            lines.append(f"{fmt_ts(seg.start)} --> {fmt_ts(seg.end)}")
+            lines.append(txt)
+            lines.append("")
+            idx += 1
 
     tmp = vtt_path.with_suffix(".vtt.part")
     tmp.write_text("\n".join(lines), encoding="utf-8")

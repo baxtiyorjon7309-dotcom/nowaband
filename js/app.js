@@ -156,13 +156,20 @@ function startScriptStopInterval(vidEl, endAt) {
   }, 30);
 }
 
+function getChunkBounds(chunk) {
+  const rawStart = Number(chunk?.start) || 0;
+  const rawEnd = Number(chunk?.end) || (rawStart + 2.5);
+  const startAt = Math.max(0, rawStart - 0.12);
+  const endAt = Math.max(startAt + 1.0, rawEnd + 0.35);
+  return { startAt, endAt };
+}
+
 function playCurrentScriptChunk() {
   const chunk = podcastOverlay.chunks && podcastOverlay.chunks[podcastOverlay.chunkIdx];
   const vidEl = document.getElementById('ted-video-player');
   if (!chunk || !vidEl) return;
   stopScriptMonitor();
-  const startAt = Math.max(0, Number(chunk.start) || 0);
-  const endAt = Math.max(startAt + 0.8, Number(chunk.end) || (startAt + 2.5));
+  const { startAt, endAt } = getChunkBounds(chunk);
   scriptStopAt = endAt;
   vidEl.playbackRate = videoSpeed;
 
@@ -2932,8 +2939,7 @@ function render() {
         if (podcastOverlay.mode === 'script') {
           const chunk = podcastOverlay.chunks && podcastOverlay.chunks[podcastOverlay.chunkIdx];
           if (chunk) {
-            const startAt = Math.max(0, Number(chunk.start) || 0);
-            const endAt = Math.max(startAt + 0.8, Number(chunk.end) || (startAt + 2.5));
+            const { startAt, endAt } = getChunkBounds(chunk);
             if (vidEl.currentTime >= endAt - 0.05) {
               try { vidEl.currentTime = startAt; } catch {}
             }
