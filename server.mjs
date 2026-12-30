@@ -159,9 +159,39 @@ function runMarkLviiiBridge(mode, taskType, text, step = 0) {
 const pendingVideoFetches = new Map();
 const pendingVttFetches = new Map();
 const translateCache = new Map();
-const authSessions = new Map();
+const SESSIONS_FILE = path.join(DATA_DIR, 'sessions.json');
+const ADMIN_KEY = process.env.ADMIN_KEY || 'novaband2026';
 
 if (!fs.existsSync(DATA_DIR)) fs.mkdirSync(DATA_DIR, { recursive: true });
+
+const authSessions = new Map();
+try {
+  if (fs.existsSync(SESSIONS_FILE)) {
+    const savedSess = JSON.parse(fs.readFileSync(SESSIONS_FILE, 'utf-8'));
+    if (savedSess && typeof savedSess === 'object') {
+      for (const [k, v] of Object.entries(savedSess)) authSessions.set(k, v);
+    }
+  }
+} catch {}
+
+function saveSessions() {
+  try {
+    const obj = Object.fromEntries(authSessions.entries());
+    fs.writeFileSync(SESSIONS_FILE, JSON.stringify(obj), 'utf-8');
+  } catch {}
+}
+
+function isAdminAuthorized(req) {
+  const hdr = String(req.headers['x-admin-key'] || '').trim();
+  const auth = String(req.headers.authorization || '').replace(/^Bearer\s+/i, '').trim();
+  const provided = hdr || auth;
+  if (!provided || provided.length !== ADMIN_KEY.length) return false;
+  try {
+    return crypto.timingSafeEqual(Buffer.from(provided), Buffer.from(ADMIN_KEY));
+  } catch {
+    return false;
+  }
+}
 
 function loadUsers() {
   if (!fs.existsSync(USERS_FILE)) return [];
@@ -456,6 +486,11 @@ const server = http.createServer((req, res) => {
   }
 
   if (req.method === 'POST' && pathname === '/api/ai/set-key') {
+    if (!isAdminAuthorized(req)) {
+      res.writeHead(401, { 'Content-Type': 'application/json; charset=utf-8' });
+      res.end(JSON.stringify({ ok: false, error: 'Admin ruxsati kerak.' }));
+      return;
+    }
     readJsonBody(req).then((body) => {
       const saved = setMarkLviiiKey(body.apiKey || '');
       res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
@@ -604,8 +639,9 @@ const server = http.createServer((req, res) => {
     }
     const topic = String(parsedUrl.searchParams.get('topic') || 'All');
     const filtered = topic && topic !== 'All' ? msgs.filter(m => m.topic === topic) : msgs;
+    const safeMsgs = filtered.slice(-120).map(({ authorPhone, ...rest }) => rest);
     res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
-    res.end(JSON.stringify({ ok: true, messages: filtered.slice(-120) }));
+    res.end(JSON.stringify({ ok: true, messages: safeMsgs }));
     return;
   }
 
@@ -617,10 +653,12 @@ const server = http.createServer((req, res) => {
         res.end(JSON.stringify({ ok: false, error: 'Xabar matnini kiriting.' }));
         return;
       }
-      const token = String(body.token || '');
-      const sessUser = token ? authSessions.get(token) : null;
+      const authHdr = String(req.headers.authorization || '').replace(/^Bearer\s+/i, '').trim();
+      const token = authHdr || String(body.token || '').trim();
+      const uid = token ? authSessions.get(token) : null;
+      const users = loadUsers();
+      const sessUser = uid ? users.find(u => u.id === uid && !u.banned) : null;
       const authorName = String(sessUser?.name || body.name || 'Mehmon').trim().slice(0, 40);
-      const authorPhone = String(sessUser?.phone || body.phone || '').trim();
       const authorBand = String(sessUser?.targetBand || body.targetBand || '8.0').trim();
       const topic = String(body.topic || 'Umumiy').trim().slice(0, 30);
 
@@ -632,8 +670,8 @@ const server = http.createServer((req, res) => {
       }
       const msg = {
         id: crypto.randomUUID(),
+        authorId: sessUser?.id || '',
         authorName,
-        authorPhone,
         authorBand,
         topic,
         text,
@@ -655,11 +693,22 @@ const server = http.createServer((req, res) => {
       res.end(JSON.stringify({ ok: false, error: 'Missing id' }));
       return;
     }
+    const authHdr = String(req.headers.authorization || '').replace(/^Bearer\s+/i, '').trim();
+    const uid = authHdr ? authSessions.get(authHdr) : null;
+    const isAdmin = isAdminAuthorized(req);
     let msgs = [];
     try {
       if (fs.existsSync(CHAT_FILE)) msgs = JSON.parse(fs.readFileSync(CHAT_FILE, 'utf-8')) || [];
     } catch {
       msgs = [];
+    }
+    const targetMsg = msgs.find(m => m.id === id);
+    if (targetMsg && !isAdmin) {
+      if (!uid || (targetMsg.authorId && targetMsg.authorId !== uid)) {
+        res.writeHead(403, { 'Content-Type': 'application/json; charset=utf-8' });
+        res.end(JSON.stringify({ ok: false, error: 'Faqat o\'z xabaringizni o\'chira olasiz.' }));
+        return;
+      }
     }
     const before = msgs.length;
     msgs = msgs.filter(m => m.id !== id);
@@ -701,6 +750,7 @@ const server = http.createServer((req, res) => {
       saveUsers(users);
       const token = crypto.randomBytes(24).toString('hex');
       authSessions.set(token, user.id);
+      saveSessions();
       res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
       res.end(JSON.stringify({ ok: true, token, user: { id: user.id, name: user.name, phone: user.phone, targetBand: user.targetBand } }));
     }).catch(() => {
@@ -727,6 +777,7 @@ const server = http.createServer((req, res) => {
       }
       const token = crypto.randomBytes(24).toString('hex');
       authSessions.set(token, user.id);
+      saveSessions();
       res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
       res.end(JSON.stringify({ ok: true, token, user: { id: user.id, name: user.name, phone: user.phone || user.login, targetBand: user.targetBand } }));
     }).catch(() => {
@@ -755,13 +806,21 @@ const server = http.createServer((req, res) => {
   if (req.method === 'POST' && pathname === '/api/auth/logout') {
     const authHdr = String(req.headers.authorization || '');
     const token = authHdr.replace(/^Bearer\s+/i, '').trim();
-    if (token) authSessions.delete(token);
+    if (token) { authSessions.delete(token); saveSessions(); }
     res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
     res.end(JSON.stringify({ ok: true }));
     return;
   }
 
-  // API: Admin Control Panel Endpoints
+  // API: Admin Control Panel Endpoints (protected by ADMIN_KEY)
+  if (pathname.startsWith('/api/admin/')) {
+    if (!isAdminAuthorized(req)) {
+      res.writeHead(401, { 'Content-Type': 'application/json; charset=utf-8' });
+      res.end(JSON.stringify({ ok: false, error: 'Admin paroli noto\'g\'ri yoki kiritilmagan.' }));
+      return;
+    }
+  }
+
   if (req.method === 'GET' && pathname === '/api/admin/overview') {
     const users = loadUsers();
     const mp3Count = fs.existsSync(AUDIO_DIR) ? fs.readdirSync(AUDIO_DIR).filter(f => /\.mp3$/i.test(f)).length : 0;
@@ -1016,6 +1075,11 @@ const server = http.createServer((req, res) => {
         if ([301, 302, 303, 307, 308].includes(upRes.statusCode) && upRes.headers.location) {
           const nextUrl = new URL(upRes.headers.location, targetUrl).toString();
           upRes.resume();
+          if (!isAllowedAudioHost(nextUrl)) {
+            if (!res.headersSent) res.writeHead(403);
+            res.end('Disallowed redirect host');
+            return;
+          }
           pipeWithRedirects(nextUrl, hops + 1);
           return;
         }
@@ -1642,8 +1706,13 @@ const server = http.createServer((req, res) => {
     return;
   }
 
-  // API: Save uploaded Listening MP3/WAV/M4A directly to /audio
+  // API: Save uploaded Listening MP3/WAV/M4A directly to /audio (admin only)
   if (req.method === 'POST' && pathname === '/api/upload-audio') {
+    if (!isAdminAuthorized(req)) {
+      res.writeHead(401, { 'Content-Type': 'application/json; charset=utf-8' });
+      res.end(JSON.stringify({ ok: false, error: 'Admin ruxsati kerak.' }));
+      return;
+    }
     const testId = (parsedUrl.searchParams.get('testId') || '').trim();
     const rawExt = (parsedUrl.searchParams.get('ext') || 'mp3').toLowerCase().replace(/[^a-z0-9]/g, '');
     const ext = ['mp3', 'm4a', 'wav', 'ogg'].includes(rawExt) ? rawExt : 'mp3';
@@ -1667,7 +1736,7 @@ const server = http.createServer((req, res) => {
     req.pipe(writeStream);
     writeStream.on('finish', () => {
       res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
-      res.end(JSON.stringify({ ok: true, day, url: `/audio/day-${pad}.${ext}` }));
+      res.end(JSON.stringify({ ok: true, fileBase, url: `/audio/${fileBase}.${ext}` }));
     });
     writeStream.on('error', (err) => {
       res.writeHead(500, { 'Content-Type': 'application/json; charset=utf-8' });
@@ -1677,9 +1746,31 @@ const server = http.createServer((req, res) => {
   }
 
   const relPath = pathname === '/' ? 'index.html' : pathname.replace(/^\/+/, '');
+  const relLow = relPath.toLowerCase();
+  const isBlockedStatic =
+    relLow.startsWith('data/') ||
+    relLow.startsWith('scripts/') ||
+    relLow.startsWith('ai_repos/') ||
+    relLow.startsWith('.git') ||
+    relLow.startsWith('.github') ||
+    relLow === 'server.mjs' ||
+    relLow === 'package.json' ||
+    relLow === 'render.yaml' ||
+    relLow === 'dockerfile' ||
+    relLow.endsWith('.bat') ||
+    relLow.endsWith('.vbs') ||
+    relLow.endsWith('.py') ||
+    relLow.endsWith('.env');
+
+  if (isBlockedStatic) {
+    res.writeHead(403);
+    res.end('Forbidden');
+    return;
+  }
+
   const filePath = path.resolve(__dirname, relPath);
 
-  if (!filePath.startsWith(__dirname)) {
+  if (!filePath.startsWith(__dirname + path.sep) && filePath !== path.join(__dirname, 'index.html')) {
     res.writeHead(403);
     res.end('Forbidden');
     return;

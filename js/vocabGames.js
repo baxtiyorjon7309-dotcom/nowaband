@@ -76,6 +76,14 @@ function buildBlitzOptions(deck, targetItem) {
   return opts.sort((a, b) => a.localeCompare(b));
 }
 
+export function stopVocabTimers() {
+  if (vgState.blitzTimerId) {
+    clearInterval(vgState.blitzTimerId);
+    vgState.blitzTimerId = null;
+  }
+  vgState.blitzRunning = false;
+}
+
 export function renderVocabGamesView(state, uz) {
   const deck = (state.savedVocab || []).map(x => ({
     word: x.word,

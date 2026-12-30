@@ -8,12 +8,34 @@ let adminData = {
 let adminTab = 'overview'; // overview | users | tests | podcasts | articles
 let userSearch = '';
 let statusMsg = '';
+let adminKey = sessionStorage.getItem('novaband_admin_key') || '';
+let adminAuthError = '';
+
+function escapeHtml(s) {
+  return String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+
+function adminHeaders(extra = {}) {
+  return { ...extra, 'x-admin-key': adminKey };
+}
 
 async function fetchOverview() {
+  if (!adminKey) {
+    renderAdmin();
+    return;
+  }
   try {
-    const res = await fetch('/api/admin/overview');
+    const res = await fetch('/api/admin/overview', { headers: adminHeaders() });
+    if (res.status === 401) {
+      adminKey = '';
+      sessionStorage.removeItem('novaband_admin_key');
+      adminAuthError = 'Admin paroli noto\'g\'ri!';
+      renderAdmin();
+      return;
+    }
     const json = await res.json();
     if (json && json.ok) {
+      adminAuthError = '';
       adminData = json;
       renderAdmin();
     }
@@ -153,18 +175,18 @@ function renderUsersTab() {
           <tbody>
             ${list.map(u => `
               <tr style="border-bottom:1px solid var(--border);">
-                <td style="padding:10px 8px;font-weight:700;">${u.name}</td>
-                <td style="padding:10px 8px;font-family:monospace;">${u.phone}</td>
-                <td style="padding:10px 8px;"><span class="pill pill-blue">${u.targetBand}</span></td>
-                <td style="padding:10px 8px;color:var(--text-muted);">${String(u.createdAt || '').slice(0, 10)}</td>
+                <td style="padding:10px 8px;font-weight:700;">${escapeHtml(u.name)}</td>
+                <td style="padding:10px 8px;font-family:monospace;">${escapeHtml(u.phone)}</td>
+                <td style="padding:10px 8px;"><span class="pill pill-blue">${escapeHtml(u.targetBand)}</span></td>
+                <td style="padding:10px 8px;color:var(--text-muted);">${escapeHtml(String(u.createdAt || '').slice(0, 10))}</td>
                 <td style="padding:10px 8px;">
                   <span class="pill ${u.banned ? 'pill-rose' : 'pill-green'}">${u.banned ? 'Bloklangan' : 'Faol'}</span>
                 </td>
                 <td style="padding:10px 8px;display:flex;gap:6px;">
-                  <button data-admin-action="toggle-ban" data-id="${u.id}" class="btn-ghost" style="padding:5px 10px;font-size:12px;">
+                  <button data-admin-action="toggle-ban" data-id="${escapeHtml(u.id)}" class="btn-ghost" style="padding:5px 10px;font-size:12px;">
                     ${u.banned ? 'Ochish' : 'Bloklash'}
                   </button>
-                  <button data-admin-action="delete-user" data-id="${u.id}" class="btn-ghost" style="padding:5px 10px;font-size:12px;color:var(--rose);">
+                  <button data-admin-action="delete-user" data-id="${escapeHtml(u.id)}" class="btn-ghost" style="padding:5px 10px;font-size:12px;color:var(--rose);">
                     O'chirish
                   </button>
                 </td>
@@ -207,10 +229,10 @@ function renderPodcastsTab() {
         ${adminData.videos.map(v => `
           <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;background:var(--surface-soft);border:1px solid var(--border);">
             <div style="min-width:0;">
-              <strong style="font-size:13px;">#${v.num}. ${v.title.replace(/[*_`#]/g, '')}</strong>
-              <div style="font-size:11.5px;color:var(--text-muted);">msgId: ${v.msgId} • ${v.cached ? 'MP4 Keshlangan ✓' : 'On-demand'} • ${v.hasSub ? 'Subtitr (.vtt) ✓' : 'Subtitr kutilmoqda'}</div>
+              <strong style="font-size:13px;">#${Number(v.num)}. ${escapeHtml(String(v.title || '').replace(/[*_`#]/g, ''))}</strong>
+              <div style="font-size:11.5px;color:var(--text-muted);">msgId: ${Number(v.msgId)} • ${v.cached ? 'MP4 Keshlangan ✓' : 'On-demand'} • ${v.hasSub ? 'Subtitr (.vtt) ✓' : 'Subtitr kutilmoqda'}</div>
             </div>
-            <button data-admin-action="del-content" data-kind="podcast" data-num="${v.num}" class="btn-ghost" style="padding:5px 10px;font-size:12px;color:var(--rose);flex-shrink:0;">O'chirish</button>
+            <button data-admin-action="del-content" data-kind="podcast" data-num="${Number(v.num)}" class="btn-ghost" style="padding:5px 10px;font-size:12px;color:var(--rose);flex-shrink:0;">O'chirish</button>
           </div>
         `).join('')}
       </div>
@@ -235,10 +257,10 @@ function renderArticlesTab() {
         ${adminData.articles.map(a => `
           <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;background:var(--surface-soft);border:1px solid var(--border);">
             <div style="min-width:0;">
-              <strong style="font-size:13px;">#${a.num}. ${a.title}</strong>
-              <div style="font-size:11.5px;color:var(--text-muted);">msgId: ${a.msgId} • ${a.date} • ${a.chars} belgi</div>
+              <strong style="font-size:13px;">#${Number(a.num)}. ${escapeHtml(a.title)}</strong>
+              <div style="font-size:11.5px;color:var(--text-muted);">msgId: ${Number(a.msgId)} • ${escapeHtml(a.date)} • ${Number(a.chars)} belgi</div>
             </div>
-            <button data-admin-action="del-content" data-kind="article" data-num="${a.num}" class="btn-ghost" style="padding:5px 10px;font-size:12px;color:var(--rose);flex-shrink:0;">O'chirish</button>
+            <button data-admin-action="del-content" data-kind="article" data-num="${Number(a.num)}" class="btn-ghost" style="padding:5px 10px;font-size:12px;color:var(--rose);flex-shrink:0;">O'chirish</button>
           </div>
         `).join('')}
       </div>
@@ -249,6 +271,35 @@ function renderArticlesTab() {
 function renderAdmin() {
   const root = document.getElementById('admin-app');
   if (!root) return;
+
+  if (!adminKey) {
+    root.innerHTML = `
+      <div style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:var(--bg);">
+        <div class="card card-pad" style="max-width:380px;width:100%;text-align:center;">
+          <div style="font-weight:800;font-size:18px;margin-bottom:6px;">🔐 NOVABAND ADMIN</div>
+          <p style="font-size:13px;color:var(--text-muted);margin:0 0 14px;">Kirish uchun admin parolini kiriting:</p>
+          ${adminAuthError ? `<div style="color:var(--rose);font-size:12.5px;margin-bottom:10px;">${escapeHtml(adminAuthError)}</div>` : ''}
+          <form id="admin-login-form" style="display:flex;flex-direction:column;gap:10px;">
+            <input id="adm-key-inp" type="password" required placeholder="Admin paroli..." style="padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:var(--surface-soft);color:var(--text);" />
+            <button type="submit" class="btn-primary">Kirish →</button>
+          </form>
+        </div>
+      </div>
+    `;
+    const lf = document.getElementById('admin-login-form');
+    if (lf) {
+      lf.onsubmit = (ev) => {
+        ev.preventDefault();
+        adminKey = (document.getElementById('adm-key-inp')?.value || '').trim();
+        if (adminKey) {
+          sessionStorage.setItem('novaband_admin_key', adminKey);
+          fetchOverview();
+        }
+      };
+    }
+    return;
+  }
+
   let body = '';
   if (adminTab === 'overview') body = renderOverviewTab();
   else if (adminTab === 'users') body = renderUsersTab();
@@ -285,7 +336,7 @@ function renderAdmin() {
       const targetBand = document.getElementById('adm-u-band')?.value || '8.0';
       const res = await fetch('/api/admin/users/add', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: adminHeaders({ 'Content-Type': 'application/json' }),
         body: JSON.stringify({ name, phone, targetBand })
       });
       const json = await res.json();
@@ -306,7 +357,7 @@ function renderAdmin() {
       const body = document.getElementById('adm-art-body')?.value || '';
       const res = await fetch('/api/admin/articles/add', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: adminHeaders({ 'Content-Type': 'application/json' }),
         body: JSON.stringify({ title, body })
       });
       const json = await res.json();
@@ -333,14 +384,14 @@ document.addEventListener('click', async (e) => {
   if (action === 'toggle-ban') {
     await fetch('/api/admin/users/toggle-ban', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: adminHeaders({ 'Content-Type': 'application/json' }),
       body: JSON.stringify({ id: actBtn.getAttribute('data-id') })
     });
     fetchOverview();
   } else if (action === 'delete-user') {
     await fetch('/api/admin/users/delete', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: adminHeaders({ 'Content-Type': 'application/json' }),
       body: JSON.stringify({ id: actBtn.getAttribute('data-id') })
     });
     showMsg('✓ O\'quvchi o\'chirildi');
@@ -348,7 +399,7 @@ document.addEventListener('click', async (e) => {
   } else if (action === 'del-content') {
     await fetch('/api/admin/content/delete', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: adminHeaders({ 'Content-Type': 'application/json' }),
       body: JSON.stringify({ kind: actBtn.getAttribute('data-kind'), num: Number(actBtn.getAttribute('data-num')) })
     });
     showMsg('✓ Element o\'chirildi');

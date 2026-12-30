@@ -169,16 +169,9 @@ function renderMarkLviiiKeyBar(uz) {
         </span>
         <span style="font-size:12.5px;color:var(--text-muted);">
           ${aiState.keyConfigured
-            ? (uz ? `Gemini API kaliti ulangan (${aiState.keyMasked})` : `Gemini key connected (${aiState.keyMasked})`)
-            : (uz ? 'Haqiqiy Mark-LVIII AI uchun Gemini API kalitini kiriting:' : 'Enter Gemini API key for live Mark-LVIII AI:')}
+            ? (uz ? `Gemini AI faol (${aiState.keyMasked})` : `Gemini AI active (${aiState.keyMasked})`)
+            : (uz ? 'Demo tahlil rejimi faol' : 'Demo analyzer active')}
         </span>
-      </div>
-      <div style="display:flex;align-items:center;gap:6px;flex:1;max-width:380px;min-width:220px;">
-        <input id="ai-gemini-key-input" type="password" placeholder="AIzaSy... (Gemini API Key)"
-          style="flex:1;padding:7px 10px;border-radius:9px;border:1.5px solid var(--border);background:var(--surface-soft);color:var(--text);font-size:12.5px;" />
-        <button data-action="ai-save-key" class="btn-primary" style="padding:7px 12px;font-size:12.5px;white-space:nowrap;">
-          ${uz ? 'Saqlash' : 'Save Key'}
-        </button>
       </div>
     </div>
   `;

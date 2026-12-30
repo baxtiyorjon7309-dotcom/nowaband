@@ -2,7 +2,7 @@
 import { TOTAL_FULL_TESTS, FULL_TESTS, getFullTest, rawToBand } from './curriculumData.js';
 import { LISTENING_TESTS, READING_TESTS, PARAPHRASE_PAIRS, COHORT_PEERS } from './practiceData.js';
 import { getCdiExam } from './cdiExamData.js';
-import { renderVocabGamesView, handleVocabAction, initVocabCanvas } from './vocabGames.js';
+import { renderVocabGamesView, handleVocabAction, initVocabCanvas, stopVocabTimers } from './vocabGames.js';
 import { animateViewTransition, animateOverlayEnter, animateToast, resetMotionOverlayKey, initMotionInteractions } from './motionFx.js';
 
 const REQUIRE_AUTH = true; // Login gate enabled (Name + Phone Number)
@@ -256,7 +256,7 @@ function parseVttTime(ts) {
   return 0;
 }
 
-function parseVttToFiveWordChunks(vttText) {
+function parseVttCues(vttText) {
   const lines = String(vttText || '').replace(/\r/g, '').split('\n');
   const cues = [];
   for (let i = 0; i < lines.length; i++) {
@@ -272,14 +272,19 @@ function parseVttToFiveWordChunks(vttText) {
         j++;
       }
       const text = txtLines.join(' ').replace(/\s+/g, ' ').trim();
-      if (text) cues.push({ start, end: Math.max(end, start + 1.5), text });
+      if (text) cues.push({ start, end: Math.max(end, start + 0.6), text });
       i = j;
     }
   }
+  return cues;
+}
+
+function parseVttToFiveWordChunks(vttText) {
+  const cues = parseVttCues(vttText);
   const chunks = [];
   for (const cue of cues) {
     const words = cue.text.split(' ').filter(Boolean);
-    if (words.length <= 6) {
+    if (words.length <= 8) {
       chunks.push({ start: cue.start, end: cue.end, text: words.join(' ') });
     } else {
       const dur = cue.end - cue.start;
@@ -287,11 +292,65 @@ function parseVttToFiveWordChunks(vttText) {
         const slice = words.slice(k, k + 5);
         const cStart = cue.start + (k / words.length) * dur;
         const cEnd = cue.start + (Math.min(words.length, k + 5) / words.length) * dur;
-        chunks.push({ start: cStart, end: Math.max(cEnd, cStart + 1.0), text: slice.join(' ') });
+        chunks.push({ start: cStart, end: Math.max(cEnd, cStart + 0.8), text: slice.join(' ') });
       }
     }
   }
   return chunks;
+}
+
+function attachLiveSubtitles(vidEl, boxId, vttUrl) {
+  if (!vidEl) return;
+  let cues = [];
+  let loading = true;
+
+  const updateBox = () => {
+    const box = document.getElementById(boxId);
+    if (!box) return;
+    if (!videoSubtitlesOn) {
+      box.style.display = 'none';
+      return;
+    }
+    if (loading) {
+      box.style.display = 'block';
+      box.textContent = state.lang === 'uz' ? '⏳ Subtitrlar tayyorlanmoqda...' : '⏳ Generating subtitles...';
+      return;
+    }
+    const t = vidEl.currentTime || 0;
+    const hit = cues.find(c => t >= c.start && t <= c.end + 0.15);
+    if (hit) {
+      box.style.display = 'block';
+      box.textContent = hit.text;
+    } else {
+      box.style.display = 'none';
+    }
+  };
+
+  vidEl.addEventListener('timeupdate', updateBox);
+  vidEl.addEventListener('seeked', updateBox);
+  vidEl._updateLiveSub = updateBox;
+
+  const fetchVtt = async () => {
+    if (!vidEl.isConnected) return;
+    try {
+      const res = await fetch(vttUrl);
+      const pending = res.headers.get('X-Vtt-Pending') === '1';
+      const txt = await res.text();
+      if (!vidEl.isConnected) return;
+      if (pending) {
+        setTimeout(fetchVtt, 2000);
+        return;
+      }
+      cues = parseVttCues(txt);
+      loading = false;
+      updateBox();
+    } catch {
+      loading = false;
+      updateBox();
+    }
+  };
+  updateBox();
+  fetchVtt();
 }
 
 async function loadPodcastScriptChunks(msgId) {
@@ -299,6 +358,12 @@ async function loadPodcastScriptChunks(msgId) {
   render();
   try {
     const res = await fetch(`/api/ted-vtt?msgId=${msgId}`);
+    if (res.headers.get('X-Vtt-Pending') === '1') {
+      setTimeout(() => {
+        if (podcastOverlay.open && podcastOverlay.mode === 'script') loadPodcastScriptChunks(msgId);
+      }, 2000);
+      return;
+    }
     const txt = await res.text();
     podcastOverlay.chunks = parseVttToFiveWordChunks(txt);
     podcastOverlay.chunkIdx = 0;
@@ -2008,8 +2073,8 @@ function renderPodcastOverlay() {
             onloadeddata="var p=document.getElementById('pod-loading-pill');if(p)p.remove();"
             ${active.cached ? `src="/api/ted-video?msgId=${active.msgId}"` : `data-pending-msgid="${active.msgId}"`}
             style="width:100%;max-height:calc(100vh - 110px);display:block;background:#020617;">
-            ${!isScript && active.cached ? `<track id="ted-sub-track" kind="subtitles" srclang="en" label="English CC" src="/api/ted-vtt?msgId=${active.msgId}" ${videoSubtitlesOn ? 'default' : ''} />` : ''}
           </video>
+          ${!isScript ? `<div id="pod-live-sub" style="display:none;position:absolute;left:50%;bottom:54px;transform:translateX(-50%);z-index:25;max-width:90%;padding:6px 14px;border-radius:10px;background:rgba(2,6,23,0.84);color:#f8fafc;font-size:15px;font-weight:600;text-align:center;line-height:1.4;pointer-events:none;box-shadow:0 4px 16px rgba(0,0,0,0.45);"></div>` : ''}
           ${isScript ? `<div id="pod-dictation-bar" class="video-dictation-bar">${renderDictationBarHtml()}</div>` : ''}
         </div>
       </div>
@@ -2594,8 +2659,8 @@ function renderCourseOverlay() {
             onloadeddata="var p=document.getElementById('course-loading-pill');if(p)p.remove();"
             ${item.cached ? `src="${vidBase}?msgId=${item.msgId}"` : `data-pending-msgid="${item.msgId}" data-vid-base="${vidBase}" data-size-mb="${item.sizeMb || ''}"`}
             style="width:100%;max-height:74vh;display:block;background:#020617;">
-            ${item.cached ? `<track id="course-sub-track" kind="subtitles" srclang="en" label="English CC" src="/api/ted-vtt?msgId=${item.msgId}&kind=${courseOverlay.category === 'speaking' ? 'speaking_videos' : 'course_videos'}" ${videoSubtitlesOn ? 'default' : ''} />` : ''}
           </video>
+          <div id="course-live-sub" style="display:none;position:absolute;left:50%;bottom:54px;transform:translateX(-50%);z-index:25;max-width:90%;padding:6px 14px;border-radius:10px;background:rgba(2,6,23,0.84);color:#f8fafc;font-size:15px;font-weight:600;text-align:center;line-height:1.4;pointer-events:none;box-shadow:0 4px 16px rgba(0,0,0,0.45);"></div>
         </div>
         ${item.text ? `<div style="width:100%;max-width:1040px;padding:14px 16px;border-radius:12px;background:rgba(255,255,255,0.06);font-size:13px;line-height:1.6;color:#e2e8f0;white-space:pre-line;">${item.text}</div>` : ''}
       </div>
@@ -2773,19 +2838,7 @@ function render() {
         }
       };
       const bindCourseTrack = (msgId) => {
-        let trk = document.getElementById('course-sub-track');
-        if (!trk) {
-          trk = document.createElement('track');
-          trk.id = 'course-sub-track';
-          trk.kind = 'subtitles';
-          trk.srclang = 'en';
-          trk.label = 'English CC';
-          if (videoSubtitlesOn) trk.default = true;
-          trk.src = `/api/ted-vtt?msgId=${msgId}&kind=${vttKind}`;
-          cvEl.appendChild(trk);
-        }
-        trk.addEventListener('load', applyCourseTrack);
-        applyCourseTrack();
+        attachLiveSubtitles(cvEl, 'course-live-sub', `/api/ted-vtt?msgId=${msgId}&kind=${vttKind}`);
       };
       const list = getCourseListByCategory(courseOverlay.category);
       const curItem = list[courseOverlay.idx];
@@ -2836,19 +2889,7 @@ function render() {
       };
       const bindTedTrack = (msgId) => {
         if (podcastOverlay.mode === 'script') return;
-        let trk = document.getElementById('ted-sub-track');
-        if (!trk) {
-          trk = document.createElement('track');
-          trk.id = 'ted-sub-track';
-          trk.kind = 'subtitles';
-          trk.srclang = 'en';
-          trk.label = 'English CC';
-          if (videoSubtitlesOn) trk.default = true;
-          trk.src = `/api/ted-vtt?msgId=${msgId}`;
-          vidEl.appendChild(trk);
-        }
-        trk.addEventListener('load', applyTrackMode);
-        applyTrackMode();
+        attachLiveSubtitles(vidEl, 'pod-live-sub', `/api/ted-vtt?msgId=${msgId}`);
       };
       const videos = mediaLibrary.videos || [];
       const activePod = videos.find(v => v.num === podcastOverlay.num);
@@ -3616,7 +3657,9 @@ document.addEventListener('click', async (e) => {
     saveState();
     render();
   } else if (action === 'go-view') {
-    state.view = btn.getAttribute('data-view');
+    const nextView = btn.getAttribute('data-view');
+    if (state.view === 'vocabGames' && nextView !== 'vocabGames') stopVocabTimers();
+    state.view = nextView;
     saveState();
     render();
   } else if (action === 'toggle-lang') {
@@ -3919,6 +3962,9 @@ document.addEventListener('click', async (e) => {
       if (el && el.textTracks && el.textTracks[0]) {
         el.textTracks[0].mode = videoSubtitlesOn ? 'showing' : 'hidden';
       }
+      if (el && typeof el._updateLiveSub === 'function') {
+        el._updateLiveSub();
+      }
     });
     document.querySelectorAll('[data-action="toggle-video-subtitles"]').forEach((b) => {
       b.className = videoSubtitlesOn ? 'btn-lime' : 'btn-ghost';
@@ -4121,7 +4167,15 @@ document.addEventListener('click', async (e) => {
     const id = btn.getAttribute('data-id') || '';
     if (!id) return;
     try {
-      await fetch(`/api/chat?id=${encodeURIComponent(id)}`, { method: 'DELETE' });
+      const tok = authState.token || localStorage.getItem('novaband_auth_token') || '';
+      const res = await fetch(`/api/chat?id=${encodeURIComponent(id)}`, {
+        method: 'DELETE',
+        headers: tok ? { Authorization: `Bearer ${tok}` } : {}
+      });
+      if (!res.ok) {
+        showToast("Faqat o'z xabaringizni o'chira olasiz");
+        return;
+      }
       chatState.messages = chatState.messages.filter(m => m.id !== id);
       render();
       showToast("Xabar o'chirildi");
